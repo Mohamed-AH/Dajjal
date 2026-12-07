@@ -1,0 +1,75 @@
+name: Fetch status
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # daily, 04:30 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "fetcher/**"
+      - ".github/workflows/fetch-status.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-status-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: fetcher/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r fetcher/requirements.txt
+
+      - name: Run fetcher
+        env:
+          CDSE_CLIENT_ID: ${{ secrets.CDSE_CLIENT_ID }}
+          CDSE_CLIENT_SECRET: ${{ secrets.CDSE_CLIENT_SECRET }}
+        run: python fetcher/fetch_status.py
+
+      - name: Summarise
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("data/status.json"))
+          print(f"### Status at {d['generated_at']}\n")
+          print("| Site | Status | Metric | Source | Badge |\n|---|---|---|---|---|")
+          for s in d["sites"]:
+              print(f"| {s['name_en']} | {s['status']['label']} | {s['metric'].get('display')} | {s['source']} | {s['badge']} |")
+          PY
+
+      - name: Upload status.json
+        uses: actions/upload-artifact@v4
+        with:
+          name: status
+          path: |
+            data/status.json
+            data/baseline.json
+            data/kinneret_monthly.csv
+            data/kinneret_yearly_extremes.csv
+          if-no-files-found: ignore
+
+      # Only scheduled and manual runs on the default branch commit data; PR runs are a dry run.
+      - name: Commit updated data
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Update status.json ($(date -u +%Y-%m-%d))"
+            git push
+          fi
