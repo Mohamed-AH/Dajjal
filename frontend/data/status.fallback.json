@@ -1,0 +1,1391 @@
+{
+  "title": "Baysan, Tabariyya & Zughar — Environmental Status Monitor",
+  "reference": "Sahih Muslim 2942a",
+  "generated_at": "2026-12-07T18:58:29Z",
+  "sites": [
+    {
+      "id": "baysan",
+      "name_en": "Date-Palm Trees of Baysan",
+      "name_ar": "نخل بيسان",
+      "modern_location": "Beit She'an Valley (Jordan Rift Valley)",
+      "coordinates": {
+        "lat": 32.5,
+        "lon": 35.5
+      },
+      "map_links": {
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=32.5&mlon=35.5#map=12/32.5/35.5",
+        "google_maps": "https://www.google.com/maps?q=32.5,35.5"
+      },
+      "hadith_excerpt": "Tell me about the date-palm trees of Baisan... I ask you whether these trees bear fruit or not.",
+      "bbox": [
+        35.47,
+        32.47,
+        35.53,
+        32.53
+      ],
+      "source": "Copernicus Sentinel-2 L2A (10–20 m)",
+      "live": true,
+      "badge": "Live",
+      "last_verified": "2026-12-07T18:58:29Z",
+      "seasonal_comparison": [
+        {
+          "year": 2021,
+          "month": 12,
+          "ndvi": 0.37,
+          "ndwi": -0.385,
+          "irrigated_fraction": 0.597,
+          "water_fraction": 0.033
+        },
+        {
+          "year": 2022,
+          "month": 12,
+          "ndvi": 0.377,
+          "ndwi": -0.413,
+          "irrigated_fraction": 0.583,
+          "water_fraction": 0.031
+        },
+        {
+          "year": 2023,
+          "month": 12,
+          "ndvi": 0.479,
+          "ndwi": -0.474,
+          "irrigated_fraction": 0.66,
+          "water_fraction": 0.031
+        },
+        {
+          "year": 2024,
+          "month": 12,
+          "ndvi": 0.265,
+          "ndwi": -0.349,
+          "irrigated_fraction": 0.305,
+          "water_fraction": 0.02
+        },
+        {
+          "year": 2025,
+          "month": 12,
+          "ndvi": 0.399,
+          "ndwi": -0.386,
+          "irrigated_fraction": 0.652,
+          "water_fraction": 0.033
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "ndvi": 0.239,
+          "ndwi": -0.348,
+          "irrigated_fraction": 0.248,
+          "water_fraction": 0.034
+        }
+      ],
+      "observed_on": "2026-11-30",
+      "status": {
+        "level": "amber",
+        "label": "Stressed / Low Yield"
+      },
+      "metric": {
+        "label": "Orchard NDVI",
+        "value": 0.239,
+        "display": "NDVI 0.24",
+        "seasonal_baseline": 0.378,
+        "vs_baseline_pct": -36.6,
+        "threshold": 0.35
+      }
+    },
+    {
+      "id": "tabariyya",
+      "name_en": "Lake of Tabariyya",
+      "name_ar": "بحيرة طبرية",
+      "modern_location": "Sea of Galilee (Lake Kinneret)",
+      "coordinates": {
+        "lat": 32.82,
+        "lon": 35.58
+      },
+      "map_links": {
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=32.82&mlon=35.58#map=12/32.82/35.58",
+        "google_maps": "https://www.google.com/maps?q=32.82,35.58"
+      },
+      "hadith_excerpt": "Inform me about the lake of Tabariyya... Is there water in it?",
+      "status": {
+        "level": "amber",
+        "label": "Low / Below Lower Red Line"
+      },
+      "metric": {
+        "label": "Water level",
+        "value": -213.67,
+        "unit": "m",
+        "display": "-213.67 m BSL",
+        "capacity_pct": 0.0,
+        "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
+        "to_lower_red_line_m": -0.67,
+        "to_upper_red_line_m": -4.87
+      },
+      "thresholds": {
+        "upper_red_line_m": -208.8,
+        "lower_red_line_m": -213.0
+      },
+      "observed_on": "2026-12-07",
+      "source": "Israel Water Authority (data.gov.il)",
+      "live": true,
+      "badge": "Live",
+      "last_verified": "2026-12-07T18:58:29Z"
+    },
+    {
+      "id": "zughar",
+      "name_en": "Spring of Zughar",
+      "name_ar": "عين زغر",
+      "modern_location": "Zoara / Ghor al-Safi (southeastern Dead Sea basin, Jordan)",
+      "coordinates": {
+        "lat": 31.04,
+        "lon": 35.48
+      },
+      "map_links": {
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=31.04&mlon=35.48#map=12/31.04/35.48",
+        "google_maps": "https://www.google.com/maps?q=31.04,35.48"
+      },
+      "hadith_excerpt": "Inform me about the spring of Zughar... Is there water in it and does it irrigate (the land)?",
+      "bbox": [
+        35.45,
+        31.01,
+        35.51,
+        31.07
+      ],
+      "source": "Copernicus Sentinel-2 L2A (10–20 m)",
+      "live": true,
+      "badge": "Live",
+      "last_verified": "2026-12-07T18:58:29Z",
+      "seasonal_comparison": [
+        {
+          "year": 2021,
+          "month": 12,
+          "ndvi": 0.238,
+          "ndwi": -0.334,
+          "irrigated_fraction": 0.334,
+          "water_fraction": 0.014
+        },
+        {
+          "year": 2022,
+          "month": 12,
+          "ndvi": 0.239,
+          "ndwi": -0.322,
+          "irrigated_fraction": 0.343,
+          "water_fraction": 0.006
+        },
+        {
+          "year": 2023,
+          "month": 12,
+          "ndvi": 0.257,
+          "ndwi": -0.336,
+          "irrigated_fraction": 0.361,
+          "water_fraction": 0.015
+        },
+        {
+          "year": 2024,
+          "month": 12,
+          "ndvi": 0.265,
+          "ndwi": -0.342,
+          "irrigated_fraction": 0.388,
+          "water_fraction": 0.011
+        },
+        {
+          "year": 2025,
+          "month": 12,
+          "ndvi": 0.293,
+          "ndwi": -0.364,
+          "irrigated_fraction": 0.44,
+          "water_fraction": 0.004
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "ndvi": 0.222,
+          "ndwi": -0.313,
+          "irrigated_fraction": 0.278,
+          "water_fraction": 0.01
+        }
+      ],
+      "observed_on": "2026-11-30",
+      "status": {
+        "level": "green",
+        "label": "Flowing & Irrigating"
+      },
+      "metric": {
+        "label": "Irrigated farmland",
+        "value": 27.8,
+        "unit": "%",
+        "display": "Active Irrigation",
+        "irrigated_pct": 27.8,
+        "seasonal_baseline_pct": 37.3,
+        "ndvi": 0.222,
+        "ndwi": -0.313,
+        "water_pct": 1.0,
+        "irrigated_ndvi_threshold": 0.3
+      }
+    }
+  ],
+  "trends": {
+    "tabariyya_levels": {
+      "monthly": [
+        {
+          "month": "2012-01",
+          "mean_m": -213.43,
+          "min_m": -213.65,
+          "max_m": -213.14
+        },
+        {
+          "month": "2012-02",
+          "mean_m": -212.774,
+          "min_m": -213.105,
+          "max_m": -212.41
+        },
+        {
+          "month": "2012-03",
+          "mean_m": -211.858,
+          "min_m": -212.37,
+          "max_m": -211.555
+        },
+        {
+          "month": "2012-04",
+          "mean_m": -211.406,
+          "min_m": -211.54,
+          "max_m": -211.335
+        },
+        {
+          "month": "2012-05",
+          "mean_m": -211.326,
+          "min_m": -211.36,
+          "max_m": -211.315
+        },
+        {
+          "month": "2012-06",
+          "mean_m": -211.425,
+          "min_m": -211.5,
+          "max_m": -211.36
+        },
+        {
+          "month": "2012-07",
+          "mean_m": -211.646,
+          "min_m": -211.785,
+          "max_m": -211.51
+        },
+        {
+          "month": "2012-08",
+          "mean_m": -211.931,
+          "min_m": -212.08,
+          "max_m": -211.79
+        },
+        {
+          "month": "2012-09",
+          "mean_m": -212.191,
+          "min_m": -212.29,
+          "max_m": -212.09
+        },
+        {
+          "month": "2012-10",
+          "mean_m": -212.362,
+          "min_m": -212.41,
+          "max_m": -212.3
+        },
+        {
+          "month": "2012-11",
+          "mean_m": -212.409,
+          "min_m": -212.435,
+          "max_m": -212.395
+        },
+        {
+          "month": "2012-12",
+          "mean_m": -212.209,
+          "min_m": -212.4,
+          "max_m": -211.91
+        },
+        {
+          "month": "2013-01",
+          "mean_m": -211.16,
+          "min_m": -211.9,
+          "max_m": -210.71
+        },
+        {
+          "month": "2013-02",
+          "mean_m": -210.407,
+          "min_m": -210.66,
+          "max_m": -210.2
+        },
+        {
+          "month": "2013-03",
+          "mean_m": -210.059,
+          "min_m": -210.185,
+          "max_m": -209.96
+        },
+        {
+          "month": "2013-04",
+          "mean_m": -209.923,
+          "min_m": -209.955,
+          "max_m": -209.86
+        },
+        {
+          "month": "2013-05",
+          "mean_m": -209.911,
+          "min_m": -209.985,
+          "max_m": -209.86
+        },
+        {
+          "month": "2013-06",
+          "mean_m": -210.09,
+          "min_m": -210.195,
+          "max_m": -209.99
+        },
+        {
+          "month": "2013-07",
+          "mean_m": -210.364,
+          "min_m": -210.525,
+          "max_m": -210.2
+        },
+        {
+          "month": "2013-08",
+          "mean_m": -210.683,
+          "min_m": -210.82,
+          "max_m": -210.54
+        },
+        {
+          "month": "2013-09",
+          "mean_m": -210.95,
+          "min_m": -211.065,
+          "max_m": -210.83
+        },
+        {
+          "month": "2013-10",
+          "mean_m": -211.209,
+          "min_m": -211.315,
+          "max_m": -211.08
+        },
+        {
+          "month": "2013-11",
+          "mean_m": -211.377,
+          "min_m": -211.405,
+          "max_m": -211.32
+        },
+        {
+          "month": "2013-12",
+          "mean_m": -211.337,
+          "min_m": -211.41,
+          "max_m": -211.285
+        },
+        {
+          "month": "2014-01",
+          "mean_m": -211.227,
+          "min_m": -211.29,
+          "max_m": -211.18
+        },
+        {
+          "month": "2014-02",
+          "mean_m": -211.158,
+          "min_m": -211.18,
+          "max_m": -211.14
+        },
+        {
+          "month": "2014-03",
+          "mean_m": -211.061,
+          "min_m": -211.14,
+          "max_m": -211.015
+        },
+        {
+          "month": "2014-04",
+          "mean_m": -211.023,
+          "min_m": -211.07,
+          "max_m": -211.01
+        },
+        {
+          "month": "2014-05",
+          "mean_m": -211.156,
+          "min_m": -211.29,
+          "max_m": -211.08
+        },
+        {
+          "month": "2014-06",
+          "mean_m": -211.451,
+          "min_m": -211.6,
+          "max_m": -211.305
+        },
+        {
+          "month": "2014-07",
+          "mean_m": -211.822,
+          "min_m": -212.035,
+          "max_m": -211.61
+        },
+        {
+          "month": "2014-08",
+          "mean_m": -212.224,
+          "min_m": -212.4,
+          "max_m": -212.05
+        },
+        {
+          "month": "2014-09",
+          "mean_m": -212.552,
+          "min_m": -212.685,
+          "max_m": -212.41
+        },
+        {
+          "month": "2014-10",
+          "mean_m": -212.779,
+          "min_m": -212.845,
+          "max_m": -212.695
+        },
+        {
+          "month": "2014-11",
+          "mean_m": -212.846,
+          "min_m": -212.87,
+          "max_m": -212.82
+        },
+        {
+          "month": "2014-12",
+          "mean_m": -212.833,
+          "min_m": -212.84,
+          "max_m": -212.825
+        },
+        {
+          "month": "2015-01",
+          "mean_m": -212.704,
+          "min_m": -212.84,
+          "max_m": -212.6
+        },
+        {
+          "month": "2015-02",
+          "mean_m": -212.4,
+          "min_m": -212.595,
+          "max_m": -212.13
+        },
+        {
+          "month": "2015-03",
+          "mean_m": -211.985,
+          "min_m": -212.12,
+          "max_m": -211.89
+        },
+        {
+          "month": "2015-04",
+          "mean_m": -211.815,
+          "min_m": -211.885,
+          "max_m": -211.76
+        },
+        {
+          "month": "2015-05",
+          "mean_m": -211.792,
+          "min_m": -211.855,
+          "max_m": -211.76
+        },
+        {
+          "month": "2015-06",
+          "mean_m": -211.977,
+          "min_m": -212.095,
+          "max_m": -211.86
+        },
+        {
+          "month": "2015-07",
+          "mean_m": -212.229,
+          "min_m": -212.35,
+          "max_m": -212.1
+        },
+        {
+          "month": "2015-08",
+          "mean_m": -212.5,
+          "min_m": -212.64,
+          "max_m": -212.365
+        },
+        {
+          "month": "2015-09",
+          "mean_m": -212.725,
+          "min_m": -212.805,
+          "max_m": -212.65
+        },
+        {
+          "month": "2015-10",
+          "mean_m": -212.874,
+          "min_m": -212.93,
+          "max_m": -212.81
+        },
+        {
+          "month": "2015-11",
+          "mean_m": -212.982,
+          "min_m": -213.02,
+          "max_m": -212.935
+        },
+        {
+          "month": "2015-12",
+          "mean_m": -213.028,
+          "min_m": -213.04,
+          "max_m": -213.005
+        },
+        {
+          "month": "2016-01",
+          "mean_m": -212.9,
+          "min_m": -213.0,
+          "max_m": -212.82
+        },
+        {
+          "month": "2016-02",
+          "mean_m": -212.701,
+          "min_m": -212.815,
+          "max_m": -212.585
+        },
+        {
+          "month": "2016-03",
+          "mean_m": -212.509,
+          "min_m": -212.58,
+          "max_m": -212.43
+        },
+        {
+          "month": "2016-04",
+          "mean_m": -212.379,
+          "min_m": -212.425,
+          "max_m": -212.35
+        },
+        {
+          "month": "2016-05",
+          "mean_m": -212.421,
+          "min_m": -212.5,
+          "max_m": -212.365
+        },
+        {
+          "month": "2016-06",
+          "mean_m": -212.642,
+          "min_m": -212.755,
+          "max_m": -212.51
+        },
+        {
+          "month": "2016-07",
+          "mean_m": -212.906,
+          "min_m": -213.06,
+          "max_m": -212.76
+        },
+        {
+          "month": "2016-08",
+          "mean_m": -213.194,
+          "min_m": -213.315,
+          "max_m": -213.065
+        },
+        {
+          "month": "2016-09",
+          "mean_m": -213.447,
+          "min_m": -213.55,
+          "max_m": -213.32
+        },
+        {
+          "month": "2016-10",
+          "mean_m": -213.646,
+          "min_m": -213.715,
+          "max_m": -213.56
+        },
+        {
+          "month": "2016-11",
+          "mean_m": -213.773,
+          "min_m": -213.835,
+          "max_m": -213.71
+        },
+        {
+          "month": "2016-12",
+          "mean_m": -213.723,
+          "min_m": -213.84,
+          "max_m": -213.605
+        },
+        {
+          "month": "2017-01",
+          "mean_m": -213.505,
+          "min_m": -213.6,
+          "max_m": -213.385
+        },
+        {
+          "month": "2017-02",
+          "mean_m": -213.261,
+          "min_m": -213.38,
+          "max_m": -213.165
+        },
+        {
+          "month": "2017-03",
+          "mean_m": -213.077,
+          "min_m": -213.16,
+          "max_m": -213.0
+        },
+        {
+          "month": "2017-04",
+          "mean_m": -212.954,
+          "min_m": -213.0,
+          "max_m": -212.92
+        },
+        {
+          "month": "2017-05",
+          "mean_m": -213.009,
+          "min_m": -213.105,
+          "max_m": -212.96
+        },
+        {
+          "month": "2017-06",
+          "mean_m": -213.227,
+          "min_m": -213.335,
+          "max_m": -213.11
+        },
+        {
+          "month": "2017-07",
+          "mean_m": -213.461,
+          "min_m": -213.6,
+          "max_m": -213.34
+        },
+        {
+          "month": "2017-08",
+          "mean_m": -213.741,
+          "min_m": -213.875,
+          "max_m": -213.61
+        },
+        {
+          "month": "2017-09",
+          "mean_m": -213.995,
+          "min_m": -214.11,
+          "max_m": -213.885
+        },
+        {
+          "month": "2017-10",
+          "mean_m": -214.188,
+          "min_m": -214.26,
+          "max_m": -214.12
+        },
+        {
+          "month": "2017-11",
+          "mean_m": -214.307,
+          "min_m": -214.34,
+          "max_m": -214.26
+        },
+        {
+          "month": "2017-12",
+          "mean_m": -214.374,
+          "min_m": -214.395,
+          "max_m": -214.35
+        },
+        {
+          "month": "2018-01",
+          "mean_m": -214.206,
+          "min_m": -214.37,
+          "max_m": -213.94
+        },
+        {
+          "month": "2018-02",
+          "mean_m": -213.785,
+          "min_m": -213.93,
+          "max_m": -213.57
+        },
+        {
+          "month": "2018-03",
+          "mean_m": -213.476,
+          "min_m": -213.56,
+          "max_m": -213.43
+        },
+        {
+          "month": "2018-04",
+          "mean_m": -213.393,
+          "min_m": -213.43,
+          "max_m": -213.355
+        },
+        {
+          "month": "2018-05",
+          "mean_m": -213.384,
+          "min_m": -213.45,
+          "max_m": -213.36
+        },
+        {
+          "month": "2018-06",
+          "mean_m": -213.555,
+          "min_m": -213.67,
+          "max_m": -213.46
+        },
+        {
+          "month": "2018-07",
+          "mean_m": -213.811,
+          "min_m": -213.94,
+          "max_m": -213.685
+        },
+        {
+          "month": "2018-08",
+          "mean_m": -214.094,
+          "min_m": -214.215,
+          "max_m": -213.95
+        },
+        {
+          "month": "2018-09",
+          "mean_m": -214.32,
+          "min_m": -214.415,
+          "max_m": -214.22
+        },
+        {
+          "month": "2018-10",
+          "mean_m": -214.507,
+          "min_m": -214.61,
+          "max_m": -214.425
+        },
+        {
+          "month": "2018-11",
+          "mean_m": -214.65,
+          "min_m": -214.66,
+          "max_m": -214.62
+        },
+        {
+          "month": "2018-12",
+          "mean_m": -214.587,
+          "min_m": -214.66,
+          "max_m": -214.47
+        },
+        {
+          "month": "2019-01",
+          "mean_m": -213.983,
+          "min_m": -214.46,
+          "max_m": -213.575
+        },
+        {
+          "month": "2019-02",
+          "mean_m": -213.283,
+          "min_m": -213.56,
+          "max_m": -212.915
+        },
+        {
+          "month": "2019-03",
+          "mean_m": -212.43,
+          "min_m": -212.845,
+          "max_m": -212.07
+        },
+        {
+          "month": "2019-04",
+          "mean_m": -211.535,
+          "min_m": -211.96,
+          "max_m": -211.295
+        },
+        {
+          "month": "2019-05",
+          "mean_m": -211.215,
+          "min_m": -211.285,
+          "max_m": -211.185
+        },
+        {
+          "month": "2019-06",
+          "mean_m": -211.219,
+          "min_m": -211.26,
+          "max_m": -211.185
+        },
+        {
+          "month": "2019-07",
+          "mean_m": -211.334,
+          "min_m": -211.41,
+          "max_m": -211.26
+        },
+        {
+          "month": "2019-08",
+          "mean_m": -211.484,
+          "min_m": -211.555,
+          "max_m": -211.41
+        },
+        {
+          "month": "2019-09",
+          "mean_m": -211.659,
+          "min_m": -211.72,
+          "max_m": -211.56
+        },
+        {
+          "month": "2019-10",
+          "mean_m": -211.771,
+          "min_m": -211.815,
+          "max_m": -211.72
+        },
+        {
+          "month": "2019-11",
+          "mean_m": -211.858,
+          "min_m": -211.9,
+          "max_m": -211.82
+        },
+        {
+          "month": "2019-12",
+          "mean_m": -211.806,
+          "min_m": -211.9,
+          "max_m": -211.55
+        },
+        {
+          "month": "2020-01",
+          "mean_m": -210.849,
+          "min_m": -211.54,
+          "max_m": -210.3
+        },
+        {
+          "month": "2020-02",
+          "mean_m": -209.958,
+          "min_m": -210.27,
+          "max_m": -209.71
+        },
+        {
+          "month": "2020-03",
+          "mean_m": -209.436,
+          "min_m": -209.68,
+          "max_m": -209.175
+        },
+        {
+          "month": "2020-04",
+          "mean_m": -209.009,
+          "min_m": -209.16,
+          "max_m": -208.92
+        },
+        {
+          "month": "2020-05",
+          "mean_m": -208.918,
+          "min_m": -208.98,
+          "max_m": -208.89
+        },
+        {
+          "month": "2020-06",
+          "mean_m": -209.051,
+          "min_m": -209.13,
+          "max_m": -208.98
+        },
+        {
+          "month": "2020-07",
+          "mean_m": -209.251,
+          "min_m": -209.37,
+          "max_m": -209.135
+        },
+        {
+          "month": "2020-08",
+          "mean_m": -209.467,
+          "min_m": -209.53,
+          "max_m": -209.385
+        },
+        {
+          "month": "2020-09",
+          "mean_m": -209.628,
+          "min_m": -209.745,
+          "max_m": -209.53
+        },
+        {
+          "month": "2020-10",
+          "mean_m": -209.869,
+          "min_m": -209.975,
+          "max_m": -209.75
+        },
+        {
+          "month": "2020-11",
+          "mean_m": -209.983,
+          "min_m": -210.005,
+          "max_m": -209.94
+        },
+        {
+          "month": "2020-12",
+          "mean_m": -209.93,
+          "min_m": -209.975,
+          "max_m": -209.885
+        },
+        {
+          "month": "2021-01",
+          "mean_m": -209.841,
+          "min_m": -209.96,
+          "max_m": -209.655
+        },
+        {
+          "month": "2021-02",
+          "mean_m": -209.493,
+          "min_m": -209.65,
+          "max_m": -209.3
+        },
+        {
+          "month": "2021-03",
+          "mean_m": -209.225,
+          "min_m": -209.295,
+          "max_m": -209.155
+        },
+        {
+          "month": "2021-04",
+          "mean_m": -209.116,
+          "min_m": -209.15,
+          "max_m": -209.1
+        },
+        {
+          "month": "2021-05",
+          "mean_m": -209.232,
+          "min_m": -209.335,
+          "max_m": -209.15
+        },
+        {
+          "month": "2021-06",
+          "mean_m": -209.473,
+          "min_m": -209.59,
+          "max_m": -209.34
+        },
+        {
+          "month": "2021-07",
+          "mean_m": -209.706,
+          "min_m": -209.82,
+          "max_m": -209.6
+        },
+        {
+          "month": "2021-08",
+          "mean_m": -209.945,
+          "min_m": -210.06,
+          "max_m": -209.83
+        },
+        {
+          "month": "2021-09",
+          "mean_m": -210.193,
+          "min_m": -210.305,
+          "max_m": -210.065
+        },
+        {
+          "month": "2021-10",
+          "mean_m": -210.4,
+          "min_m": -210.475,
+          "max_m": -210.31
+        },
+        {
+          "month": "2021-11",
+          "mean_m": -210.585,
+          "min_m": -210.68,
+          "max_m": -210.475
+        },
+        {
+          "month": "2021-12",
+          "mean_m": -210.743,
+          "min_m": -210.78,
+          "max_m": -210.685
+        },
+        {
+          "month": "2022-01",
+          "mean_m": -210.621,
+          "min_m": -210.725,
+          "max_m": -210.32
+        },
+        {
+          "month": "2022-02",
+          "mean_m": -209.968,
+          "min_m": -210.28,
+          "max_m": -209.73
+        },
+        {
+          "month": "2022-03",
+          "mean_m": -209.468,
+          "min_m": -209.71,
+          "max_m": -209.165
+        },
+        {
+          "month": "2022-04",
+          "mean_m": -209.066,
+          "min_m": -209.155,
+          "max_m": -209.015
+        },
+        {
+          "month": "2022-05",
+          "mean_m": -209.078,
+          "min_m": -209.14,
+          "max_m": -209.025
+        },
+        {
+          "month": "2022-06",
+          "mean_m": -209.218,
+          "min_m": -209.275,
+          "max_m": -209.15
+        },
+        {
+          "month": "2022-07",
+          "mean_m": -209.381,
+          "min_m": -209.485,
+          "max_m": -209.29
+        },
+        {
+          "month": "2022-08",
+          "mean_m": -209.589,
+          "min_m": -209.685,
+          "max_m": -209.49
+        },
+        {
+          "month": "2022-09",
+          "mean_m": -209.835,
+          "min_m": -209.995,
+          "max_m": -209.69
+        },
+        {
+          "month": "2022-10",
+          "mean_m": -210.135,
+          "min_m": -210.25,
+          "max_m": -210.005
+        },
+        {
+          "month": "2022-11",
+          "mean_m": -210.349,
+          "min_m": -210.42,
+          "max_m": -210.255
+        },
+        {
+          "month": "2022-12",
+          "mean_m": -210.471,
+          "min_m": -210.515,
+          "max_m": -210.42
+        },
+        {
+          "month": "2023-01",
+          "mean_m": -210.543,
+          "min_m": -210.565,
+          "max_m": -210.52
+        },
+        {
+          "month": "2023-02",
+          "mean_m": -210.317,
+          "min_m": -210.5,
+          "max_m": -210.22
+        },
+        {
+          "month": "2023-03",
+          "mean_m": -210.159,
+          "min_m": -210.215,
+          "max_m": -210.06
+        },
+        {
+          "month": "2023-04",
+          "mean_m": -209.982,
+          "min_m": -210.06,
+          "max_m": -209.935
+        },
+        {
+          "month": "2023-05",
+          "mean_m": -209.977,
+          "min_m": -210.025,
+          "max_m": -209.935
+        },
+        {
+          "month": "2023-06",
+          "mean_m": -210.134,
+          "min_m": -210.245,
+          "max_m": -210.035
+        },
+        {
+          "month": "2023-07",
+          "mean_m": -210.426,
+          "min_m": -210.595,
+          "max_m": -210.27
+        },
+        {
+          "month": "2023-08",
+          "mean_m": -210.791,
+          "min_m": -210.985,
+          "max_m": -210.605
+        },
+        {
+          "month": "2023-09",
+          "mean_m": -211.153,
+          "min_m": -211.295,
+          "max_m": -210.995
+        },
+        {
+          "month": "2023-10",
+          "mean_m": -211.414,
+          "min_m": -211.495,
+          "max_m": -211.305
+        },
+        {
+          "month": "2023-11",
+          "mean_m": -211.535,
+          "min_m": -211.56,
+          "max_m": -211.5
+        },
+        {
+          "month": "2023-12",
+          "mean_m": -211.515,
+          "min_m": -211.575,
+          "max_m": -211.38
+        },
+        {
+          "month": "2024-01",
+          "mean_m": -211.152,
+          "min_m": -211.375,
+          "max_m": -210.65
+        },
+        {
+          "month": "2024-02",
+          "mean_m": -210.026,
+          "min_m": -210.59,
+          "max_m": -209.705
+        },
+        {
+          "month": "2024-03",
+          "mean_m": -209.579,
+          "min_m": -209.7,
+          "max_m": -209.45
+        },
+        {
+          "month": "2024-04",
+          "mean_m": -209.381,
+          "min_m": -209.445,
+          "max_m": -209.325
+        },
+        {
+          "month": "2024-05",
+          "mean_m": -209.387,
+          "min_m": -209.47,
+          "max_m": -209.325
+        },
+        {
+          "month": "2024-06",
+          "mean_m": -209.618,
+          "min_m": -209.78,
+          "max_m": -209.48
+        },
+        {
+          "month": "2024-07",
+          "mean_m": -209.964,
+          "min_m": -210.14,
+          "max_m": -209.79
+        },
+        {
+          "month": "2024-08",
+          "mean_m": -210.32,
+          "min_m": -210.5,
+          "max_m": -210.145
+        },
+        {
+          "month": "2024-09",
+          "mean_m": -210.701,
+          "min_m": -210.865,
+          "max_m": -210.52
+        },
+        {
+          "month": "2024-10",
+          "mean_m": -211.005,
+          "min_m": -211.13,
+          "max_m": -210.88
+        },
+        {
+          "month": "2024-11",
+          "mean_m": -211.231,
+          "min_m": -211.295,
+          "max_m": -211.14
+        },
+        {
+          "month": "2024-12",
+          "mean_m": -211.357,
+          "min_m": -211.405,
+          "max_m": -211.295
+        },
+        {
+          "month": "2025-01",
+          "mean_m": -211.272,
+          "min_m": -211.285,
+          "max_m": -211.26
+        },
+        {
+          "month": "2025-02",
+          "mean_m": -211.242,
+          "min_m": -211.27,
+          "max_m": -211.22
+        },
+        {
+          "month": "2025-03",
+          "mean_m": -211.288,
+          "min_m": -211.32,
+          "max_m": -211.25
+        },
+        {
+          "month": "2025-04",
+          "mean_m": -211.385,
+          "min_m": -211.455,
+          "max_m": -211.325
+        },
+        {
+          "month": "2025-05",
+          "mean_m": -211.587,
+          "min_m": -211.72,
+          "max_m": -211.47
+        },
+        {
+          "month": "2025-06",
+          "mean_m": -211.899,
+          "min_m": -212.065,
+          "max_m": -211.74
+        },
+        {
+          "month": "2025-07",
+          "mean_m": -212.256,
+          "min_m": -212.41,
+          "max_m": -212.08
+        },
+        {
+          "month": "2025-08",
+          "mean_m": -212.591,
+          "min_m": -212.77,
+          "max_m": -212.42
+        },
+        {
+          "month": "2025-09",
+          "mean_m": -212.926,
+          "min_m": -213.06,
+          "max_m": -212.78
+        },
+        {
+          "month": "2025-10",
+          "mean_m": -213.179,
+          "min_m": -213.285,
+          "max_m": -213.065
+        },
+        {
+          "month": "2025-11",
+          "mean_m": -213.361,
+          "min_m": -213.435,
+          "max_m": -213.295
+        },
+        {
+          "month": "2025-12",
+          "mean_m": -213.419,
+          "min_m": -213.445,
+          "max_m": -213.385
+        },
+        {
+          "month": "2026-01",
+          "mean_m": -213.291,
+          "min_m": -213.38,
+          "max_m": -213.235
+        },
+        {
+          "month": "2026-02",
+          "mean_m": -213.139,
+          "min_m": -213.23,
+          "max_m": -213.07
+        },
+        {
+          "month": "2026-03",
+          "mean_m": -212.971,
+          "min_m": -213.075,
+          "max_m": -212.765
+        },
+        {
+          "month": "2026-04",
+          "mean_m": -212.599,
+          "min_m": -212.745,
+          "max_m": -212.52
+        },
+        {
+          "month": "2026-05",
+          "mean_m": -212.537,
+          "min_m": -212.58,
+          "max_m": -212.51
+        },
+        {
+          "month": "2026-06",
+          "mean_m": -212.651,
+          "min_m": -212.75,
+          "max_m": -212.575
+        },
+        {
+          "month": "2026-07",
+          "mean_m": -212.883,
+          "min_m": -213.01,
+          "max_m": -212.755
+        },
+        {
+          "month": "2026-08",
+          "mean_m": -213.151,
+          "min_m": -213.29,
+          "max_m": -213.015
+        },
+        {
+          "month": "2026-09",
+          "mean_m": -213.459,
+          "min_m": -213.59,
+          "max_m": -213.3
+        },
+        {
+          "month": "2026-10",
+          "mean_m": -213.677,
+          "min_m": -213.72,
+          "max_m": -213.595
+        },
+        {
+          "month": "2026-11",
+          "mean_m": -213.728,
+          "min_m": -213.745,
+          "max_m": -213.705
+        },
+        {
+          "month": "2026-12",
+          "mean_m": -213.707,
+          "min_m": -213.73,
+          "max_m": -213.67
+        }
+      ],
+      "yearly": [
+        {
+          "year": 2012,
+          "highest_m": -211.315,
+          "lowest_m": -213.65
+        },
+        {
+          "year": 2013,
+          "highest_m": -209.86,
+          "lowest_m": -211.9
+        },
+        {
+          "year": 2014,
+          "highest_m": -211.01,
+          "lowest_m": -212.87
+        },
+        {
+          "year": 2015,
+          "highest_m": -211.76,
+          "lowest_m": -213.04
+        },
+        {
+          "year": 2016,
+          "highest_m": -212.35,
+          "lowest_m": -213.84
+        },
+        {
+          "year": 2017,
+          "highest_m": -212.92,
+          "lowest_m": -214.395
+        },
+        {
+          "year": 2018,
+          "highest_m": -213.355,
+          "lowest_m": -214.66
+        },
+        {
+          "year": 2019,
+          "highest_m": -211.185,
+          "lowest_m": -214.46
+        },
+        {
+          "year": 2020,
+          "highest_m": -208.89,
+          "lowest_m": -211.54
+        },
+        {
+          "year": 2021,
+          "highest_m": -209.1,
+          "lowest_m": -210.78
+        },
+        {
+          "year": 2022,
+          "highest_m": -209.015,
+          "lowest_m": -210.725
+        },
+        {
+          "year": 2023,
+          "highest_m": -209.935,
+          "lowest_m": -211.575
+        },
+        {
+          "year": 2024,
+          "highest_m": -209.325,
+          "lowest_m": -211.405
+        },
+        {
+          "year": 2025,
+          "highest_m": -211.22,
+          "lowest_m": -213.445
+        },
+        {
+          "year": 2026,
+          "highest_m": -212.51,
+          "lowest_m": -213.745
+        }
+      ],
+      "upper_red_line_m": -208.8,
+      "lower_red_line_m": -213.0
+    }
+  },
+  "disclaimer": "This tool monitors real-world hydrology and agriculture using public remote-sensing data for educational and geographic reference."
+}

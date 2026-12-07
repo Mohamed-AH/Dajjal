@@ -18,7 +18,8 @@ A small single-page dashboard that tracks the live and historical environmental 
 
 ```
 fetcher/   Python data fetcher (step 2)
-frontend/  Three.js dashboard (step 3)
+frontend/  Three.js dashboard (step 3), see frontend/README.md
+tools/     one-off scripts that build the vendored terrain grid and Three.js bundle
 data/      status.json + cached baselines used as fallback
 docs/      data-sources.md: where the data comes from and which keys you need
 ```
