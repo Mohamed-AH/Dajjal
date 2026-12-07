@@ -662,6 +662,10 @@ def build_vegetation_site(site_id: str, sources: list, baseline: dict, today: da
             "date": obs["date"], "source": src.name, "source_key": src.key, "verified_at": iso(now),
         }
         series = seasonal_series(src, site_id, site, today, baseline, with_ndwi, offline)
+        if not any(r["year"] == today.year for r in series):
+            # No clear scene yet this month: show the latest reading as this year's bar.
+            series.append({"year": today.year, "month": today.month,
+                           **{f: r3(obs.get(f)) for f in ("ndvi", "ndwi", "irrigated_fraction", "water_fraction")}})
     else:
         obs = b if b.get("ndvi") is not None else None
         is_live = False
