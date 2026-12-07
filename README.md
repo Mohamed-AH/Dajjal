@@ -1,4 +1,4 @@
-# Baysan, Tabariyya & Zughar — Environmental Status Monitor
+# Dajjal: Baysan, Tabariyya & Zughar Environmental Status Monitor
 
 A small single-page dashboard that tracks the live and historical environmental status of three sites referenced in Sahih Muslim 2942a:
 
