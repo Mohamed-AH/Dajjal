@@ -100,6 +100,7 @@ function render() {
   renderHeader(data, source);
   renderCards(data);
   renderDistances(data);
+  renderProfile(data);
   renderLakeChart(data);
   renderSeasonal(data);
   if (data.disclaimer) $("#disclaimer").textContent = data.disclaimer;
@@ -204,7 +205,7 @@ function renderDistances(data) {
 
 function renderCards(data) {
   const html = data.sites
-    .map((s) => {
+    .map((s, i) => {
       const lvl = ["green", "amber"].includes(s.status?.level) ? s.status.level : "unknown";
       const lat = s.coordinates?.lat, lon = s.coordinates?.lon;
       const observed = fmtDate(s.observed_on);
@@ -213,18 +214,17 @@ function renderCards(data) {
         ? `<span class="badge badge-live">Live</span>`
         : `<span class="badge" title="${esc(s.fallback_reason || "")}">${esc(s.badge || "Cached baseline")}${verified ? ` · ${verified}` : ""}</span>`;
       return `
-      <article class="card" id="card-${esc(s.id)}" data-site="${esc(s.id)}">
+      <article class="card" id="card-${esc(s.id)}" data-site="${esc(s.id)}" style="--i:${i}">
         <div class="card-top">
-          <div>
-            <h3>${esc(s.name_en)}</h3>
-            <div class="name-ar" lang="ar" dir="rtl">${esc(s.name_ar)}</div>
-          </div>
+          <span class="card-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <h3>${esc(s.name_en)}</h3>
+          <div class="name-ar" lang="ar" dir="rtl">${esc(s.name_ar)}</div>
         </div>
         <div class="coords">
-          ${fmt(lat)}° N, ${fmt(lon)}° E
+          <span class="place">${esc(s.modern_location)}</span>
+          ${fmt(lat)}° N &nbsp;${fmt(lon)}° E
           <a href="${esc(s.map_links?.openstreetmap)}" target="_blank" rel="noopener">OpenStreetMap</a>
           <a href="${esc(s.map_links?.google_maps)}" target="_blank" rel="noopener">Google Maps</a>
-          <div>${esc(s.modern_location)}</div>
         </div>
         <div class="status-row">
           <span class="pill pill-${lvl}">${statusIcon(lvl)}${esc(s.status?.label || "Unknown")}</span>
@@ -241,6 +241,120 @@ function renderCards(data) {
     })
     .join("");
   $("#cards").innerHTML = html;
+}
+
+// ---------------------------------------------------------------------------
+// Hero: valley-floor profile from the Sea of Galilee to the Dead Sea
+// ---------------------------------------------------------------------------
+let terrainPromise = null;
+function loadTerrainGrid() {
+  terrainPromise ??= fetch("data/terrain.bin").then((r) => {
+    if (!r.ok) throw new Error(`terrain HTTP ${r.status}`);
+    return r.arrayBuffer();
+  }).then((buf) => {
+    const dv = new DataView(buf);
+    const cols = dv.getUint16(0, true), rows = dv.getUint16(2, true);
+    return { cols, rows, west: dv.getFloat32(4, true), south: dv.getFloat32(8, true), east: dv.getFloat32(12, true),
+      north: dv.getFloat32(16, true), elev: new Int16Array(buf.slice(20, 20 + cols * rows * 2)) };
+  });
+  return terrainPromise;
+}
+
+// Approximate centre line of the rift floor, by latitude.
+const RIFT_AXIS = [[33.05, 35.61], [32.85, 35.59], [32.6, 35.56], [32.2, 35.56], [31.8, 35.53], [31.4, 35.48], [31.0, 35.45], [30.85, 35.40]];
+function riftLon(lat) {
+  for (let i = 1; i < RIFT_AXIS.length; i++) {
+    const [a, la] = RIFT_AXIS[i - 1], [b, lb] = RIFT_AXIS[i];
+    if (lat <= a && lat >= b) return la + ((lat - a) / (b - a)) * (lb - la);
+  }
+  return 35.5;
+}
+
+let profileDrawn = false;
+async function renderProfile(data) {
+  const box = $("#profile");
+  let T;
+  try { T = await loadTerrainGrid(); } catch { box.closest(".profile").hidden = true; return; }
+  const floor = [];
+  for (let r = 0; r < T.rows; r++) {
+    const lat = T.north - ((T.north - T.south) * r) / (T.rows - 1);
+    const c0 = riftLon(lat);
+    let m = Infinity;
+    for (let c = 0; c < T.cols; c++) {
+      const lon = T.west + ((T.east - T.west) * c) / (T.cols - 1);
+      if (Math.abs(lon - c0) <= 0.1) m = Math.min(m, T.elev[r * T.cols + c]);
+    }
+    floor.push({ lat, e: m });
+  }
+  // light smoothing
+  const sm = floor.map((p, i) => ({ lat: p.lat, e: (floor[Math.max(0, i - 1)].e + 2 * p.e + floor[Math.min(floor.length - 1, i + 1)].e) / 4 }));
+
+  const W = Math.max(320, box.clientWidth || 1000), H = box.clientHeight || 170;
+  const narrow = W < 640;
+  const m = { l: 46, r: 12, t: narrow ? 58 : 30, b: 18 };
+  const top = 150, bottom = -760;
+  const X = (lat) => m.l + ((T.north - lat) / (T.north - T.south)) * (W - m.l - m.r);
+  const Y = (e) => m.t + ((top - e) / (top - bottom)) * (H - m.t - m.b);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Elevation profile of the Jordan Rift floor from north to south, showing the Sea of Galilee around 210 m and the Dead Sea around 430 m below sea level" });
+
+  // water bodies drawn as bowls below their surface (max depth ~45 m and ~300 m)
+  const lake = data.sites.find((s) => s.id === "tabariyya");
+  const lakeLevel = lake?.metric?.value ?? -212;
+  const bowl = (lat0, lat1, surface, depth) => {
+    const x0 = X(lat0), x1 = X(lat1), y = Y(surface), yb = Y(surface - depth);
+    return svgEl("path", { class: "water", d: `M${x0},${y}L${x1},${y}C${x1 - (x1 - x0) * 0.15},${yb} ${x0 + (x1 - x0) * 0.15},${yb} ${x0},${y}Z` });
+  };
+  svg.append(bowl(32.89, 32.70, lakeLevel, 45));
+  const deadSea = sm.filter((p) => p.lat < 31.78 && p.lat > 31.05 && p.e < -395);
+  const dsLevel = deadSea.length ? Math.max(...deadSea.map((p) => p.e)) : -430;
+  svg.append(bowl(31.77, 31.25, dsLevel, 300));
+
+  const pts = sm.map((p) => `${X(p.lat).toFixed(1)},${Y(Math.max(p.e, bottom)).toFixed(1)}`);
+  svg.append(svgEl("path", { class: "ground", d: `M${m.l},${H - m.b}L${pts.join("L")}L${W - m.r},${H - m.b}Z` }));
+  const line = svgEl("path", { class: "ground-line", d: `M${pts.join("L")}` });
+  svg.append(line);
+
+  // sea level
+  svg.append(svgEl("line", { class: "sea", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0) }));
+  svg.append(svgEl("text", { class: "sea-label", x: X(32.12), y: Y(0) - 6, "text-anchor": "middle" }, "SEA LEVEL"));
+  for (const v of [0, -200, -400]) svg.append(svgEl("text", { class: "axis", x: m.l - 8, y: Y(v) + 3, "text-anchor": "end" }, `${v === 0 ? "0" : "−" + Math.abs(v)} m`));
+  for (const la of [33, 32.5, 32, 31.5, 31]) svg.append(svgEl("text", { class: "axis", x: X(la), y: H - 2, "text-anchor": "middle" }, `${la.toFixed(1)}°N`));
+
+  // site markers
+  const floorAtLat = (lat) => sm.reduce((a, b) => (Math.abs(b.lat - lat) < Math.abs(a.lat - lat) ? b : a)).e;
+  const at = (lat, lon) => {
+    const r = Math.round(((T.north - lat) / (T.north - T.south)) * (T.rows - 1));
+    const c = Math.round(((lon - T.west) / (T.east - T.west)) * (T.cols - 1));
+    return T.elev[r * T.cols + c];
+  };
+  const sites = [
+    { id: "tabariyya", name: "Tabariyya", lat: 32.82, e: lakeLevel },
+    { id: "baysan", name: "Baysan", lat: 32.5, e: at(32.5, 35.5) },
+    { id: "zughar", name: "Zughar", lat: 31.04, e: at(31.04, 35.48) },
+    { id: null, name: "Dead Sea", lat: 31.5, e: dsLevel, note: "lowest land" },
+  ];
+  let lastX = -1e9, row = 0;
+  sites.forEach((s, i) => {
+    const xx = X(s.lat);
+    row = xx - lastX < 90 ? 1 - row : 0;
+    lastX = xx;
+    const g = svgEl("g", { class: "marker", style: `animation-delay:${1400 + i * 160}ms` });
+    const x = X(s.lat), y = s.id === "tabariyya" ? Y(s.e) : Y(floorAtLat(s.lat));
+    const ly = m.t - 12 - (narrow && row === 0 && i < sites.length - 1 && X(sites[i + 1].lat) - x < 90 ? 28 : 0);
+    g.append(svgEl("line", { class: "tick", x1: x, x2: x, y1: ly + 6, y2: y - 5 }));
+    g.append(svgEl("circle", { class: "site-dot", cx: x, cy: y, r: 4.5 }));
+    const anchor = x > W - 120 ? "end" : x < m.l + 60 ? "start" : "middle";
+    g.append(svgEl("text", { class: "site-name", x, y: ly - 4, "text-anchor": anchor }, s.name));
+    g.append(svgEl("text", { class: "site-elev", x, y: ly + 8, "text-anchor": anchor }, s.note ? s.note.toUpperCase() : `${Math.round(s.e)} m`.replace("-", "−")));
+    svg.append(g);
+  });
+
+  box.innerHTML = "";
+  box.append(svg);
+  const len = line.getTotalLength?.() || 3000;
+  line.style.setProperty("--len", Math.ceil(len));
+  if (profileDrawn) line.style.animation = "none", line.style.strokeDashoffset = "0";
+  profileDrawn = true;
 }
 
 // ---------------------------------------------------------------------------
@@ -280,9 +394,16 @@ function lakeSeries(data) {
   };
 }
 
+const animated = new Set();
+function animateOnce(el) {
+  el.classList.toggle("animate", !animated.has(el.id));
+  animated.add(el.id);
+}
+
 function renderLakeChart(data) {
   const box = $("#lake-chart");
   box.innerHTML = "";
+  animateOnce(box);
   const { kind, points } = lakeSeries(data);
   const lake = data.sites.find((s) => s.id === "tabariyya");
   const UPPER = data.trends?.tabariyya_levels?.upper_red_line_m ?? -208.8;
@@ -448,6 +569,7 @@ function renderSeasonal(data) {
 
 function barChart(fig, site, opt) {
   fig.innerHTML = `<figcaption>${esc(opt.title)}<span class="muted">${esc(opt.sub)}</span></figcaption>`;
+  animateOnce(fig);
   const rows = (site?.seasonal_comparison || []).filter((r) => opt.value(r) != null).sort((a, b) => a.year - b.year);
   if (!rows.length) {
     const empty = document.createElement("div");
@@ -474,7 +596,7 @@ function barChart(fig, site, opt) {
     // bar with rounded top, square baseline
     const x = cx - bw / 2, yb = H - m.b;
     const d = `M${x},${yb}V${yb - h + rad}Q${x},${yb - h} ${x + rad},${yb - h}H${x + bw - rad}Q${x + bw},${yb - h} ${x + bw},${yb - h + rad}V${yb}Z`;
-    const bar = svgEl("path", { class: `bar ${r.year === thisYear ? "bar-now" : ""}`, d });
+    const bar = svgEl("path", { class: `bar ${r.year === thisYear ? "bar-now" : ""}`, d, style: `animation-delay:${i * 70}ms` });
     svg.append(bar);
     if (r.year === thisYear || n <= 6) svg.append(svgEl("text", { class: "value", x: cx, y: y - 6, "text-anchor": "middle" }, opt.format(v)));
     svg.append(svgEl("text", { x: cx, y: H - m.b + 17, "text-anchor": "middle" }, String(r.year)));
@@ -540,7 +662,7 @@ $("#t-lower").addEventListener("change", () => state.data && renderLakeChart(sta
 let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (state.data) { renderLakeChart(state.data); renderSeasonal(state.data); } }, 150);
+  resizeTimer = setTimeout(() => { if (state.data) { renderLakeChart(state.data); renderSeasonal(state.data); renderProfile(state.data); } }, 150);
 });
 
 $("#cards").innerHTML = '<div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>';

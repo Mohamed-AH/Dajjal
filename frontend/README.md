@@ -8,7 +8,9 @@ Static dashboard: plain HTML, CSS and ES modules. No build step.
 | `app.js` | Loads `status.json`, renders the site cards, the lake trend chart (SVG) and the seasonal bars |
 | `terrain.js` | Three.js 3D relief of the Jordan Rift with a pin per site (coloured by status), nearby towns, rivers and a compass |
 | `globe.js` | Small locator globe that shows where the relief sits on Earth |
-| `styles.css` | Layout and light/dark theme |
+| `styles.css` | "Salt & Brine" theme: layout, light/dark palettes, load animation |
+| `fonts/` | Self-hosted woff2 fonts (Gloock, Bricolage Grotesque, Martian Mono, Reem Kufi), see `fonts/README.md` |
+| `assets/contours.svg` | Real elevation contours of the rift used as the page texture, built by `tools/build_contours.py` |
 | `data/terrain.bin` | 120×348 elevation grid (SRTM via AWS Terrain Tiles), built by `tools/build_terrain.py` |
 | `data/globe.png` | World map texture for the globe (Natural Earth 1:50m), built by `tools/build_globe_texture.py` |
 | `data/status.fallback.json` | Bundled snapshot of `data/status.json`, used only if no live copy can be reached |
