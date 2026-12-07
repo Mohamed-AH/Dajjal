@@ -6,51 +6,78 @@
   <title>Baysan, Tabariyya &amp; Zughar — Environmental Status Monitor</title>
   <meta name="description" content="Live and historical environmental status of three Jordan Rift sites referenced in Sahih Muslim 2942a: Baysan date palms, Lake Tabariyya and the spring of Zughar.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23257de0'/%3E%3Cpath d='M6 20c4-4 8 2 12-2s6-2 8 0' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314231f'/%3E%3Cpath d='M4 12h24' stroke='%23c23b1e' stroke-width='2'/%3E%3Cpath d='M4 16c4 6 8 9 12 9s8-3 12-9' stroke='%23efe7d6' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/three.bundle.min.js" as="script" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">{ "imports": { "three": "./vendor/three.bundle.min.js" } }</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <div>
-        <h1>Baysan, Tabariyya &amp; Zughar — Environmental Status Monitor</h1>
-        <p class="subtitle">Tracking the three places asked about in <cite>Sahih Muslim 2942a</cite> with public hydrology and satellite data.</p>
-      </div>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="hero wrap">
+    <div class="hero-bar reveal" style="--d:0">
+      <span class="kicker">Field monitor · Jordan Rift Valley · <span class="nowrap">32°N 35°E</span></span>
       <div class="updated">
         <div class="updated-text">
-          <span class="muted">Last updated</span>
+          <span class="kicker">Last updated</span>
           <time id="last-updated">Loading…</time>
           <span id="data-age" class="muted small"></span>
         </div>
         <button id="refresh" type="button" class="btn" title="Reload the latest published status.json">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Refresh</span>
         </button>
       </div>
     </div>
+
+    <div class="hero-main">
+      <div>
+        <h1 class="reveal" style="--d:1">
+          <span class="title-names">Baysan, Tabariyya <em>&amp;</em> Zughar</span>
+          <span class="title-sub">— Environmental Status Monitor</span>
+        </h1>
+        <p class="subtitle reveal" style="--d:2">Three places named in <cite>Sahih Muslim 2942a</cite>: a palm grove, a lake and a spring. They are watched here with public hydrology and satellite data, from 120 to 430 metres below the sea.</p>
+      </div>
+      <div class="hero-arabic reveal" style="--d:2" lang="ar" dir="rtl" aria-hidden="true">
+        <span>بيسان</span><span>طبرية</span><span>زغر</span>
+      </div>
+    </div>
+
+    <figure class="profile reveal" style="--d:3" aria-labelledby="profile-cap">
+      <div id="profile" class="profile-plot"></div>
+      <figcaption id="profile-cap" class="kicker">Valley floor, north to south · metres relative to sea level</figcaption>
+    </figure>
   </header>
 
   <main class="wrap">
     <div id="notice" class="notice" hidden></div>
 
     <section aria-labelledby="sites-h">
-      <h2 id="sites-h" class="visually-hidden">Monitored sites</h2>
+      <div class="section-head reveal" style="--d:4">
+        <span class="section-num">01</span>
+        <h2 id="sites-h">The three sites</h2>
+        <span class="rule"></span>
+      </div>
       <div id="cards" class="cards" aria-live="polite"></div>
     </section>
 
-    <section class="panel" aria-labelledby="relief-h">
+    <section class="panel reveal" style="--d:7" aria-labelledby="relief-h">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 id="relief-h">Jordan Rift relief</h2>
+        <span class="rule"></span>
+        <button id="reset-view" type="button" class="btn btn-quiet">Reset view</button>
+      </div>
       <div class="relief-intro">
         <div id="locator" class="locator" role="img" aria-label="Globe showing the Jordan Rift Valley at the eastern end of the Mediterranean, between Egypt, Saudi Arabia, Syria and Iraq">
-          <div class="locator-title">Where on Earth</div>
+          <div class="locator-title kicker">Where on Earth</div>
         </div>
         <div class="relief-intro-text">
-          <div class="panel-head">
-            <h2 id="relief-h">Jordan Rift relief</h2>
-            <button id="reset-view" type="button" class="btn btn-quiet">Reset view</button>
-          </div>
-          <p>All three sites lie in the <strong>Jordan Rift Valley</strong> in the Levant, at the eastern end of the Mediterranean, where Africa, Asia and Europe meet. The red circle on the globe marks the area of the 3D map below.</p>
+          <p class="lede">All three sites lie in the <strong>Jordan Rift Valley</strong> in the Levant, at the eastern end of the Mediterranean, where Africa, Asia and Europe meet. The red circle on the globe marks the area of the 3D map below.</p>
           <p class="muted small">The map runs about 245 km north to south, from the Sea of Galilee (about 210 m below sea level) down to the Dead Sea (about 430 m below, the lowest land on Earth), with Jordan to the east and Israel and the West Bank to the west. The Mediterranean coast is roughly 50 km west of Tiberias.</p>
           <p class="small distances" id="distances"></p>
           <p class="muted small">Elevation is exaggerated 6×. Drag either view to rotate it; scroll or pinch the map to zoom.</p>
@@ -61,15 +88,17 @@
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="lake-h">
+    <section class="panel reveal" style="--d:8" aria-labelledby="lake-h">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 id="lake-h">Lake Tabariyya water level</h2>
+        <span class="rule"></span>
+      </div>
       <div class="panel-head">
-        <div>
-          <h2 id="lake-h">Lake Tabariyya water level</h2>
-          <p class="muted small" id="lake-sub">Metres relative to sea level. Shaded band spans each period's lowest to highest reading.</p>
-        </div>
+        <p class="muted small" id="lake-sub">Metres relative to sea level. Shaded band spans each period's lowest to highest reading.</p>
         <div class="toggles" role="group" aria-label="Thresholds">
-          <label class="toggle"><input type="checkbox" id="t-upper" checked> <span class="swatch swatch-upper"></span> Upper Red Line (−208.8 m)</label>
-          <label class="toggle"><input type="checkbox" id="t-lower" checked> <span class="swatch swatch-lower"></span> Lower Red Line (−213.0 m)</label>
+          <label class="toggle"><input type="checkbox" id="t-upper" checked><span class="switch" aria-hidden="true"></span><span class="swatch swatch-upper"></span> Upper Red Line −208.8 m</label>
+          <label class="toggle"><input type="checkbox" id="t-lower" checked><span class="switch" aria-hidden="true"></span><span class="swatch swatch-lower"></span> Lower Red Line −213.0 m</label>
         </div>
       </div>
       <div id="lake-chart" class="chart"></div>
@@ -79,13 +108,13 @@
       </details>
     </section>
 
-    <section class="panel" aria-labelledby="season-h">
-      <div class="panel-head">
-        <div>
-          <h2 id="season-h">Same month, year by year</h2>
-          <p class="muted small" id="season-sub">Seasonal comparison of vegetation and irrigation for the current calendar month.</p>
-        </div>
+    <section class="panel reveal" style="--d:9" aria-labelledby="season-h">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 id="season-h">Same month, year by year</h2>
+        <span class="rule"></span>
       </div>
+      <p class="muted small" id="season-sub">Seasonal comparison of vegetation and irrigation for the current calendar month.</p>
       <div class="bars-grid">
         <figure class="bars" id="bars-baysan"></figure>
         <figure class="bars" id="bars-zughar"></figure>
@@ -94,9 +123,12 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p id="disclaimer">This tool monitors real-world hydrology and agriculture using public remote-sensing data for educational and geographic reference.</p>
-      <p class="muted small">Data: Israel Water Authority (data.gov.il), Copernicus Sentinel-2 / NASA MODIS, terrain from SRTM via AWS Terrain Tiles, world map from Natural Earth. <span id="sources-note"></span></p>
+    <div class="wrap footer-inner">
+      <div class="footer-mark" lang="ar" dir="rtl" aria-hidden="true">بيسان · طبرية · زغر</div>
+      <div>
+        <p id="disclaimer">This tool monitors real-world hydrology and agriculture using public remote-sensing data for educational and geographic reference.</p>
+        <p class="muted small">Data: Israel Water Authority (data.gov.il), Copernicus Sentinel-2 / NASA MODIS, terrain from SRTM via AWS Terrain Tiles, world map from Natural Earth. <span id="sources-note"></span></p>
+      </div>
     </div>
   </footer>
 

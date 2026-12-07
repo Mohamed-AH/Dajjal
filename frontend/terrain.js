@@ -8,7 +8,7 @@ import {
 
 const EXAG = 6;            // vertical exaggeration
 const KM_PER_DEG_LAT = 111.0;
-const STATUS_COLORS = { green: "#0aac23", amber: "#f2a600", unknown: "#9a9a9a" };
+const STATUS_COLORS = { green: "#4f8a2e", amber: "#e0a21a", unknown: "#9a9384" };
 
 // Hypsometric tints: [elevation m, colour]
 const RAMP = [
@@ -203,7 +203,7 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
     }
     const geo = new BufferGeometry();
     geo.setAttribute("position", new Float32BufferAttribute(pts, 3));
-    const line = new Line(geo, new LineDashedMaterial({ color: 0x1b1b1b, dashSize: 2.2, gapSize: 1.4, transparent: true, opacity: 0.85 }));
+    const line = new Line(geo, new LineDashedMaterial({ color: 0xc23b1e, dashSize: 2.2, gapSize: 1.4, transparent: true, opacity: 0.85 }));
     line.computeLineDistances();
     scene.add(line);
     const km = distanceKm(SITES[a], SITES[b]);
