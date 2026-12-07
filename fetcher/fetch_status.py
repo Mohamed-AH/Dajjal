@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily status fetcher for the Baysan, Tabariyya & Zughar monitor.
+"""Daily status fetcher for "The Three Questions" (Sahih Muslim 2942a): Baysan, Tabariyya & Zughar.
 
 Writes ../data/status.json, which the frontend reads. Each site tries its
 sources in order and falls back to the last good value stored in
@@ -51,12 +51,37 @@ log = logging.getLogger("fetch_status")
 UPPER_RED_LINE = -208.8
 LOWER_RED_LINE = -213.0
 
-BAYSAN_NDVI_HEALTHY = 0.35        # Green at or above this
-BAYSAN_DROP_RATIO = 0.80          # Below 0.35 is still Green if within 20% of the seasonal baseline
+BAYSAN_NDVI_HEALTHY = 0.35        # Used only when no same-month seasonal baseline exists yet
+BAYSAN_DROP_RATIO = 0.80          # "strained" when NDVI < 80% of the same-month seasonal baseline
 
 IRRIGATED_NDVI = 0.30             # A pixel counts as irrigated farmland above this NDVI
 ZUGHAR_CONTRACTION_RATIO = 0.70   # Amber if irrigated extent < 70% of the seasonal baseline
 ZUGHAR_MIN_FRACTION = 0.10        # Used only when no seasonal baseline exists yet
+
+# Lake sanity guard: readings outside this band are treated as gauge or parse errors and dropped,
+# so the last known good reading is kept. The gauge record since 1966 sits well inside it.
+LAKE_MIN_VALID = -216.0
+LAKE_MAX_VALID = -207.0
+LAKE_RECORD_LOW_M = -214.66       # November 2018, lowest monthly reading in data/kinneret_monthly.csv
+LAKE_RECORD_LOW_MONTH = "2018-11"
+
+# "As foretold" needs a full year of sustained readings, never a single scene.
+FORETOLD_MONTHS = 12
+BAYSAN_BARE_NDVI = 0.15           # Orchard box reads as bare soil below this
+ZUGHAR_DRY_IRRIGATED = 0.02       # Under 2% of the box irrigated ...
+ZUGHAR_DRY_WATER = 0.005          # ... and under 0.5% surface water
+
+# Canonical status codes written to status.json. The page maps them to its own labels,
+# so a cached snapshot with older labels still renders.
+STATUS_LABELS = {
+    "baysan": {"normal": "Still bearing fruit", "strained": "Bearing, under strain",
+               "foretold": "Not bearing fruit"},
+    "tabariyya": {"normal": "Water abundant", "strained": "Water remains, below the Lower Red Line",
+                  "foretold": "Water gone"},
+    "zughar": {"normal": "Still irrigating", "strained": "Irrigating, reduced",
+               "foretold": "Not irrigating"},
+}
+STATUS_LEVEL = {"normal": "green", "strained": "amber", "foretold": "foretold", "unknown": "unknown"}
 
 SEASONAL_YEARS = 6                # Current year + 5 previous years for comparison bars
 HISTORY_START_YEAR = 2012
@@ -85,7 +110,8 @@ SITES = {
         "name_ar": "عين زغر",
         "modern_location": "Zoara / Ghor al-Safi (southeastern Dead Sea basin, Jordan)",
         "lat": 31.04, "lon": 35.48,
-        "bbox": [35.45, 31.01, 35.51, 31.07],
+        # Ghor al-Safi farm belt, kept east of the Dead Sea evaporation ponds and salt flats.
+        "bbox": [35.46, 31.01, 35.51, 31.06],
         "hadith": "Inform me about the spring of Zughar... Is there water in it and does it irrigate (the land)?",
     },
 }
@@ -177,7 +203,7 @@ def parse_level(v) -> float | None:
     # Kinneret levels are reported as negative metres (e.g. -213.7). Some exports drop the sign.
     if 200 <= x <= 220:
         x = -x
-    return x if -220 <= x <= -200 else None
+    return x if LAKE_MIN_VALID <= x <= LAKE_MAX_VALID else None
 
 
 def pick_fields(fields: list[dict], sample: list[dict]) -> tuple[str, str]:
@@ -301,10 +327,34 @@ def lake_capacity_pct(level: float) -> float:
     return round(max(0.0, min(100.0, pct)), 1)
 
 
+def make_status(site_id: str, code: str) -> dict:
+    label = STATUS_LABELS.get(site_id, {}).get(code, "Awaiting first reading")
+    return {"code": code, "level": STATUS_LEVEL[code], "label": label}
+
+
 def lake_status(level: float) -> dict:
-    if level > LOWER_RED_LINE:
-        return {"level": "green", "label": "Abundant Water"}
-    return {"level": "amber", "label": "Low / Below Lower Red Line"}
+    # The lake is never put in "foretold" from the gauge: a level low enough to mean the lakebed is
+    # exposed lies far outside LAKE_MIN_VALID, so such a reading is rejected as an error and held for review.
+    return make_status("tabariyya", "normal" if level > LOWER_RED_LINE else "strained")
+
+
+def record_month(baseline: dict, site_id: str, month_key: str, **values) -> None:
+    hist = baseline.setdefault("sign_history", {}).setdefault(site_id, {})
+    hist[month_key] = {k: (r3(v) if isinstance(v, float) else v) for k, v in values.items()}
+    for k in sorted(hist)[:-36]:  # keep three years
+        del hist[k]
+
+
+def sustained(baseline: dict, site_id: str, today: date, test) -> bool:
+    """True only if each of the last FORETOLD_MONTHS calendar months has a reading and all pass `test`."""
+    hist = baseline.get("sign_history", {}).get(site_id, {})
+    y, m = today.year, today.month
+    for _ in range(FORETOLD_MONTHS):
+        rec = hist.get(f"{y}-{m:02d}")
+        if not rec or not test(rec):
+            return False
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    return True
 
 
 def build_tabariyya(baseline: dict, offline: bool, now: datetime) -> tuple[dict, dict]:
@@ -351,12 +401,15 @@ def build_tabariyya(baseline: dict, offline: bool, now: datetime) -> tuple[dict,
             "to_lower_red_line_m": round(level - LOWER_RED_LINE, 3),
             "to_upper_red_line_m": round(level - UPPER_RED_LINE, 3),
         },
-        "thresholds": {"upper_red_line_m": UPPER_RED_LINE, "lower_red_line_m": LOWER_RED_LINE},
+        "thresholds": {"upper_red_line_m": UPPER_RED_LINE, "lower_red_line_m": LOWER_RED_LINE,
+                       "record_low_m": LAKE_RECORD_LOW_M, "record_low_month": LAKE_RECORD_LOW_MONTH,
+                       "valid_range_m": [LAKE_MIN_VALID, LAKE_MAX_VALID]},
         "observed_on": iso(d),
         **freshness(is_live, source, verified, err),
     }
     trend = {"monthly": monthly, "yearly": yearly,
-             "upper_red_line_m": UPPER_RED_LINE, "lower_red_line_m": LOWER_RED_LINE}
+             "upper_red_line_m": UPPER_RED_LINE, "lower_red_line_m": LOWER_RED_LINE,
+             "record_low_m": LAKE_RECORD_LOW_M, "record_low_month": LAKE_RECORD_LOW_MONTH}
     return card, trend
 
 
@@ -613,22 +666,24 @@ def baseline_mean(series: list[dict], field: str, current_year: int) -> float | 
     return round(statistics.fmean(vals), 3) if vals else None
 
 
-def baysan_status(ndvi: float, seasonal_baseline: float | None) -> dict:
-    if ndvi >= BAYSAN_NDVI_HEALTHY:
-        return {"level": "green", "label": "Bearing Fruit / Active Cultivation"}
-    if seasonal_baseline and ndvi >= seasonal_baseline * BAYSAN_DROP_RATIO:
-        return {"level": "green", "label": "Bearing Fruit / Active Cultivation"}
-    return {"level": "amber", "label": "Stressed / Low Yield"}
+def baysan_status(ndvi: float, seasonal_baseline: float | None, foretold: bool = False) -> dict:
+    if foretold:
+        return make_status("baysan", "foretold")
+    if seasonal_baseline:
+        ok = ndvi >= seasonal_baseline * BAYSAN_DROP_RATIO
+    else:
+        ok = ndvi >= BAYSAN_NDVI_HEALTHY
+    return make_status("baysan", "normal" if ok else "strained")
 
 
-def zughar_status(irrigated: float, seasonal_baseline: float | None) -> dict:
+def zughar_status(irrigated: float, seasonal_baseline: float | None, foretold: bool = False) -> dict:
+    if foretold:
+        return make_status("zughar", "foretold")
     if seasonal_baseline:
         active = irrigated >= seasonal_baseline * ZUGHAR_CONTRACTION_RATIO
     else:
         active = irrigated >= ZUGHAR_MIN_FRACTION
-    if active:
-        return {"level": "green", "label": "Flowing & Irrigating"}
-    return {"level": "amber", "label": "Reduced Flow / Dry Spell"}
+    return make_status("zughar", "normal" if active else "strained")
 
 
 def fetch_latest(sources: list, site: dict, today: date, with_ndwi: bool) -> tuple[dict | None, object, list[str]]:
@@ -686,7 +741,7 @@ def build_vegetation_site(site_id: str, sources: list, baseline: dict, today: da
 
     if obs is None:
         card.update({
-            "status": {"level": "unknown", "label": "Awaiting first reading"},
+            "status": make_status(site_id, "unknown"),
             "metric": {"label": "NDVI", "value": None, "display": "No data yet"},
             "observed_on": None,
         })
@@ -694,30 +749,42 @@ def build_vegetation_site(site_id: str, sources: list, baseline: dict, today: da
 
     ndvi = float(obs["ndvi"])
     card["observed_on"] = obs.get("date")
+    obs_day = parse_date(obs.get("date")) or today
+    if is_live:
+        record_month(baseline, site_id, f"{obs_day.year}-{obs_day.month:02d}", ndvi=ndvi,
+                     irrigated_fraction=obs.get("irrigated_fraction"), water_fraction=obs.get("water_fraction"))
     if site_id == "baysan":
         base = baseline_mean(series, "ndvi", today.year)
-        card["status"] = baysan_status(ndvi, base)
+        foretold = sustained(baseline, "baysan", obs_day,
+                             lambda r: r.get("ndvi") is not None and r["ndvi"] < BAYSAN_BARE_NDVI)
+        card["status"] = baysan_status(ndvi, base, foretold)
         card["metric"] = {
             "label": "Orchard NDVI", "value": r3(ndvi), "display": f"NDVI {ndvi:.2f}",
             "seasonal_baseline": base,
             "vs_baseline_pct": round((ndvi / base - 1) * 100, 1) if base else None,
             "threshold": BAYSAN_NDVI_HEALTHY,
+            "strained_below": r3(base * BAYSAN_DROP_RATIO) if base else BAYSAN_NDVI_HEALTHY,
+            "bare_ndvi": BAYSAN_BARE_NDVI,
         }
     else:
         irrigated = float(obs.get("irrigated_fraction") or 0)
         base = baseline_mean(series, "irrigated_fraction", today.year)
-        status = zughar_status(irrigated, base)
+        foretold = sustained(baseline, "zughar", obs_day,
+                             lambda r: (r.get("irrigated_fraction") or 0) < ZUGHAR_DRY_IRRIGATED
+                             and (r.get("water_fraction") or 0) < ZUGHAR_DRY_WATER)
+        status = zughar_status(irrigated, base, foretold)
         card["status"] = status
         card["metric"] = {
             "label": "Irrigated farmland",
             "value": round(irrigated * 100, 1), "unit": "%",
-            "display": "Active Irrigation" if status["level"] == "green" else "Irrigation Reduced",
+            "display": f"{irrigated * 100:.1f}% irrigated",
             "irrigated_pct": round(irrigated * 100, 1),
             "seasonal_baseline_pct": round(base * 100, 1) if base else None,
             "ndvi": r3(ndvi),
             "ndwi": r3(obs.get("ndwi")),
             "water_pct": round(obs["water_fraction"] * 100, 1) if obs.get("water_fraction") is not None else None,
             "irrigated_ndvi_threshold": IRRIGATED_NDVI,
+            "strained_below_pct": round(base * ZUGHAR_CONTRACTION_RATIO * 100, 1) if base else ZUGHAR_MIN_FRACTION * 100,
         }
     return card
 
@@ -757,9 +824,19 @@ def freshness(is_live: bool, source: str, verified_at, error: str | None) -> dic
 
 
 def load_baseline() -> dict:
-    if BASELINE_PATH.exists():
-        return json.loads(BASELINE_PATH.read_text())
-    return {}
+    baseline = json.loads(BASELINE_PATH.read_text()) if BASELINE_PATH.exists() else {}
+    # Seasonal caches and sign history are only comparable for the same bounding box.
+    # When a site's box changes, drop them so the next live run rebuilds the baseline.
+    boxes = baseline.setdefault("bbox", {})
+    for site_id, site in SITES.items():
+        if "bbox" not in site:
+            continue
+        if boxes.get(site_id) not in (None, site["bbox"]):
+            log.info("%s bounding box changed: clearing its cached seasonal baseline", site_id)
+            baseline.get("seasonal", {}).pop(site_id, None)
+            baseline.get("sign_history", {}).pop(site_id, None)
+        boxes[site_id] = site["bbox"]
+    return baseline
 
 
 def save_json(path: Path, obj: dict) -> None:
@@ -796,13 +873,17 @@ def main(argv=None) -> int:
     zughar = build_vegetation_site("zughar", sources, baseline, today, now, args.offline)
 
     status = {
-        "title": "Baysan, Tabariyya & Zughar — Environmental Status Monitor",
+        "title": "The Three Questions — Baysan, Tabariyya & Zughar in Sahih Muslim 2942a",
         "reference": "Sahih Muslim 2942a",
+        "schema_version": 2,
+        "status_codes": {"normal": "As Tamim found it", "strained": "Under strain",
+                         "foretold": "As foretold (sustained for a full year)"},
         "generated_at": iso(now),
         "sites": [baysan, tabariyya, zughar],
         "trends": {"tabariyya_levels": lake_trend},
-        "disclaimer": ("This tool monitors real-world hydrology and agriculture using public remote-sensing data "
-                       "for educational and geographic reference."),
+        "disclaimer": ("This site helps Muslims and readers learn the Hadith of Tamim al-Dari and follow the three "
+                       "places it names, using public data. It makes no prediction: knowledge of the Hour is with "
+                       "Allah alone."),
     }
 
     if any(s["live"] for s in status["sites"]):

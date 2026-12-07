@@ -1,5 +1,7 @@
-// Baysan, Tabariyya & Zughar — dashboard logic (no build step).
-// Reads status.json written by fetcher/fetch_status.py and renders cards, charts and the 3D relief.
+// The Three Questions (Sahih Muslim 2942a) — page logic (no build step).
+// Reads status.json written by fetcher/fetch_status.py and renders the narration, the three sign cards,
+// the "how close" meters, charts and the 3D relief. Quoted texts come verbatim from texts.js.
+import { TEXTS } from "./texts.js";
 
 const REPO_RAW = "https://raw.githubusercontent.com/mohamed-ah/dajjal/main/data/status.json";
 
@@ -13,19 +15,53 @@ const STATUS_SOURCES = [
   { url: "data/status.fallback.json", label: "bundled snapshot", bundled: true },
 ];
 
-const CONTEXT = {
-  baysan:
-    "Baysan is today's Beit She'an, in the Jordan Rift about 120 m below sea level. The valley floor is " +
-    "intensively farmed, with large date-palm groves alongside field crops and fish ponds. The reading is " +
-    "the mean NDVI (a satellite greenness index) over a ~6 km box around the site, so it blends orchards and fields.",
-  tabariyya:
-    "Lake Tabariyya is the Sea of Galilee (Lake Kinneret), the region's largest freshwater lake, fed mainly " +
-    "by the Jordan River. The Upper and Lower Red Lines are operating limits set by the Israel Water Authority; " +
-    "the lake fell below −214 m in the 2017–2018 drought and recovered to near the Upper Red Line in 2020.",
-  zughar:
-    "Zughar (Zoara) is identified with Ghor al-Safi in Jordan, at the southeastern end of the Dead Sea basin, " +
-    "about 350 m below sea level. Its farms are irrigated from Wadi al-Hasa and local springs. Status follows the " +
-    "share of farmland showing irrigated vegetation, with surface water (NDWI) shown alongside.",
+// Where each place is today, and what the scholars said (only notes we could check in the source).
+const PLACE = {
+  baysan: {
+    today:
+      "Baysan is today's Beit She'an, in the Jordan Valley about 120 m below sea level. The valley floor is intensively " +
+      "farmed, with large commercial date-palm groves beside field crops and fish ponds. The reading is the mean NDVI " +
+      "(a satellite greenness index) over a ~6 km box, so it blends orchards and fields.",
+    scholars: [
+      { ar: "قرية بالشام", en: "a village in al-Sham", who: "al-Tibi, quoted in al-'Azimabadi's 'Awn al-Ma'bud (on Abu Dawud 4326)" },
+      { ar: "قريبة من الأردن", en: "near the Jordan", who: "Ibn al-Malik, quoted in 'Awn al-Ma'bud" },
+    ],
+  },
+  tabariyya: {
+    today:
+      "Lake Tabariyya is the Sea of Galilee (Lake Kinneret), the region's largest freshwater lake, fed mainly by the " +
+      "Jordan River. The Upper (−208.8 m) and Lower (−213.0 m) Red Lines are operating limits set by the Israel Water " +
+      "Authority. The lowest month on record here is November 2018 (−214.66 m); by 2020 the lake was back near the Upper Red Line.",
+    scholars: [
+      { en: "In Muslim 2937a the Prophet ﷺ himself describes the lake being drunk dry, by Gog and Magog, after the Dajjal is killed. See “How close are we?”.", who: "Sahih Muslim 2937a" },
+    ],
+  },
+  zughar: {
+    today:
+      "Zughar (Zoara) is identified with Ghor al-Safi in Jordan, at the southeastern end of the Dead Sea basin, about " +
+      "350 m below sea level. Its farms are irrigated from Wadi al-Hasa and local springs. The reading is the share of " +
+      "the Ghor al-Safi farm belt showing irrigated vegetation, with surface water (NDWI) alongside.",
+    scholars: [
+      { ar: "بلدة معروفة في الجانب القبلي من الشام", en: "a known town on the southern side of al-Sham", who: "al-Nawawi, Sharh Sahih Muslim" },
+    ],
+  },
+};
+
+// Display labels per canonical status code (status.json "code"); older snapshots carry only "level".
+const STATUS_TEXT = {
+  baysan: { normal: "Still bearing fruit", strained: "Bearing, under strain", foretold: "Not bearing fruit" },
+  tabariyya: { normal: "Water abundant", strained: "Water remains, below the Lower Red Line", foretold: "Water gone" },
+  zughar: { normal: "Still irrigating", strained: "Irrigating, reduced", foretold: "Not irrigating" },
+};
+const LEVEL_TO_CODE = { green: "normal", amber: "strained", foretold: "foretold" };
+const statusCode = (s) => s.status?.code || LEVEL_TO_CODE[s.status?.level] || "unknown";
+const statusLabel = (s) => STATUS_TEXT[s.id]?.[statusCode(s)] || s.status?.label || "Awaiting first reading";
+const codeLevel = (code) => ({ normal: "green", strained: "amber", foretold: "foretold" }[code] || "unknown");
+
+const TODAY_ANSWER = {
+  baysan: { normal: "Yes, they bear fruit.", strained: "Yes, they still bear fruit, under strain this season.", foretold: "No fruit-bearing groves seen for a full year." },
+  tabariyya: { normal: "Yes, there is abundant water.", strained: "Yes, water remains, below the Lower Red Line.", foretold: "The gauge shows the water gone." },
+  zughar: { normal: "Yes, its people farm with its water.", strained: "Yes, its farms are irrigated, though less than usual.", foretold: "No irrigated farmland seen for a full year." },
 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -51,13 +87,16 @@ async function loadStatus({ bust = false } = {}) {
   for (const src of STATUS_SOURCES) {
     try {
       const url = bust ? `${src.url}${src.url.includes("?") ? "&" : "?"}t=${Date.now()}` : src.url;
-      const res = await fetch(url, { cache: bust ? "no-store" : "default" });
+      // Time-box each source so a slow host never leaves "Last updated" stuck on "Loading…".
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(url, { cache: bust ? "no-store" : "default", signal: ctrl.signal }).finally(() => clearTimeout(timer));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!Array.isArray(data?.sites)) throw new Error("unexpected format");
       return { data, source: src };
     } catch (e) {
-      errors.push(`${src.label}: ${e.message}`);
+      errors.push(`${src.label}: ${e.name === "AbortError" ? "timed out" : e.message}`);
     }
   }
   throw new Error(errors.join("; "));
@@ -78,6 +117,7 @@ async function refresh(bust) {
     );
     $("#last-updated").textContent = "Unavailable";
     $("#cards").innerHTML = "";
+    $("#meters").innerHTML = "";
     console.error(e);
   } finally {
     btn.removeAttribute("aria-busy");
@@ -99,6 +139,7 @@ function render() {
   const { data, source } = state;
   renderHeader(data, source);
   renderCards(data);
+  renderMeters(data);
   renderDistances(data);
   renderProfile(data);
   renderLakeChart(data);
@@ -135,6 +176,8 @@ function renderHeader(data, source) {
 function statusIcon(level) {
   if (level === "green")
     return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.5 6.2l1.7 1.7 3.3-3.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (level === "foretold")
+    return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 6h4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   if (level === "amber")
     return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 1l5.2 9.5H.8z" fill="currentColor"/><path d="M6 4.6v2.8M6 8.9v.1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
   return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 1.6"/></svg>';
@@ -162,11 +205,12 @@ function metricBlock(site) {
       <div class="gauge" aria-label="Fill between red lines: ${fmt(pct, 0)} percent">
         <div class="gauge-track"><div class="gauge-fill" style="width:${pct}%"></div></div>
         <div class="gauge-scale"><span>Lower −213.0 m</span><span>${fmt(pct, 0)}% of band</span><span>Upper −208.8 m</span></div>
-      </div>`;
+      </div>
+      <div class="metric-detail">Lowest month on record here: ${fmt(site.thresholds?.record_low_m ?? -214.66)} m (November 2018).</div>`;
   } else if (site.id === "baysan" && m.value != null) {
-    const parts = [`Healthy at ≥ ${fmt(m.threshold ?? 0.35)}`];
-    if (m.seasonal_baseline != null) parts.push(`seasonal baseline ${fmt(m.seasonal_baseline)} (${m.vs_baseline_pct >= 0 ? "+" : ""}${fmt(m.vs_baseline_pct, 1)}%)`);
-    detail = parts.join(", ") + ".";
+    detail = m.seasonal_baseline != null
+      ? `Usual for this month ${fmt(m.seasonal_baseline)} (${m.vs_baseline_pct >= 0 ? "+" : ""}${fmt(m.vs_baseline_pct, 1)}%). Under strain below ${fmt(m.strained_below ?? m.seasonal_baseline * 0.8)}.`
+      : `Under strain below ${fmt(m.threshold ?? 0.35)} until a seasonal baseline exists.`;
   } else if (site.id === "zughar" && m.value != null) {
     const parts = [`${fmt(m.irrigated_pct, 1)}% of farmland irrigated`];
     if (m.seasonal_baseline_pct != null) parts.push(`usual ${fmt(m.seasonal_baseline_pct, 1)}% this month`);
@@ -203,16 +247,26 @@ function renderDistances(data) {
     `Baysan to Zughar <strong>${km("baysan", "zughar")} km</strong> · Tabariyya to Zughar <strong>${km("tabariyya", "zughar")} km</strong>.`;
 }
 
+function dialogueFor(id) {
+  return TEXTS.dialogue.find((d) => d.id === id);
+}
+
 function renderCards(data) {
   const html = data.sites
     .map((s, i) => {
-      const lvl = ["green", "amber"].includes(s.status?.level) ? s.status.level : "unknown";
+      const code = statusCode(s);
+      const lvl = codeLevel(code);
       const lat = s.coordinates?.lat, lon = s.coordinates?.lon;
       const observed = fmtDate(s.observed_on);
       const verified = fmtDate(s.last_verified);
       const badge = s.live
         ? `<span class="badge badge-live">Live</span>`
         : `<span class="badge" title="${esc(s.fallback_reason || "")}">${esc(s.badge || "Cached baseline")}${verified ? ` · ${verified}` : ""}</span>`;
+      const d = dialogueFor(s.id) || {};
+      const place = PLACE[s.id] || { today: "", scholars: [] };
+      const scholars = place.scholars
+        .map((n) => `<li>${n.ar ? `<bdi lang="ar" dir="rtl" class="ar-inline">«${esc(n.ar)}»</bdi> ` : ""}${n.ar ? `(${esc(n.en)})` : esc(n.en)} <span class="who">${esc(n.who)}</span></li>`)
+        .join("");
       return `
       <article class="card" id="card-${esc(s.id)}" data-site="${esc(s.id)}" style="--i:${i}">
         <div class="card-top">
@@ -220,27 +274,164 @@ function renderCards(data) {
           <h3>${esc(s.name_en)}</h3>
           <div class="name-ar" lang="ar" dir="rtl">${esc(s.name_ar)}</div>
         </div>
+        <dl class="qa">
+          <div class="qa-row qa-q"><dt>Asked</dt><dd>“${esc(d.q_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.q_ar)}</span></dd></div>
+          <div class="qa-row"><dt>Then</dt><dd>“${esc(d.a_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.a_ar)}</span></dd></div>
+          <div class="qa-row qa-f"><dt>Foretold</dt><dd>${d.f_en ? `“${esc(d.f_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.f_ar)}</span>` : `<span class="muted">No forecast is stated for the spring; only the question is asked.</span>`}</dd></div>
+          <div class="qa-row qa-today"><dt>Today</dt><dd><strong>${esc(TODAY_ANSWER[s.id]?.[code] || "Awaiting the first reading.")}</strong></dd></div>
+        </dl>
+        <div class="status-row">
+          <span class="pill pill-${lvl}">${statusIcon(lvl)}${esc(statusLabel(s))}</span>
+          ${badge}
+        </div>
+        ${metricBlock(s)}
+        ${meterHtml(s, data, { compact: true })}
         <div class="coords">
           <span class="place">${esc(s.modern_location)}</span>
           ${fmt(lat)}° N &nbsp;${fmt(lon)}° E
           <a href="${esc(s.map_links?.openstreetmap)}" target="_blank" rel="noopener">OpenStreetMap</a>
           <a href="${esc(s.map_links?.google_maps)}" target="_blank" rel="noopener">Google Maps</a>
         </div>
-        <div class="status-row">
-          <span class="pill pill-${lvl}">${statusIcon(lvl)}${esc(s.status?.label || "Unknown")}</span>
-          ${badge}
-        </div>
-        ${metricBlock(s)}
         <div class="source-line">${observed ? `Observed ${observed} · ` : ""}Source: ${esc(s.source)}</div>
         <details>
-          <summary>Hadith excerpt &amp; context</summary>
-          <blockquote>“${esc(s.hadith_excerpt)}”<footer>Sahih Muslim 2942a</footer></blockquote>
-          <p class="context">${esc(CONTEXT[s.id] || "")}</p>
+          <summary>The place today &amp; what scholars said</summary>
+          <p class="context">${esc(place.today)}</p>
+          <ul class="scholars">${scholars}</ul>
         </details>
       </article>`;
     })
     .join("");
   $("#cards").innerHTML = html;
+}
+
+// ---------------------------------------------------------------------------
+// Sign meters: 0 = "As Tamim found it", 1 = "As foretold". Thirds are zones, not a linear scale.
+// ---------------------------------------------------------------------------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ZONE = 1 / 3;
+
+// Position within the first two zones from a reading; "foretold" is only shown when the fetcher says so.
+function signPosition(siteId, v, ref) {
+  if (v == null || Number.isNaN(v)) return null;
+  if (siteId === "tabariyya") {
+    const up = ref.upper ?? -208.8, low = ref.lower ?? -213.0, floor = ref.floor ?? -216.0;
+    if (v >= low) return clamp((up - v) / (up - low), 0, 1) * ZONE;
+    return ZONE + clamp((low - v) / (low - floor), 0, 0.99) * ZONE;
+  }
+  // Vegetation: ref.base = usual for this month, ref.strained = strain threshold, ref.bare = bare ground.
+  const top = (ref.base ?? ref.strained) * 1.2;
+  if (v >= ref.strained) return clamp((top - v) / (top - ref.strained), 0, 1) * ZONE;
+  return ZONE + clamp((ref.strained - v) / (ref.strained - ref.bare), 0, 0.99) * ZONE;
+}
+
+function meterModel(site, data) {
+  const m = site.metric || {};
+  const code = statusCode(site);
+  let ref, now, trail = [], unit = "";
+  if (site.id === "tabariyya") {
+    ref = { upper: site.thresholds?.upper_red_line_m, lower: site.thresholds?.lower_red_line_m, floor: site.thresholds?.valid_range_m?.[0] };
+    now = m.value;
+    const yearly = data.trends?.tabariyya_levels?.yearly || [];
+    trail = yearly.slice(-10).map((r) => ({ label: `${r.year} low ${fmt(r.lowest_m)} m`, v: r.lowest_m }));
+    const rl = site.thresholds?.record_low_m ?? -214.66;
+    ref.recordLow = signPosition("tabariyya", rl, ref);
+  } else if (site.id === "baysan") {
+    const base = m.seasonal_baseline;
+    ref = { base, strained: m.strained_below ?? (base ? base * 0.8 : m.threshold ?? 0.35), bare: m.bare_ndvi ?? 0.15 };
+    now = m.value;
+    trail = (site.seasonal_comparison || []).filter((r) => r.ndvi != null && r.year !== new Date(site.observed_on || Date.now()).getUTCFullYear())
+      .map((r) => ({ label: `${MONTHS[r.month - 1]} ${r.year}: NDVI ${fmt(r.ndvi)}`, v: r.ndvi }));
+  } else {
+    const base = m.seasonal_baseline_pct;
+    ref = { base, strained: m.strained_below_pct ?? (base ? base * 0.7 : 10), bare: 2 };
+    now = m.irrigated_pct;
+    unit = "%";
+    trail = (site.seasonal_comparison || []).filter((r) => r.irrigated_fraction != null && r.year !== new Date(site.observed_on || Date.now()).getUTCFullYear())
+      .map((r) => ({ label: `${MONTHS[r.month - 1]} ${r.year}: ${fmt(r.irrigated_fraction * 100, 0)}% irrigated`, v: r.irrigated_fraction * 100 }));
+  }
+  let pos = signPosition(site.id, now, ref);
+  if (code === "foretold") pos = 5 / 6;
+  return { code, pos, ref, unit, trail: trail.map((t) => ({ ...t, pos: signPosition(site.id, t.v, ref) })).filter((t) => t.pos != null) };
+}
+
+function meterHtml(site, data, { compact = false } = {}) {
+  const mm = meterModel(site, data);
+  if (mm.pos == null) return `<div class="meter meter-empty muted small">The meter appears after the first reading.</div>`;
+  const pct = (p) => `${(p * 100).toFixed(1)}%`;
+  const zoneIdx = mm.code === "foretold" ? 2 : mm.pos < ZONE ? 0 : 1;
+  const trail = mm.trail.map((t) => `<span class="meter-trail" style="left:${pct(t.pos)}" title="${esc(t.label)}"></span>`).join("");
+  const record = mm.ref.recordLow != null
+    ? `<span class="meter-record" style="left:${pct(mm.ref.recordLow)}" title="Record low −214.66 m, November 2018"><span>2018 low</span></span>` : "";
+  const label = `${esc(site.name_en)}: ${["As Tamim found it", "Under strain", "As foretold"][zoneIdx]}`;
+  return `
+    <div class="meter ${compact ? "meter-compact" : ""}" role="img" aria-label="${label}">
+      <div class="meter-track">
+        <span class="zone zone-0 ${zoneIdx === 0 ? "on" : ""}"></span><span class="zone zone-1 ${zoneIdx === 1 ? "on" : ""}"></span><span class="zone zone-2 ${zoneIdx === 2 ? "on" : ""}"></span>
+        ${trail}${record}
+        <span class="meter-dot" style="left:${pct(mm.pos)}"></span>
+      </div>
+      <div class="meter-scale"><span>As Tamim found it</span><span>Under strain</span><span>As foretold</span></div>
+    </div>`;
+}
+
+function renderMeters(data) {
+  const sites = data.sites.filter((s) => ["baysan", "tabariyya", "zughar"].includes(s.id));
+  const codes = sites.map(statusCode);
+  const yes = codes.every((c) => c === "normal" || c === "strained");
+  const short = { baysan: "the palms of Baysan", tabariyya: "the lake of Tabariyya", zughar: "the spring of Zughar" };
+  const strained = sites.filter((s) => statusCode(s) === "strained").map((s) => short[s.id]);
+  const list = (a) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+  let head;
+  if (codes.some((c) => c === "unknown")) head = "Some readings are not in yet. The meters below show what is known.";
+  else if (yes) {
+    head = "All three still answer yes: the palms bear fruit, the lake holds water, and Zughar's farms are irrigated.";
+    if (strained.length) {
+      const l = list(strained);
+      head += ` ${l[0].toUpperCase()}${l.slice(1)} ${strained.length === 1 ? "is" : "are"} under strain this season.`;
+    }
+  } else head = "At least one place no longer answers yes after a full year of readings. See its card for the data.";
+  $("#close-headline").textContent = head;
+  $("#meters").innerHTML = sites
+    .map((s) => `
+      <div class="meter-card">
+        <div class="meter-head"><span class="meter-name">${esc(s.name_en)}</span><span class="name-ar" lang="ar" dir="rtl">${esc(s.name_ar)}</span></div>
+        <div class="meter-q">“${esc(dialogueFor(s.id)?.q_en.split(" … ").pop() || "")}”</div>
+        ${meterHtml(s, data)}
+        <div class="meter-now"><span class="pill pill-${codeLevel(statusCode(s))}">${statusIcon(codeLevel(statusCode(s)))}${esc(statusLabel(s))}</span> <span class="mono-val">${esc((s.metric?.display || "—").replace(/^-/, "−"))}</span></div>
+      </div>`)
+    .join("");
+}
+
+// ---------------------------------------------------------------------------
+// Static texts: narration, dialogue, full text, Qur'an, Muslim 2937a, section 07
+// ---------------------------------------------------------------------------
+const quotePair = (en, ar, cite) =>
+  `<blockquote class="qp-en">“${esc(en)}”${cite ? `<footer>${esc(cite)}</footer>` : ""}</blockquote><p class="qp-ar" lang="ar" dir="rtl">${esc(ar)}</p>`;
+
+function renderTexts() {
+  const names = { baysan: "The palms of Baysan", tabariyya: "The lake of Tabariyya", zughar: "The spring of Zughar", prophet: "The unlettered Prophet ﷺ" };
+  $("#dialogue").innerHTML = TEXTS.dialogue
+    .map((d, i) => `
+      <div class="dlg ${d.id === "prophet" ? "dlg-history" : ""}">
+        <div class="dlg-num">${i + 1}</div>
+        <div class="dlg-body">
+          <h4>${esc(names[d.id])}</h4>
+          <div class="dlg-line"><span class="who">He asked</span><span class="en">“${esc(d.q_en)}”</span><span class="ar" lang="ar" dir="rtl">${esc(d.q_ar)}</span></div>
+          <div class="dlg-line"><span class="who">They said</span><span class="en">“${esc(d.a_en)}”</span><span class="ar" lang="ar" dir="rtl">${esc(d.a_ar)}</span></div>
+          ${d.f_en ? `<div class="dlg-line"><span class="who">He said</span><span class="en">“${esc(d.f_en)}”</span><span class="ar" lang="ar" dir="rtl">${esc(d.f_ar)}</span></div>` : ""}
+          ${d.id === "prophet" ? `<p class="dlg-tag">Fulfilled in the Prophet's ﷺ lifetime: settled history, not tracked.</p>` : `<a class="dlg-tag" href="#card-${d.id}">See today's answer ↓</a>`}
+        </div>
+      </div>`)
+    .join("");
+  $("#affirm").innerHTML = `<span class="kicker">The Prophet ﷺ on Tamim's account</span>${quotePair(TEXTS.affirm.en, TEXTS.affirm.ar, "Sahih Muslim 2942a")}`;
+  $("#full-en").textContent = TEXTS.full.en;
+  $("#full-ar").textContent = TEXTS.full.ar;
+  $("#ayah").innerHTML = `<p class="ayah-ar" lang="ar" dir="rtl">${esc(TEXTS.q7_187.ar)}</p><blockquote>${esc(TEXTS.q7_187.en)}<footer>al-A'raf 7:187 · Sahih International</footer></blockquote><p class="ayah-note">Knowledge of the Hour is with Allah alone. These meters predict nothing. They show, as honestly as public data allows, how the three places the Dajjal asked about are doing today, so that the narration is known and remembered.</p>`;
+  $("#m2937").innerHTML = quotePair(TEXTS.m2937.en, TEXTS.m2937.ar, "Sahih Muslim 2937a");
+  $("#taught").innerHTML = [
+    { t: "Seek refuge in every prayer", q: TEXTS.m588, c: "Sahih Muslim 588a · Abu Huraira" },
+    { t: "Memorise the opening of al-Kahf", q: TEXTS.m809, c: "Sahih Muslim 809a · Abu al-Darda'" },
+  ].map((x) => `<figure class="taught-card"><h3>${esc(x.t)}</h3>${quotePair(x.q.en, x.q.ar, x.c)}</figure>`).join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -550,16 +741,16 @@ function renderSeasonal(data) {
   $("#season-sub").textContent = `${MONTHS[monthIdx]} readings for each recent year, so this year's value is compared with the same season.`;
 
   barChart($("#bars-baysan"), byId.baysan, {
-    title: "Baysan orchard greenness",
-    sub: `Mean NDVI in ${MONTHS[monthIdx]}. Dashed line: healthy threshold 0.35.`,
+    title: "Do the palms of Baysan bear fruit?",
+    sub: `Orchard greenness (mean NDVI) in ${MONTHS[monthIdx]}. Dashed line: under strain below this, 80% of the usual for the month.`,
     value: (r) => r.ndvi,
     format: (v) => fmt(v),
-    ref: byId.baysan?.metric?.threshold ?? 0.35,
+    ref: byId.baysan?.metric?.strained_below ?? byId.baysan?.metric?.threshold ?? 0.35,
     max: 0.8,
   });
   barChart($("#bars-zughar"), byId.zughar, {
-    title: "Zughar irrigated farmland",
-    sub: `Share of Ghor al-Safi box with irrigated vegetation in ${MONTHS[monthIdx]}.`,
+    title: "Do the people of Zughar farm with its water?",
+    sub: `Share of the Ghor al-Safi farm belt with irrigated vegetation in ${MONTHS[monthIdx]}.`,
     value: (r) => (r.irrigated_fraction == null ? null : r.irrigated_fraction * 100),
     format: (v) => `${fmt(v, 0)}%`,
     extra: (r) => [r.ndvi != null ? `NDVI ${fmt(r.ndvi)}` : null, r.ndwi != null ? `NDWI ${fmt(r.ndwi)}` : null].filter(Boolean).join(" · "),
@@ -665,6 +856,7 @@ window.addEventListener("resize", () => {
   resizeTimer = setTimeout(() => { if (state.data) { renderLakeChart(state.data); renderSeasonal(state.data); renderProfile(state.data); } }, 150);
 });
 
+renderTexts();
 $("#cards").innerHTML = '<div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>';
 refresh(false);
 initRelief();
