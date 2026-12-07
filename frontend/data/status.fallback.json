@@ -1,5 +1,5 @@
 {
-  "title": "Baysan, Tabariyya & Zughar — Environmental Status Monitor",
+  "title": "The Three Questions — Baysan, Tabariyya & Zughar in Sahih Muslim 2942a",
   "reference": "Sahih Muslim 2942a",
   "generated_at": "2026-12-07T18:58:29Z",
   "sites": [
@@ -79,8 +79,9 @@
       ],
       "observed_on": "2026-11-30",
       "status": {
+        "code": "strained",
         "level": "amber",
-        "label": "Stressed / Low Yield"
+        "label": "Bearing, under strain"
       },
       "metric": {
         "label": "Orchard NDVI",
@@ -88,7 +89,9 @@
         "display": "NDVI 0.24",
         "seasonal_baseline": 0.378,
         "vs_baseline_pct": -36.6,
-        "threshold": 0.35
+        "threshold": 0.35,
+        "strained_below": 0.302,
+        "bare_ndvi": 0.15
       }
     },
     {
@@ -106,8 +109,9 @@
       },
       "hadith_excerpt": "Inform me about the lake of Tabariyya... Is there water in it?",
       "status": {
+        "code": "strained",
         "level": "amber",
-        "label": "Low / Below Lower Red Line"
+        "label": "Water remains, below the Lower Red Line"
       },
       "metric": {
         "label": "Water level",
@@ -121,7 +125,13 @@
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
-        "lower_red_line_m": -213.0
+        "lower_red_line_m": -213.0,
+        "record_low_m": -214.66,
+        "record_low_month": "2018-11",
+        "valid_range_m": [
+          -216.0,
+          -207.0
+        ]
       },
       "observed_on": "2026-12-07",
       "source": "Israel Water Authority (data.gov.il)",
@@ -205,20 +215,22 @@
       ],
       "observed_on": "2026-11-30",
       "status": {
+        "code": "normal",
         "level": "green",
-        "label": "Flowing & Irrigating"
+        "label": "Still irrigating"
       },
       "metric": {
         "label": "Irrigated farmland",
         "value": 27.8,
         "unit": "%",
-        "display": "Active Irrigation",
+        "display": "27.8% irrigated",
         "irrigated_pct": 27.8,
         "seasonal_baseline_pct": 37.3,
         "ndvi": 0.222,
         "ndwi": -0.313,
         "water_pct": 1.0,
-        "irrigated_ndvi_threshold": 0.3
+        "irrigated_ndvi_threshold": 0.3,
+        "strained_below_pct": 26.1
       }
     }
   ],
@@ -1384,8 +1396,16 @@
         }
       ],
       "upper_red_line_m": -208.8,
-      "lower_red_line_m": -213.0
+      "lower_red_line_m": -213.0,
+      "record_low_m": -214.66,
+      "record_low_month": "2018-11"
     }
   },
-  "disclaimer": "This tool monitors real-world hydrology and agriculture using public remote-sensing data for educational and geographic reference."
+  "disclaimer": "This site helps Muslims and readers learn the Hadith of Tamim al-Dari and follow the three places it names, using public data. It makes no prediction: knowledge of the Hour is with Allah alone.",
+  "schema_version": 2,
+  "status_codes": {
+    "normal": "As Tamim found it",
+    "strained": "Under strain",
+    "foretold": "As foretold (sustained for a full year)"
+  }
 }

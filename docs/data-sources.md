@@ -45,12 +45,13 @@ Small boxes centred on the farmland so desert and lake pixels don't dilute the m
 | Site | Centre | Box (lon_min, lat_min, lon_max, lat_max) |
 |---|---|---|
 | Baysan | 32.50 N, 35.50 E | 35.47, 32.47, 35.53, 32.53 |
-| Zughar / Ghor al-Safi | 31.04 N, 35.48 E | 35.45, 31.01, 35.51, 31.07 |
+| Zughar / Ghor al-Safi | 31.04 N, 35.48 E | 35.46, 31.01, 35.51, 31.06 (farm belt, off the salt flats) |
 
-### Status thresholds (from the project brief)
+### Status thresholds
 
-- **Baysan:** Green "Bearing Fruit / Active Cultivation" when NDVI ≥ 0.35; Amber "Stressed / Low Yield" when well below the seasonal baseline (same month, previous years).
-- **Zughar:** Green "Flowing & Irrigating" when irrigated-farmland NDVI is active; Amber "Reduced Flow / Dry Spell" when it contracts sharply against the seasonal baseline.
+- **Baysan:** "Still bearing fruit" while NDVI is at least 80% of the same-month seasonal baseline; "Bearing, under strain" below it.
+- **Zughar:** "Still irrigating" while irrigated extent is at least 70% of the same-month seasonal baseline; "Irrigating, reduced" below it.
+- **"As foretold"** needs 12 consecutive months of readings meeting the condition. See [fetcher/README.md](../fetcher/README.md) for the exact rules.
 
 ## 3. Keys you need, and how to get them
 
