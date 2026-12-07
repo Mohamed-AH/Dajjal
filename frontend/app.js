@@ -99,6 +99,7 @@ function render() {
   const { data, source } = state;
   renderHeader(data, source);
   renderCards(data);
+  renderDistances(data);
   renderLakeChart(data);
   renderSeasonal(data);
   if (data.disclaimer) $("#disclaimer").textContent = data.disclaimer;
@@ -184,6 +185,21 @@ function metricBlock(site) {
       ${detail ? `<span class="metric-detail">${esc(detail)}</span>` : ""}
       ${extra}
     </div>`;
+}
+
+function haversineKm(a, b) {
+  const R = 6371, r = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function renderDistances(data) {
+  const by = Object.fromEntries(data.sites.map((s) => [s.id, s.coordinates]));
+  if (!by.baysan || !by.tabariyya || !by.zughar) return;
+  const km = (a, b) => Math.round(haversineKm(by[a], by[b]));
+  $("#distances").innerHTML =
+    `<strong>Straight-line distances:</strong> Tabariyya to Baysan <strong>${km("tabariyya", "baysan")} km</strong> · ` +
+    `Baysan to Zughar <strong>${km("baysan", "zughar")} km</strong> · Tabariyya to Zughar <strong>${km("tabariyya", "zughar")} km</strong>.`;
 }
 
 function renderCards(data) {

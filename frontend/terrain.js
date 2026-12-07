@@ -3,7 +3,7 @@
 import {
   Scene, PerspectiveCamera, WebGLRenderer, BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial,
   MeshBasicMaterial, HemisphereLight, DirectionalLight, Color, Vector3, CylinderGeometry, SphereGeometry,
-  RingGeometry, Group, SRGBColorSpace, DoubleSide, OrbitControls,
+  RingGeometry, Group, SRGBColorSpace, DoubleSide, OrbitControls, Line, LineDashedMaterial, Float32BufferAttribute,
 } from "three";
 
 const EXAG = 6;            // vertical exaggeration
@@ -34,6 +34,12 @@ const PLACES = [
   { text: "Wadi Araba & Gulf of Aqaba ↓", lat: 30.9, lon: 35.42, kind: "edge" },
 ];
 const WATER = new Color("#2f7fc4");
+
+export function distanceKm([lat1, lon1], [lat2, lon2]) {
+  const R = 6371, rad = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
 const WATER_DEEP = new Color("#1f5f9c");
 
 function rampColor(e, out) {
@@ -182,6 +188,34 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
     markers[id] = { group: g, head, ring, mat, label, top: new Vector3() };
   }
 
+  // ---- distance arcs between neighbouring sites (straight-line distance)
+  const LEGS = [["tabariyya", "baysan"], ["baysan", "zughar"]];
+  const legs = LEGS.map(([a, b]) => {
+    const A = markers[a].group.position.clone().setY(markers[a].group.position.y + 15);
+    const B = markers[b].group.position.clone().setY(markers[b].group.position.y + 15);
+    const pts = [];
+    const bulge = Math.max(3, A.distanceTo(B) * 0.08);
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const p = A.clone().lerp(B, t);
+      p.y += Math.sin(Math.PI * t) * bulge;
+      pts.push(p.x, p.y, p.z);
+    }
+    const geo = new BufferGeometry();
+    geo.setAttribute("position", new Float32BufferAttribute(pts, 3));
+    const line = new Line(geo, new LineDashedMaterial({ color: 0x1b1b1b, dashSize: 2.2, gapSize: 1.4, transparent: true, opacity: 0.85 }));
+    line.computeLineDistances();
+    scene.add(line);
+    const km = distanceKm(SITES[a], SITES[b]);
+    const el = document.createElement("span");
+    el.className = "distance-label";
+    el.textContent = `${Math.round(km)} km`;
+    el.title = `Straight-line distance, ${a === "tabariyya" ? "Tabariyya" : "Baysan"} to ${b === "baysan" ? "Baysan" : "Zughar"}`;
+    host.append(el);
+    const mid = new Vector3(pts[60], pts[61], pts[62]);
+    return { el, mid };
+  });
+
   // ---- place labels
   const places = PLACES.map((P) => {
     const el = document.createElement("span");
@@ -232,6 +266,20 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
     }
     // Place labels are lower priority: hide any that would collide with a site label or each other.
     const boxes = placed.map((P) => ({ x0: P.x - P.lw / 2, x1: P.x + P.lw / 2, y0: P.y - P.lh, y1: P.y }));
+    for (const D of legs) {
+      projected.copy(D.mid).project(camera);
+      let x = ((projected.x + 1) / 2) * w, y = ((1 - projected.y) / 2) * h;
+      const dw = D.el.offsetWidth || 50, dh = D.el.offsetHeight || 18;
+      // Short legs sit under the site labels: slide the badge sideways until it is clear of them.
+      for (let k = 0; k < 6; k++) {
+        const o = boxes.find((B) => x - dw / 2 < B.x1 + 4 && x + dw / 2 > B.x0 - 4 && y - dh / 2 < B.y1 + 2 && y + dh / 2 > B.y0 - 2);
+        if (!o) break;
+        x = o.x1 + dw / 2 + 6;
+      }
+      D.el.style.visibility = projected.z > 1 ? "hidden" : "visible";
+      D.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      boxes.push({ x0: x - dw / 2, x1: x + dw / 2, y0: y - dh / 2, y1: y + dh / 2 });
+    }
     for (const P of places) {
       projected.copy(P.pos).project(camera);
       const x = ((projected.x + 1) / 2) * w, y = ((1 - projected.y) / 2) * h;
