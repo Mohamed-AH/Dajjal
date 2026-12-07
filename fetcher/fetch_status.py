@@ -100,7 +100,7 @@ SITES = {
     },
     "tabariyya": {
         "name_en": "Lake of Tabariyya",
-        "name_ar": "بحيرة طبرية",
+        "name_ar": "بحيرة الطبرية",
         "modern_location": "Sea of Galilee (Lake Kinneret)",
         "lat": 32.82, "lon": 35.58,
         "hadith": "Inform me about the lake of Tabariyya... Is there water in it?",
