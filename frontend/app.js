@@ -504,6 +504,17 @@ async function initRelief() {
   }
 }
 
+async function initLocator() {
+  const box = $("#locator");
+  try {
+    const mod = await import("./globe.js");
+    await mod.createLocator(box, { textureUrl: "data/globe.png", bbox: [35.1, 30.85, 36.0, 33.05], focus: [31.9, 35.5] });
+  } catch (e) {
+    console.error(e);
+    box.remove();
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Boot
 // ---------------------------------------------------------------------------
@@ -519,3 +530,4 @@ window.addEventListener("resize", () => {
 $("#cards").innerHTML = '<div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>';
 refresh(false);
 initRelief();
+initLocator();

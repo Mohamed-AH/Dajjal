@@ -41,12 +41,19 @@
     </section>
 
     <section class="panel" aria-labelledby="relief-h">
-      <div class="panel-head">
-        <div>
-          <h2 id="relief-h">Jordan Rift relief</h2>
-          <p class="muted small">From the Sea of Galilee down to the Dead Sea. Elevation exaggerated 6×. Drag to orbit, scroll or pinch to zoom.</p>
+      <div class="relief-intro">
+        <div id="locator" class="locator" role="img" aria-label="Globe showing the Jordan Rift Valley at the eastern end of the Mediterranean, between Egypt, Saudi Arabia, Syria and Iraq">
+          <div class="locator-title">Where on Earth</div>
         </div>
-        <button id="reset-view" type="button" class="btn btn-quiet">Reset view</button>
+        <div class="relief-intro-text">
+          <div class="panel-head">
+            <h2 id="relief-h">Jordan Rift relief</h2>
+            <button id="reset-view" type="button" class="btn btn-quiet">Reset view</button>
+          </div>
+          <p>All three sites lie in the <strong>Jordan Rift Valley</strong> in the Levant, at the eastern end of the Mediterranean, where Africa, Asia and Europe meet. The red circle on the globe marks the area of the 3D map below.</p>
+          <p class="muted small">The map runs about 245 km north to south, from the Sea of Galilee (about 210 m below sea level) down to the Dead Sea (about 430 m below, the lowest land on Earth), with Jordan to the east and Israel and the West Bank to the west. The Mediterranean coast is roughly 50 km west of Tiberias.</p>
+          <p class="muted small">Elevation is exaggerated 6×. Drag either view to rotate it; scroll or pinch the map to zoom.</p>
+        </div>
       </div>
       <div id="relief" class="relief" role="img" aria-label="3D terrain of the Jordan Rift Valley with markers for Baysan, Lake Tabariyya and Zughar">
         <div class="relief-fallback muted">Loading 3D terrain…</div>
@@ -88,7 +95,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p id="disclaimer">This tool monitors real-world hydrology and agriculture using public remote-sensing data for educational and geographic reference.</p>
-      <p class="muted small">Data: Israel Water Authority (data.gov.il), Copernicus Sentinel-2 / NASA MODIS, terrain from SRTM via AWS Terrain Tiles. <span id="sources-note"></span></p>
+      <p class="muted small">Data: Israel Water Authority (data.gov.il), Copernicus Sentinel-2 / NASA MODIS, terrain from SRTM via AWS Terrain Tiles, world map from Natural Earth. <span id="sources-note"></span></p>
     </div>
   </footer>
 

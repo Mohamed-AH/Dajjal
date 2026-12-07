@@ -15,6 +15,24 @@ const RAMP = [
   [-460, "#c9b48f"], [-300, "#d8c49b"], [-150, "#cdbd8e"], [0, "#b9b27f"],
   [250, "#a3a36d"], [500, "#9a8a62"], [800, "#8b7559"], [1100, "#b8aa98"], [1400, "#e6e0d6"],
 ];
+// Nearby towns, water bodies and directions, for orientation. Sites themselves are pins.
+const PLACES = [
+  { text: "Tiberias", lat: 32.79, lon: 35.53, kind: "city" },
+  { text: "Nazareth", lat: 32.70, lon: 35.30, kind: "city" },
+  { text: "Irbid", lat: 32.55, lon: 35.85, kind: "city" },
+  { text: "Amman", lat: 31.95, lon: 35.93, kind: "city" },
+  { text: "Jerusalem", lat: 31.78, lon: 35.22, kind: "city" },
+  { text: "Jericho", lat: 31.86, lon: 35.46, kind: "city" },
+  { text: "Salt", lat: 32.04, lon: 35.73, kind: "city" },
+  { text: "Karak", lat: 31.18, lon: 35.70, kind: "city" },
+  { text: "Sea of Galilee", lat: 32.86, lon: 35.60, kind: "water", lift: -180 },
+  { text: "Jordan River", lat: 32.22, lon: 35.56, kind: "water" },
+  { text: "Dead Sea", lat: 31.55, lon: 35.49, kind: "water", lift: -380 },
+  { text: "Yarmouk River", lat: 32.68, lon: 35.72, kind: "water" },
+  { text: "← Mediterranean Sea, ~50 km", lat: 32.62, lon: 35.13, kind: "edge" },
+  { text: "Golan Heights ↑", lat: 33.0, lon: 35.75, kind: "edge" },
+  { text: "Wadi Araba & Gulf of Aqaba ↓", lat: 30.9, lon: 35.42, kind: "edge" },
+];
 const WATER = new Color("#2f7fc4");
 const WATER_DEEP = new Color("#1f5f9c");
 
@@ -164,6 +182,23 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
     markers[id] = { group: g, head, ring, mat, label, top: new Vector3() };
   }
 
+  // ---- place labels
+  const places = PLACES.map((P) => {
+    const el = document.createElement("span");
+    el.className = `place-label place-${P.kind}`;
+    el.textContent = P.text;
+    host.append(el);
+    const e = P.lift ?? Math.max(sample(P.lat, P.lon), -420);
+    return { ...P, el, pos: toWorld(P.lat, P.lon, e + 60) };
+  });
+
+  // ---- compass
+  const compass = document.createElement("div");
+  compass.className = "compass";
+  compass.innerHTML = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" class="compass-bg"/><path d="M16 4l4.5 12h-9z" class="compass-n"/><path d="M16 28l-4.5-12h9z" class="compass-s"/></svg><span>N</span>';
+  host.append(compass);
+  const northA = new Vector3(), northB = new Vector3();
+
   // ---- legend
   const legend = document.createElement("div");
   legend.className = "relief-legend";
@@ -190,10 +225,30 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
         const overlapX = Math.abs(L.x - P.x) < (L.lw + P.lw) / 2 + 4;
         if (overlapX && y > P.y - P.lh - 4 && y - L.lh < P.y + 4) y = P.y - P.lh - 4;
       }
-      placed.push({ ...L, y });
+      const x = Math.min(Math.max(L.x, L.lw / 2 + 4), w - L.lw / 2 - 4); // keep the label inside the view
+      placed.push({ ...L, x, y });
       L.m.label.style.display = L.behind ? "none" : "";
-      L.m.label.style.transform = `translate(${L.x}px, ${y}px) translate(-50%, -100%)`;
+      L.m.label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     }
+    // Place labels are lower priority: hide any that would collide with a site label or each other.
+    const boxes = placed.map((P) => ({ x0: P.x - P.lw / 2, x1: P.x + P.lw / 2, y0: P.y - P.lh, y1: P.y }));
+    for (const P of places) {
+      projected.copy(P.pos).project(camera);
+      const x = ((projected.x + 1) / 2) * w, y = ((1 - projected.y) / 2) * h;
+      const pw = P.el.offsetWidth || 60, ph = P.el.offsetHeight || 14;
+      const b = { x0: x - pw / 2, x1: x + pw / 2, y0: y - ph / 2, y1: y + ph / 2 };
+      const off = projected.z > 1 || b.x0 < 2 || b.x1 > w - 2 || b.y0 < 2 || b.y1 > h - 2;
+      const hit = boxes.some((o) => b.x0 < o.x1 + 3 && b.x1 > o.x0 - 3 && b.y0 < o.y1 + 2 && b.y1 > o.y0 - 2);
+      const show = !off && !hit;
+      P.el.style.visibility = show ? "visible" : "hidden";
+      P.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      if (show) boxes.push(b);
+    }
+    // Compass: angle of the projected north direction at the view centre.
+    northA.copy(controls.target).project(camera);
+    northB.copy(controls.target).add(new Vector3(0, 0, -10)).project(camera);
+    const ang = Math.atan2((northB.x - northA.x) * w, (northB.y - northA.y) * h);
+    compass.style.transform = `rotate(${ang}rad)`;
   }
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
