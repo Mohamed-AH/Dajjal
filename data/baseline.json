@@ -1,0 +1,7 @@
+{
+  "_note": "Cached baseline used when live sources fail. Replaced by real fetched values in step 2.",
+  "verified_at": "2026-11-24",
+  "tabariyya": { "level_m": -213.735, "date": "2026-11-24", "source": "Israel Water Authority (data.gov.il)" },
+  "baysan":   { "ndvi": null, "date": null, "source": "pending first fetch" },
+  "zughar":   { "ndvi": null, "ndwi": null, "date": null, "source": "pending first fetch" }
+}

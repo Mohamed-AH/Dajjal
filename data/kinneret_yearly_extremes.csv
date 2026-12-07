@@ -1,0 +1,16 @@
+# Lake Kinneret yearly high/low water level, metres below sea level (negative = below sea level).
+# Source: Israel Water Authority via data.gov.il, as summarised by Bizportal (retrieved 2026-12-06).
+# 2026 covers up to 2026-11-24. 2012-2014 to be backfilled from the full daily series in step 2.
+year,highest_m,lowest_m
+2015,-211.76,-213.04
+2016,-212.35,-213.84
+2017,-212.92,-214.395
+2018,-213.355,-214.66
+2019,-211.185,-214.46
+2020,-208.89,-211.54
+2021,-209.1,-210.78
+2022,-209.015,-210.725
+2023,-209.935,-211.575
+2024,-209.325,-211.405
+2025,-211.22,-213.445
+2026,-212.51,-213.735
