@@ -1,0 +1,190 @@
+{
+  "title": "Baysan, Tabariyya & Zughar — Environmental Status Monitor",
+  "reference": "Sahih Muslim 2942a",
+  "generated_at": "2026-12-07T18:50:05Z",
+  "sites": [
+    {
+      "id": "baysan",
+      "name_en": "Date-Palm Trees of Baysan",
+      "name_ar": "نخل بيسان",
+      "modern_location": "Beit She'an Valley (Jordan Rift Valley)",
+      "coordinates": {
+        "lat": 32.5,
+        "lon": 35.5
+      },
+      "map_links": {
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=32.5&mlon=35.5#map=12/32.5/35.5",
+        "google_maps": "https://www.google.com/maps?q=32.5,35.5"
+      },
+      "hadith_excerpt": "Tell me about the date-palm trees of Baisan... I ask you whether these trees bear fruit or not.",
+      "bbox": [
+        35.47,
+        32.47,
+        35.53,
+        32.53
+      ],
+      "source": "pending first fetch",
+      "live": false,
+      "badge": "Last verified / Cached baseline",
+      "last_verified": "2026-11-24",
+      "fallback_reason": "offline mode",
+      "seasonal_comparison": [],
+      "status": {
+        "level": "unknown",
+        "label": "Awaiting first reading"
+      },
+      "metric": {
+        "label": "NDVI",
+        "value": null,
+        "display": "No data yet"
+      },
+      "observed_on": null
+    },
+    {
+      "id": "tabariyya",
+      "name_en": "Lake of Tabariyya",
+      "name_ar": "بحيرة طبرية",
+      "modern_location": "Sea of Galilee (Lake Kinneret)",
+      "coordinates": {
+        "lat": 32.82,
+        "lon": 35.58
+      },
+      "map_links": {
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=32.82&mlon=35.58#map=12/32.82/35.58",
+        "google_maps": "https://www.google.com/maps?q=32.82,35.58"
+      },
+      "hadith_excerpt": "Inform me about the lake of Tabariyya... Is there water in it?",
+      "status": {
+        "level": "amber",
+        "label": "Low / Below Lower Red Line"
+      },
+      "metric": {
+        "label": "Water level",
+        "value": -213.735,
+        "unit": "m",
+        "display": "-213.74 m BSL",
+        "capacity_pct": 0.0,
+        "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
+        "to_lower_red_line_m": -0.735,
+        "to_upper_red_line_m": -4.935
+      },
+      "thresholds": {
+        "upper_red_line_m": -208.8,
+        "lower_red_line_m": -213.0
+      },
+      "observed_on": "2026-11-24",
+      "source": "Israel Water Authority (data.gov.il)",
+      "live": false,
+      "badge": "Last verified / Cached baseline",
+      "last_verified": "2026-11-24",
+      "fallback_reason": "offline mode"
+    },
+    {
+      "id": "zughar",
+      "name_en": "Spring of Zughar",
+      "name_ar": "عين زغر",
+      "modern_location": "Zoara / Ghor al-Safi (southeastern Dead Sea basin, Jordan)",
+      "coordinates": {
+        "lat": 31.04,
+        "lon": 35.48
+      },
+      "map_links": {
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=31.04&mlon=35.48#map=12/31.04/35.48",
+        "google_maps": "https://www.google.com/maps?q=31.04,35.48"
+      },
+      "hadith_excerpt": "Inform me about the spring of Zughar... Is there water in it and does it irrigate (the land)?",
+      "bbox": [
+        35.45,
+        31.01,
+        35.51,
+        31.07
+      ],
+      "source": "pending first fetch",
+      "live": false,
+      "badge": "Last verified / Cached baseline",
+      "last_verified": "2026-11-24",
+      "fallback_reason": "offline mode",
+      "seasonal_comparison": [],
+      "status": {
+        "level": "unknown",
+        "label": "Awaiting first reading"
+      },
+      "metric": {
+        "label": "NDVI",
+        "value": null,
+        "display": "No data yet"
+      },
+      "observed_on": null
+    }
+  ],
+  "trends": {
+    "tabariyya_levels": {
+      "monthly": [],
+      "yearly": [
+        {
+          "year": 2015,
+          "highest_m": -211.76,
+          "lowest_m": -213.04
+        },
+        {
+          "year": 2016,
+          "highest_m": -212.35,
+          "lowest_m": -213.84
+        },
+        {
+          "year": 2017,
+          "highest_m": -212.92,
+          "lowest_m": -214.395
+        },
+        {
+          "year": 2018,
+          "highest_m": -213.355,
+          "lowest_m": -214.66
+        },
+        {
+          "year": 2019,
+          "highest_m": -211.185,
+          "lowest_m": -214.46
+        },
+        {
+          "year": 2020,
+          "highest_m": -208.89,
+          "lowest_m": -211.54
+        },
+        {
+          "year": 2021,
+          "highest_m": -209.1,
+          "lowest_m": -210.78
+        },
+        {
+          "year": 2022,
+          "highest_m": -209.015,
+          "lowest_m": -210.725
+        },
+        {
+          "year": 2023,
+          "highest_m": -209.935,
+          "lowest_m": -211.575
+        },
+        {
+          "year": 2024,
+          "highest_m": -209.325,
+          "lowest_m": -211.405
+        },
+        {
+          "year": 2025,
+          "highest_m": -211.22,
+          "lowest_m": -213.445
+        },
+        {
+          "year": 2026,
+          "highest_m": -212.51,
+          "lowest_m": -213.735
+        }
+      ],
+      "upper_red_line_m": -208.8,
+      "lower_red_line_m": -213.0
+    }
+  },
+  "disclaimer": "This tool monitors real-world hydrology and agriculture using public remote-sensing data for educational and geographic reference."
+}
