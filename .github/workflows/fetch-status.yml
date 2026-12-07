@@ -40,6 +40,14 @@ jobs:
 
       - name: Summarise
         run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("data/status.json"))
+          for s in d["sites"]:
+              print(s["id"], s["status"]["label"], s.get("observed_on"), json.dumps(s["metric"]))
+              for row in s.get("seasonal_comparison", []):
+                  print("   ", row)
+          PY
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           d = json.load(open("data/status.json"))
