@@ -3,7 +3,7 @@
 import {
   Scene, PerspectiveCamera, WebGLRenderer, BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial,
   MeshBasicMaterial, HemisphereLight, DirectionalLight, Color, Vector3, CylinderGeometry, SphereGeometry,
-  RingGeometry, Group, SRGBColorSpace, DoubleSide, OrbitControls,
+  RingGeometry, Group, SRGBColorSpace, DoubleSide, OrbitControls, Line, LineDashedMaterial, Float32BufferAttribute,
 } from "three";
 
 const EXAG = 6;            // vertical exaggeration
@@ -15,7 +15,31 @@ const RAMP = [
   [-460, "#c9b48f"], [-300, "#d8c49b"], [-150, "#cdbd8e"], [0, "#b9b27f"],
   [250, "#a3a36d"], [500, "#9a8a62"], [800, "#8b7559"], [1100, "#b8aa98"], [1400, "#e6e0d6"],
 ];
+// Nearby towns, water bodies and directions, for orientation. Sites themselves are pins.
+const PLACES = [
+  { text: "Tiberias", lat: 32.79, lon: 35.53, kind: "city" },
+  { text: "Nazareth", lat: 32.70, lon: 35.30, kind: "city" },
+  { text: "Irbid", lat: 32.55, lon: 35.85, kind: "city" },
+  { text: "Amman", lat: 31.95, lon: 35.93, kind: "city" },
+  { text: "Jerusalem", lat: 31.78, lon: 35.22, kind: "city" },
+  { text: "Jericho", lat: 31.86, lon: 35.46, kind: "city" },
+  { text: "Salt", lat: 32.04, lon: 35.73, kind: "city" },
+  { text: "Karak", lat: 31.18, lon: 35.70, kind: "city" },
+  { text: "Sea of Galilee", lat: 32.86, lon: 35.60, kind: "water", lift: -180 },
+  { text: "Jordan River", lat: 32.22, lon: 35.56, kind: "water" },
+  { text: "Dead Sea", lat: 31.55, lon: 35.49, kind: "water", lift: -380 },
+  { text: "Yarmouk River", lat: 32.68, lon: 35.72, kind: "water" },
+  { text: "← Mediterranean Sea, ~50 km", lat: 32.62, lon: 35.13, kind: "edge" },
+  { text: "Golan Heights ↑", lat: 33.0, lon: 35.75, kind: "edge" },
+  { text: "Wadi Araba & Gulf of Aqaba ↓", lat: 30.9, lon: 35.42, kind: "edge" },
+];
 const WATER = new Color("#2f7fc4");
+
+export function distanceKm([lat1, lon1], [lat2, lon2]) {
+  const R = 6371, rad = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
 const WATER_DEEP = new Color("#1f5f9c");
 
 function rampColor(e, out) {
@@ -164,6 +188,51 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
     markers[id] = { group: g, head, ring, mat, label, top: new Vector3() };
   }
 
+  // ---- distance arcs between neighbouring sites (straight-line distance)
+  const LEGS = [["tabariyya", "baysan"], ["baysan", "zughar"]];
+  const legs = LEGS.map(([a, b]) => {
+    const A = markers[a].group.position.clone().setY(markers[a].group.position.y + 15);
+    const B = markers[b].group.position.clone().setY(markers[b].group.position.y + 15);
+    const pts = [];
+    const bulge = Math.max(3, A.distanceTo(B) * 0.08);
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const p = A.clone().lerp(B, t);
+      p.y += Math.sin(Math.PI * t) * bulge;
+      pts.push(p.x, p.y, p.z);
+    }
+    const geo = new BufferGeometry();
+    geo.setAttribute("position", new Float32BufferAttribute(pts, 3));
+    const line = new Line(geo, new LineDashedMaterial({ color: 0x1b1b1b, dashSize: 2.2, gapSize: 1.4, transparent: true, opacity: 0.85 }));
+    line.computeLineDistances();
+    scene.add(line);
+    const km = distanceKm(SITES[a], SITES[b]);
+    const el = document.createElement("span");
+    el.className = "distance-label";
+    el.textContent = `${Math.round(km)} km`;
+    el.title = `Straight-line distance, ${a === "tabariyya" ? "Tabariyya" : "Baysan"} to ${b === "baysan" ? "Baysan" : "Zughar"}`;
+    host.append(el);
+    const mid = new Vector3(pts[60], pts[61], pts[62]);
+    return { el, mid };
+  });
+
+  // ---- place labels
+  const places = PLACES.map((P) => {
+    const el = document.createElement("span");
+    el.className = `place-label place-${P.kind}`;
+    el.textContent = P.text;
+    host.append(el);
+    const e = P.lift ?? Math.max(sample(P.lat, P.lon), -420);
+    return { ...P, el, pos: toWorld(P.lat, P.lon, e + 60) };
+  });
+
+  // ---- compass
+  const compass = document.createElement("div");
+  compass.className = "compass";
+  compass.innerHTML = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" class="compass-bg"/><path d="M16 4l4.5 12h-9z" class="compass-n"/><path d="M16 28l-4.5-12h9z" class="compass-s"/></svg><span>N</span>';
+  host.append(compass);
+  const northA = new Vector3(), northB = new Vector3();
+
   // ---- legend
   const legend = document.createElement("div");
   legend.className = "relief-legend";
@@ -190,10 +259,44 @@ export async function createRelief(host, { terrainUrl, onSelect }) {
         const overlapX = Math.abs(L.x - P.x) < (L.lw + P.lw) / 2 + 4;
         if (overlapX && y > P.y - P.lh - 4 && y - L.lh < P.y + 4) y = P.y - P.lh - 4;
       }
-      placed.push({ ...L, y });
+      const x = Math.min(Math.max(L.x, L.lw / 2 + 4), w - L.lw / 2 - 4); // keep the label inside the view
+      placed.push({ ...L, x, y });
       L.m.label.style.display = L.behind ? "none" : "";
-      L.m.label.style.transform = `translate(${L.x}px, ${y}px) translate(-50%, -100%)`;
+      L.m.label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     }
+    // Place labels are lower priority: hide any that would collide with a site label or each other.
+    const boxes = placed.map((P) => ({ x0: P.x - P.lw / 2, x1: P.x + P.lw / 2, y0: P.y - P.lh, y1: P.y }));
+    for (const D of legs) {
+      projected.copy(D.mid).project(camera);
+      let x = ((projected.x + 1) / 2) * w, y = ((1 - projected.y) / 2) * h;
+      const dw = D.el.offsetWidth || 50, dh = D.el.offsetHeight || 18;
+      // Short legs sit under the site labels: slide the badge sideways until it is clear of them.
+      for (let k = 0; k < 6; k++) {
+        const o = boxes.find((B) => x - dw / 2 < B.x1 + 4 && x + dw / 2 > B.x0 - 4 && y - dh / 2 < B.y1 + 2 && y + dh / 2 > B.y0 - 2);
+        if (!o) break;
+        x = o.x1 + dw / 2 + 6;
+      }
+      D.el.style.visibility = projected.z > 1 ? "hidden" : "visible";
+      D.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      boxes.push({ x0: x - dw / 2, x1: x + dw / 2, y0: y - dh / 2, y1: y + dh / 2 });
+    }
+    for (const P of places) {
+      projected.copy(P.pos).project(camera);
+      const x = ((projected.x + 1) / 2) * w, y = ((1 - projected.y) / 2) * h;
+      const pw = P.el.offsetWidth || 60, ph = P.el.offsetHeight || 14;
+      const b = { x0: x - pw / 2, x1: x + pw / 2, y0: y - ph / 2, y1: y + ph / 2 };
+      const off = projected.z > 1 || b.x0 < 2 || b.x1 > w - 2 || b.y0 < 2 || b.y1 > h - 2;
+      const hit = boxes.some((o) => b.x0 < o.x1 + 3 && b.x1 > o.x0 - 3 && b.y0 < o.y1 + 2 && b.y1 > o.y0 - 2);
+      const show = !off && !hit;
+      P.el.style.visibility = show ? "visible" : "hidden";
+      P.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      if (show) boxes.push(b);
+    }
+    // Compass: angle of the projected north direction at the view centre.
+    northA.copy(controls.target).project(camera);
+    northB.copy(controls.target).add(new Vector3(0, 0, -10)).project(camera);
+    const ang = Math.atan2((northB.x - northA.x) * w, (northB.y - northA.y) * h);
+    compass.style.transform = `rotate(${ang}rad)`;
   }
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;

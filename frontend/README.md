@@ -6,9 +6,11 @@ Static dashboard: plain HTML, CSS and ES modules. No build step.
 |---|---|
 | `index.html` | Page shell, header, sections, footer |
 | `app.js` | Loads `status.json`, renders the site cards, the lake trend chart (SVG) and the seasonal bars |
-| `terrain.js` | Three.js 3D relief of the Jordan Rift with a pin per site, coloured by status |
+| `terrain.js` | Three.js 3D relief of the Jordan Rift with a pin per site (coloured by status), nearby towns, rivers and a compass |
+| `globe.js` | Small locator globe that shows where the relief sits on Earth |
 | `styles.css` | Layout and light/dark theme |
 | `data/terrain.bin` | 120×348 elevation grid (SRTM via AWS Terrain Tiles), built by `tools/build_terrain.py` |
+| `data/globe.png` | World map texture for the globe (Natural Earth 1:50m), built by `tools/build_globe_texture.py` |
 | `data/status.fallback.json` | Bundled snapshot of `data/status.json`, used only if no live copy can be reached |
 | `vendor/three.bundle.min.js` | Three.js 0.187 + OrbitControls, tree-shaken from `tools/three-entry.js` |
 
@@ -35,6 +37,7 @@ python -m http.server 8000     # from the repository root
 
 ```sh
 python tools/build_terrain.py                       # needs numpy + pillow
+python tools/build_globe_texture.py ne_50m_admin_0_countries.geojson ne_50m_lakes.geojson
 npx esbuild tools/three-entry.js --bundle --minify --format=esm \
   --legal-comments=inline --outfile=frontend/vendor/three.bundle.min.js   # with three@0.187.0 installed
 ```
