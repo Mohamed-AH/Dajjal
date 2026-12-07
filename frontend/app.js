@@ -1,0 +1,521 @@
+// Baysan, Tabariyya & Zughar — dashboard logic (no build step).
+// Reads status.json written by fetcher/fetch_status.py and renders cards, charts and the 3D relief.
+
+const REPO_RAW = "https://raw.githubusercontent.com/mohamed-ah/dajjal/main/data/status.json";
+
+// Tried in order. The first two cover serving the repo root or a deploy that copies data/ next to
+// index.html; the raw GitHub URL always has the latest daily commit; the bundled copy keeps the
+// page working offline or before the daily workflow has run.
+const STATUS_SOURCES = [
+  { url: "../data/status.json", label: "repository data" },
+  { url: "data/status.json", label: "deployed data" },
+  { url: REPO_RAW, label: "GitHub (main branch)" },
+  { url: "data/status.fallback.json", label: "bundled snapshot", bundled: true },
+];
+
+const CONTEXT = {
+  baysan:
+    "Baysan is today's Beit She'an, in the Jordan Rift about 120 m below sea level. The valley floor is " +
+    "intensively farmed, with large date-palm groves alongside field crops and fish ponds. The reading is " +
+    "the mean NDVI (a satellite greenness index) over a ~6 km box around the site, so it blends orchards and fields.",
+  tabariyya:
+    "Lake Tabariyya is the Sea of Galilee (Lake Kinneret), the region's largest freshwater lake, fed mainly " +
+    "by the Jordan River. The Upper and Lower Red Lines are operating limits set by the Israel Water Authority; " +
+    "the lake fell below −214 m in the 2017–2018 drought and recovered to near the Upper Red Line in 2020.",
+  zughar:
+    "Zughar (Zoara) is identified with Ghor al-Safi in Jordan, at the southeastern end of the Dead Sea basin, " +
+    "about 350 m below sea level. Its farms are irrigated from Wadi al-Hasa and local springs. Status follows the " +
+    "share of farmland showing irrigated vegetation, with surface water (NDWI) shown alongside.",
+};
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (v, d = 2) => (v == null || Number.isNaN(v) ? "—" : Number(v).toFixed(d).replace("-", "−"));
+const svgEl = (tag, attrs = {}, text) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text != null) el.textContent = text;
+  return el;
+};
+
+let state = { data: null, source: null };
+let relief = null; // 3D module handle
+
+// ---------------------------------------------------------------------------
+// Data loading
+// ---------------------------------------------------------------------------
+async function loadStatus({ bust = false } = {}) {
+  const errors = [];
+  for (const src of STATUS_SOURCES) {
+    try {
+      const url = bust ? `${src.url}${src.url.includes("?") ? "&" : "?"}t=${Date.now()}` : src.url;
+      const res = await fetch(url, { cache: bust ? "no-store" : "default" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data?.sites)) throw new Error("unexpected format");
+      return { data, source: src };
+    } catch (e) {
+      errors.push(`${src.label}: ${e.message}`);
+    }
+  }
+  throw new Error(errors.join("; "));
+}
+
+async function refresh(bust) {
+  const btn = $("#refresh");
+  btn.setAttribute("aria-busy", "true");
+  btn.disabled = true;
+  try {
+    const { data, source } = await loadStatus({ bust });
+    state = { data, source };
+    render();
+  } catch (e) {
+    showNotice(
+      "Could not load status data from any source. If you opened this file directly from disk, serve the folder over HTTP " +
+        "(for example <code>python -m http.server</code> from the repository root) and open <code>/frontend/</code>.",
+    );
+    $("#last-updated").textContent = "Unavailable";
+    $("#cards").innerHTML = "";
+    console.error(e);
+  } finally {
+    btn.removeAttribute("aria-busy");
+    btn.disabled = false;
+  }
+}
+
+function showNotice(html) {
+  const n = $("#notice");
+  if (!html) { n.hidden = true; n.innerHTML = ""; return; }
+  n.innerHTML = html;
+  n.hidden = false;
+}
+
+// ---------------------------------------------------------------------------
+// Render
+// ---------------------------------------------------------------------------
+function render() {
+  const { data, source } = state;
+  renderHeader(data, source);
+  renderCards(data);
+  renderLakeChart(data);
+  renderSeasonal(data);
+  if (data.disclaimer) $("#disclaimer").textContent = data.disclaimer;
+  if (relief) relief.update(data.sites);
+}
+
+function renderHeader(data, source) {
+  const t = data.generated_at ? new Date(data.generated_at) : null;
+  const el = $("#last-updated");
+  if (t && !Number.isNaN(t)) {
+    el.dateTime = data.generated_at;
+    el.textContent = t.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    const hours = (Date.now() - t.getTime()) / 36e5;
+    $("#data-age").textContent = hours < 1 ? "less than an hour ago" : hours < 48 ? `${Math.round(hours)} h ago` : `${Math.round(hours / 24)} days ago`;
+  } else {
+    el.textContent = "Not yet generated";
+    $("#data-age").textContent = "";
+  }
+  $("#sources-note").textContent = `Status loaded from ${source.label}.`;
+
+  const notes = [];
+  if (source.bundled) {
+    notes.push("Showing the bundled data snapshot because the live <code>status.json</code> could not be reached. Readings below are cached baselines.");
+  }
+  const cached = data.sites.filter((s) => !s.live);
+  if (!source.bundled && cached.length === data.sites.length) {
+    notes.push("All three sites are showing cached baselines: the daily fetcher could not reach its live sources on its last run.");
+  }
+  showNotice(notes.join(" "));
+}
+
+function statusIcon(level) {
+  if (level === "green")
+    return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.5 6.2l1.7 1.7 3.3-3.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (level === "amber")
+    return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 1l5.2 9.5H.8z" fill="currentColor"/><path d="M6 4.6v2.8M6 8.9v.1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  return '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 1.6"/></svg>';
+}
+
+function fmtDate(d) {
+  if (!d) return null;
+  const t = new Date(d.length === 10 ? `${d}T00:00:00Z` : d);
+  if (Number.isNaN(t)) return esc(d);
+  return t.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: d.length === 10 ? "UTC" : undefined });
+}
+
+function metricBlock(site) {
+  const m = site.metric || {};
+  let detail = "";
+  let extra = "";
+  if (site.id === "tabariyya" && m.value != null) {
+    const pct = Math.max(0, Math.min(100, m.capacity_pct ?? 0));
+    const toLower = m.to_lower_red_line_m;
+    detail =
+      toLower >= 0
+        ? `${fmt(toLower)} m above the Lower Red Line, ${fmt(Math.abs(m.to_upper_red_line_m))} m below the Upper.`
+        : `${fmt(Math.abs(toLower))} m below the Lower Red Line.`;
+    extra = `
+      <div class="gauge" aria-label="Fill between red lines: ${fmt(pct, 0)} percent">
+        <div class="gauge-track"><div class="gauge-fill" style="width:${pct}%"></div></div>
+        <div class="gauge-scale"><span>Lower −213.0 m</span><span>${fmt(pct, 0)}% of band</span><span>Upper −208.8 m</span></div>
+      </div>`;
+  } else if (site.id === "baysan" && m.value != null) {
+    const parts = [`Healthy at ≥ ${fmt(m.threshold ?? 0.35)}`];
+    if (m.seasonal_baseline != null) parts.push(`seasonal baseline ${fmt(m.seasonal_baseline)} (${m.vs_baseline_pct >= 0 ? "+" : ""}${fmt(m.vs_baseline_pct, 1)}%)`);
+    detail = parts.join(", ") + ".";
+  } else if (site.id === "zughar" && m.value != null) {
+    const parts = [`${fmt(m.irrigated_pct, 1)}% of farmland irrigated`];
+    if (m.seasonal_baseline_pct != null) parts.push(`usual ${fmt(m.seasonal_baseline_pct, 1)}% this month`);
+    detail = parts.join(", ") + ".";
+    const sub = [];
+    if (m.ndvi != null) sub.push(`NDVI ${fmt(m.ndvi)}`);
+    if (m.ndwi != null) sub.push(`NDWI ${fmt(m.ndwi)}`);
+    if (m.water_pct != null) sub.push(`surface water ${fmt(m.water_pct, 1)}%`);
+    if (sub.length) extra = `<div class="metric-detail">${sub.join(" · ")}</div>`;
+  } else if (m.value == null) {
+    detail = "The fetcher has not stored a satellite reading for this site yet.";
+  }
+  return `
+    <div class="metric">
+      <span class="metric-label">${esc(m.label || "Metric")}</span>
+      <span class="metric-value">${esc((m.display || "—").replace(/^-/, "−"))}</span>
+      ${detail ? `<span class="metric-detail">${esc(detail)}</span>` : ""}
+      ${extra}
+    </div>`;
+}
+
+function renderCards(data) {
+  const html = data.sites
+    .map((s) => {
+      const lvl = ["green", "amber"].includes(s.status?.level) ? s.status.level : "unknown";
+      const lat = s.coordinates?.lat, lon = s.coordinates?.lon;
+      const observed = fmtDate(s.observed_on);
+      const verified = fmtDate(s.last_verified);
+      const badge = s.live
+        ? `<span class="badge badge-live">Live</span>`
+        : `<span class="badge" title="${esc(s.fallback_reason || "")}">${esc(s.badge || "Cached baseline")}${verified ? ` · ${verified}` : ""}</span>`;
+      return `
+      <article class="card" id="card-${esc(s.id)}" data-site="${esc(s.id)}">
+        <div class="card-top">
+          <div>
+            <h3>${esc(s.name_en)}</h3>
+            <div class="name-ar" lang="ar" dir="rtl">${esc(s.name_ar)}</div>
+          </div>
+        </div>
+        <div class="coords">
+          ${fmt(lat)}° N, ${fmt(lon)}° E
+          <a href="${esc(s.map_links?.openstreetmap)}" target="_blank" rel="noopener">OpenStreetMap</a>
+          <a href="${esc(s.map_links?.google_maps)}" target="_blank" rel="noopener">Google Maps</a>
+          <div>${esc(s.modern_location)}</div>
+        </div>
+        <div class="status-row">
+          <span class="pill pill-${lvl}">${statusIcon(lvl)}${esc(s.status?.label || "Unknown")}</span>
+          ${badge}
+        </div>
+        ${metricBlock(s)}
+        <div class="source-line">${observed ? `Observed ${observed} · ` : ""}Source: ${esc(s.source)}</div>
+        <details>
+          <summary>Hadith excerpt &amp; context</summary>
+          <blockquote>“${esc(s.hadith_excerpt)}”<footer>Sahih Muslim 2942a</footer></blockquote>
+          <p class="context">${esc(CONTEXT[s.id] || "")}</p>
+        </details>
+      </article>`;
+    })
+    .join("");
+  $("#cards").innerHTML = html;
+}
+
+// ---------------------------------------------------------------------------
+// Tooltip
+// ---------------------------------------------------------------------------
+const tip = $("#tooltip");
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y - r.height - 10;
+  if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
+  if (top < 8) top = y + 16;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+}
+const hideTip = () => { tip.hidden = true; };
+
+// ---------------------------------------------------------------------------
+// Lake chart (hand-rolled SVG: tiny, no dependencies)
+// ---------------------------------------------------------------------------
+function lakeSeries(data) {
+  const tr = data.trends?.tabariyya_levels || {};
+  const monthly = (tr.monthly || []).filter((r) => r.month && r.mean_m != null);
+  if (monthly.length >= 24) {
+    return {
+      kind: "monthly",
+      points: monthly.map((r) => {
+        const [y, m] = r.month.split("-").map(Number);
+        return { t: y + (m - 0.5) / 12, label: `${MONTHS[m - 1]} ${y}`, hi: r.max_m, lo: r.min_m, mid: r.mean_m };
+      }),
+    };
+  }
+  return {
+    kind: "yearly",
+    points: (tr.yearly || []).map((r) => ({ t: r.year + 0.5, label: String(r.year), hi: r.highest_m, lo: r.lowest_m })),
+  };
+}
+
+function renderLakeChart(data) {
+  const box = $("#lake-chart");
+  box.innerHTML = "";
+  const { kind, points } = lakeSeries(data);
+  const lake = data.sites.find((s) => s.id === "tabariyya");
+  const UPPER = data.trends?.tabariyya_levels?.upper_red_line_m ?? -208.8;
+  const LOWER = data.trends?.tabariyya_levels?.lower_red_line_m ?? -213.0;
+  const showUpper = $("#t-upper").checked, showLower = $("#t-lower").checked;
+
+  if (!points.length) {
+    box.innerHTML = `<div class="empty">No lake history yet.</div>`;
+    return;
+  }
+  $("#lake-sub").textContent =
+    kind === "monthly"
+      ? "Monthly mean level, metres relative to sea level. Shaded band spans each month's lowest to highest daily reading."
+      : "Each year's highest and lowest level, metres relative to sea level. Shaded band spans the range in between.";
+
+  const W = Math.max(320, box.clientWidth || 800), H = W < 560 ? 300 : 340;
+  const m = { l: 54, r: W < 560 ? 16 : 96, t: 16, b: 30 };
+  const nowYear = new Date().getUTCFullYear();
+  const x0 = 2012, x1 = Math.max(nowYear + 1, Math.ceil(points.at(-1).t));
+  let lo = Math.min(...points.map((p) => p.lo)), hi = Math.max(...points.map((p) => p.hi));
+  if (showUpper) hi = Math.max(hi, UPPER);
+  if (showLower) lo = Math.min(lo, LOWER);
+  if (lake?.metric?.value != null) { lo = Math.min(lo, lake.metric.value); hi = Math.max(hi, lake.metric.value); }
+  lo = Math.floor(lo - 0.3); hi = Math.ceil(hi + 0.3);
+  const X = (t) => m.l + ((t - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const Y = (v) => m.t + ((hi - v) / (hi - lo)) * (H - m.t - m.b);
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Lake Tabariyya water level over time" });
+  // grid + y axis
+  const step = hi - lo > 8 ? 2 : 1;
+  for (let v = Math.ceil(lo); v <= hi; v += step) {
+    svg.append(svgEl("line", { class: "grid", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
+    svg.append(svgEl("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, `${fmt(v, 0)} m`));
+  }
+  // x axis
+  svg.append(svgEl("line", { class: "axis-line", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
+  const xStep = W < 560 ? 3 : 2;
+  for (let y = x0; y <= x1 - 1; y += xStep) {
+    svg.append(svgEl("text", { x: X(y + 0.5), y: H - m.b + 18, "text-anchor": "middle" }, String(y)));
+  }
+  // missing early years note
+  const first = points[0].t;
+  if (first - x0 > 1 && W >= 560) {
+    const cx = (X(x0) + X(Math.floor(first))) / 2;
+    svg.append(svgEl("text", { class: "gap-note", x: cx, y: Y((hi + lo) / 2), "text-anchor": "middle" }, `${x0}–${Math.floor(first) - 1}`));
+    svg.append(svgEl("text", { class: "gap-note", x: cx, y: Y((hi + lo) / 2) + 14, "text-anchor": "middle" }, "not yet loaded"));
+  }
+  // band
+  const bandD =
+    points.map((p, i) => `${i ? "L" : "M"}${X(p.t)},${Y(p.hi)}`).join("") +
+    points.slice().reverse().map((p) => `L${X(p.t)},${Y(p.lo)}`).join("") + "Z";
+  svg.append(svgEl("path", { class: "band", d: bandD }));
+  // lines
+  const line = (key, cls) => svgEl("path", { class: `line ${cls}`, d: points.map((p, i) => `${i ? "L" : "M"}${X(p.t)},${Y(p[key])}`).join("") });
+  if (kind === "monthly") {
+    svg.append(line("mid", ""));
+  } else {
+    svg.append(line("hi", ""));
+    svg.append(line("lo", "line-lo"));
+  }
+  // reference lines
+  const ref = (v, which, text) => {
+    svg.append(svgEl("line", { class: `ref ref-${which}`, x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
+    svg.append(svgEl("text", { class: `ref-label ref-label-${which}`, x: m.l + 6, y: Y(v) + (which === "upper" ? -6 : 14), "text-anchor": "start" }, text));
+  };
+  if (showUpper) ref(UPPER, "upper", "Upper Red Line −208.8");
+  if (showLower) ref(LOWER, "lower", "Lower Red Line −213.0");
+
+  // latest reading
+  let nowPt = null;
+  if (lake?.metric?.value != null && lake.observed_on) {
+    const d = new Date(`${lake.observed_on}T00:00:00Z`);
+    const t = d.getUTCFullYear() + (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / (365.25 * 864e5);
+    nowPt = { t, v: lake.metric.value, date: lake.observed_on };
+    svg.append(svgEl("circle", { class: "now", cx: X(t), cy: Y(nowPt.v), r: 5 }));
+  }
+
+  if (kind === "yearly" && W >= 560) {
+    const last = points.at(-1);
+    const lx = Math.max(X(last.t), nowPt ? X(nowPt.t) + 4 : 0) + 10;
+    svg.append(svgEl("text", { class: "series-label", x: lx, y: Y(last.hi) + 4 }, "Yearly high"));
+    svg.append(svgEl("text", { class: "series-label", x: lx, y: Math.max(Y(last.lo), Y(last.hi) + 14) + 4 }, "Yearly low"));
+  }
+
+  // hover layer
+  const cross = svgEl("line", { class: "crosshair", y1: m.t, y2: H - m.b, visibility: "hidden" });
+  const dHi = svgEl("circle", { class: "dot", r: 4.5, visibility: "hidden" });
+  const dLo = svgEl("circle", { class: "dot", r: 4.5, visibility: "hidden" });
+  svg.append(cross, dHi, dLo);
+  const hit = svgEl("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+  svg.append(hit);
+  const onMove = (ev) => {
+    const rect = svg.getBoundingClientRect();
+    const sx = ((ev.clientX - rect.left) / rect.width) * W;
+    let best = points[0];
+    for (const p of points) if (Math.abs(X(p.t) - sx) < Math.abs(X(best.t) - sx)) best = p;
+    const px = X(best.t);
+    cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("visibility", "visible");
+    const a = kind === "monthly" ? "mid" : "hi";
+    dHi.setAttribute("cx", px); dHi.setAttribute("cy", Y(best[a])); dHi.setAttribute("visibility", "visible");
+    dLo.setAttribute("cx", px); dLo.setAttribute("cy", Y(best.lo)); dLo.setAttribute("visibility", kind === "monthly" ? "hidden" : "visible");
+    let html = `<b>${esc(best.label)}</b><br>`;
+    html += kind === "monthly"
+      ? `Mean ${fmt(best.mid)} m<br>Range ${fmt(best.lo)} to ${fmt(best.hi)} m`
+      : `Highest ${fmt(best.hi)} m<br>Lowest ${fmt(best.lo)} m`;
+    if (nowPt && Math.floor(nowPt.t) === Math.floor(best.t)) html += `<br>Latest ${fmt(nowPt.v)} m (${esc(fmtDate(nowPt.date))})`;
+    showTip(html, ev.clientX, ev.clientY);
+  };
+  const onLeave = () => {
+    cross.setAttribute("visibility", "hidden"); dHi.setAttribute("visibility", "hidden"); dLo.setAttribute("visibility", "hidden");
+    hideTip();
+  };
+  hit.addEventListener("pointermove", onMove);
+  hit.addEventListener("pointerleave", onLeave);
+  box.append(svg);
+
+  const legend = document.createElement("div");
+  legend.className = "chart-legend";
+  legend.innerHTML =
+    (kind === "monthly"
+      ? `<span><i style="background:var(--lake)"></i>Monthly mean</span>`
+      : `<span><i style="background:var(--lake)"></i>Yearly high and low</span>`) +
+    `<span><i style="background:var(--lake-band)"></i>Range</span>` +
+    (nowPt ? `<span><i style="border:2px solid var(--lake);border-radius:50%;width:10px"></i>Latest reading ${fmt(nowPt.v)} m</span>` : "");
+  box.append(legend);
+
+  // table view
+  $("#lake-table").innerHTML =
+    `<table><thead><tr><th>${kind === "monthly" ? "Month" : "Year"}</th>${kind === "monthly" ? "<th>Mean (m)</th>" : ""}<th>Highest (m)</th><th>Lowest (m)</th></tr></thead><tbody>` +
+    points.map((p) => `<tr><td>${esc(p.label)}</td>${kind === "monthly" ? `<td>${fmt(p.mid)}</td>` : ""}<td>${fmt(p.hi)}</td><td>${fmt(p.lo)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+// ---------------------------------------------------------------------------
+// Seasonal comparison bars
+// ---------------------------------------------------------------------------
+function renderSeasonal(data) {
+  const byId = Object.fromEntries(data.sites.map((s) => [s.id, s]));
+  const monthIdx = (() => {
+    for (const s of data.sites) for (const r of s.seasonal_comparison || []) return r.month - 1;
+    const g = data.generated_at ? new Date(data.generated_at) : new Date();
+    return g.getUTCMonth();
+  })();
+  $("#season-sub").textContent = `${MONTHS[monthIdx]} readings for each recent year, so this year's value is compared with the same season.`;
+
+  barChart($("#bars-baysan"), byId.baysan, {
+    title: "Baysan orchard greenness",
+    sub: `Mean NDVI in ${MONTHS[monthIdx]}. Dashed line: healthy threshold 0.35.`,
+    value: (r) => r.ndvi,
+    format: (v) => fmt(v),
+    ref: byId.baysan?.metric?.threshold ?? 0.35,
+    max: 0.8,
+  });
+  barChart($("#bars-zughar"), byId.zughar, {
+    title: "Zughar irrigated farmland",
+    sub: `Share of Ghor al-Safi box with irrigated vegetation in ${MONTHS[monthIdx]}.`,
+    value: (r) => (r.irrigated_fraction == null ? null : r.irrigated_fraction * 100),
+    format: (v) => `${fmt(v, 0)}%`,
+    extra: (r) => [r.ndvi != null ? `NDVI ${fmt(r.ndvi)}` : null, r.ndwi != null ? `NDWI ${fmt(r.ndwi)}` : null].filter(Boolean).join(" · "),
+    max: 100,
+  });
+}
+
+function barChart(fig, site, opt) {
+  fig.innerHTML = `<figcaption>${esc(opt.title)}<span class="muted">${esc(opt.sub)}</span></figcaption>`;
+  const rows = (site?.seasonal_comparison || []).filter((r) => opt.value(r) != null).sort((a, b) => a.year - b.year);
+  if (!rows.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Seasonal bars appear after the fetcher stores its first satellite readings for this site.";
+    fig.append(empty);
+    return;
+  }
+  const W = Math.max(280, fig.clientWidth || 480), H = 200;
+  const m = { l: 8, r: 8, t: 22, b: 26 };
+  const vmax = Math.max(opt.max ? Math.min(opt.max, Math.max(...rows.map(opt.value)) * 1.25) : 0, ...rows.map(opt.value), opt.ref ?? 0) || 1;
+  const n = rows.length;
+  const slot = (W - m.l - m.r) / n;
+  const bw = Math.min(56, slot - 2 - slot * 0.25);
+  const Y = (v) => H - m.b - (v / vmax) * (H - m.t - m.b);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${opt.title} by year` });
+  svg.append(svgEl("line", { class: "axis-line", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
+  const thisYear = Math.max(...rows.map((r) => r.year));
+  rows.forEach((r, i) => {
+    const v = opt.value(r);
+    const cx = m.l + slot * i + slot / 2;
+    const y = Y(v), h = Math.max(2, H - m.b - y);
+    const rad = Math.min(4, bw / 2, h);
+    // bar with rounded top, square baseline
+    const x = cx - bw / 2, yb = H - m.b;
+    const d = `M${x},${yb}V${yb - h + rad}Q${x},${yb - h} ${x + rad},${yb - h}H${x + bw - rad}Q${x + bw},${yb - h} ${x + bw},${yb - h + rad}V${yb}Z`;
+    const bar = svgEl("path", { class: `bar ${r.year === thisYear ? "bar-now" : ""}`, d });
+    svg.append(bar);
+    if (r.year === thisYear || n <= 6) svg.append(svgEl("text", { class: "value", x: cx, y: y - 6, "text-anchor": "middle" }, opt.format(v)));
+    svg.append(svgEl("text", { x: cx, y: H - m.b + 17, "text-anchor": "middle" }, String(r.year)));
+    const hit = svgEl("rect", { class: "bar-hit", x: cx - slot / 2, y: m.t - 10, width: slot, height: H - m.t - m.b + 10 });
+    hit.addEventListener("pointermove", (ev) => {
+      bar.classList.add("hover");
+      const ex = opt.extra ? opt.extra(r) : "";
+      showTip(`<b>${MONTHS[r.month - 1]} ${r.year}</b><br>${esc(opt.format(v))}${ex ? `<br>${esc(ex)}` : ""}`, ev.clientX, ev.clientY);
+    });
+    hit.addEventListener("pointerleave", () => { bar.classList.remove("hover"); hideTip(); });
+    svg.append(hit);
+  });
+  if (opt.ref != null && opt.ref <= vmax) {
+    svg.append(svgEl("line", { class: "ref", x1: m.l, x2: W - m.r, y1: Y(opt.ref), y2: Y(opt.ref) }));
+  }
+  fig.append(svg);
+}
+
+// ---------------------------------------------------------------------------
+// 3D relief (loaded lazily so cards and charts paint first)
+// ---------------------------------------------------------------------------
+async function initRelief() {
+  const host = $("#relief");
+  try {
+    const mod = await import("./terrain.js");
+    relief = await mod.createRelief(host, {
+      terrainUrl: "data/terrain.bin",
+      onSelect: (id) => {
+        const card = document.getElementById(`card-${id}`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("highlight");
+        setTimeout(() => card.classList.remove("highlight"), 1600);
+      },
+    });
+    if (state.data) relief.update(state.data.sites);
+    $("#reset-view").addEventListener("click", () => relief.resetView());
+  } catch (e) {
+    console.error(e);
+    host.querySelector(".relief-fallback").textContent =
+      "The 3D view needs WebGL, which is not available in this browser. All site data is still shown in the cards above.";
+    $("#reset-view").hidden = true;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+$("#refresh").addEventListener("click", () => refresh(true));
+$("#t-upper").addEventListener("change", () => state.data && renderLakeChart(state.data));
+$("#t-lower").addEventListener("change", () => state.data && renderLakeChart(state.data));
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (state.data) { renderLakeChart(state.data); renderSeasonal(state.data); } }, 150);
+});
+
+$("#cards").innerHTML = '<div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>';
+refresh(false);
+initRelief();
