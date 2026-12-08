@@ -26,7 +26,8 @@ export function gradeChips(n) {
 
 export function roleChip(n) {
   if (n.role === "core") return "";
-  return `<span class="role">${n.role === "supporting" ? "Supporting narration" : "Context"}</span>`;
+  const label = { supporting: "Supporting narration", context: "Context", guidance: "Guidance", listed: "Not on the map" }[n.role] || "Context";
+  return `<span class="role">${label}</span>`;
 }
 
 export function changedNote(x) {

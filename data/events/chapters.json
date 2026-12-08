@@ -3,18 +3,23 @@
   "chapters": [
     {
       "id": "prophet",
-      "title": "In the Prophet's time ﷺ",
-      "intro": "Where the texts were spoken. This part is history."
+      "title": "In the Prophet's time ﷺ, and the Companions after him",
+      "intro": "Where the texts were spoken, and the question the Companions asked in their own lifetime. This part is history."
     },
     {
       "id": "beside",
-      "title": "Texts whose place in the order is not stated",
+      "title": "The Mahdi, and texts read as being about him",
       "intro": "These narrations name no time relative to the others, so they stand beside the sequence, not on it."
     },
     {
+      "id": "signs",
+      "title": "Other signs the texts name, with no stated order",
+      "intro": "Mostly from Abu Dawud's Kitab al-Malahim. Each is shown where the text places it; none is ordered against the others unless the text says so."
+    },
+    {
       "id": "battle",
-      "title": "The great battle and Constantinople",
-      "intro": "Muslim 2897 gives this order itself, ending with the Dajjal coming out in al-Sham."
+      "title": "The great battle, Constantinople, and the Dajjal",
+      "intro": "Two narrations give this order themselves: Abu Dawud 4294 and Muslim 2897. Abu Dawud 4292 and 4298 add the truce, the betrayal, and the camp at al-Ghuta."
     },
     {
       "id": "dajjal",
