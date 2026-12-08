@@ -13,8 +13,8 @@
         "lon": 35.5
       },
       "map_links": {
-        "openstreetmap": "https://www.openstreetmap.org/?mlat=32.5&mlon=35.5#map=12/32.5/35.5",
-        "google_maps": "https://www.google.com/maps?q=32.5,35.5"
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=32.5&mlon=35.5#map=14/32.5/35.5",
+        "google_maps": "https://www.google.com/maps/@32.5,35.5,14z/data=!3m1!1e3"
       },
       "hadith_excerpt": "Tell me about the date-palm trees of Baisan... I ask you whether these trees bear fruit or not.",
       "bbox": [
@@ -105,7 +105,7 @@
       },
       "map_links": {
         "openstreetmap": "https://www.openstreetmap.org/?mlat=32.82&mlon=35.58#map=12/32.82/35.58",
-        "google_maps": "https://www.google.com/maps?q=32.82,35.58"
+        "google_maps": "https://www.google.com/maps/@32.82,35.58,12z/data=!3m1!1e3"
       },
       "hadith_excerpt": "Inform me about the lake of Tabariyya... Is there water in it?",
       "status": {
@@ -149,8 +149,8 @@
         "lon": 35.48
       },
       "map_links": {
-        "openstreetmap": "https://www.openstreetmap.org/?mlat=31.04&mlon=35.48#map=12/31.04/35.48",
-        "google_maps": "https://www.google.com/maps?q=31.04,35.48"
+        "openstreetmap": "https://www.openstreetmap.org/?mlat=31.04&mlon=35.48#map=14/31.04/35.48",
+        "google_maps": "https://www.google.com/maps/@31.04,35.48,14z/data=!3m1!1e3"
       },
       "hadith_excerpt": "Inform me about the spring of Zughar... Is there water in it and does it irrigate (the land)?",
       "bbox": [
