@@ -3,7 +3,7 @@
 import { EVENTS_DATA as D } from "./events-data.js";
 import { TEXTS } from "./texts.js";
 import { createMap } from "./eventsmap.js";
-import { $, esc, title, N, gradeChips, quote, wireFullDialog, loadStatus } from "./evparts.js";
+import { $, esc, title, N, CM, gradeChips, quote, wireFullDialog, loadStatus, citeLabel, commentaryFor, commentaryBlock } from "./evparts.js";
 
 const P = Object.fromEntries(D.places.map((p) => [p.id, p]));
 const A = Object.fromEntries(D.actors.map((a) => [a.id, a]));
@@ -54,7 +54,8 @@ function relations(e) {
     const t = E[r.event];
     const src = r.source ? ` <span class="muted">· ${esc(N[r.source].ref)}</span>` : "";
     const need = r.needs_citation ? ` <span class="muted">· source to be cited</span>` : "";
-    return `<p class="rel">${REL[r.type]} <a href="#ev-${esc(t.id)}">${title(t.title_en)}</a> <span class="lk lk-${r.link}">${LINK[r.link]}</span>${src}${need}</p>`;
+    const cite = r.cite ? ` <span class="muted">· ${citeLabel(CM[r.cite])}</span>` : "";
+    return `<p class="rel">${REL[r.type]} <a href="#ev-${esc(t.id)}">${title(t.title_en)}</a> <span class="lk lk-${r.link}">${LINK[r.link]}</span>${src}${cite}${need}</p>`;
   }).join("");
 }
 
@@ -76,6 +77,7 @@ function card(e, evidence, num) {
     ${evidence.map(quote).join("")}
     ${e.id === "lake-drunk" ? `<div class="live-reading" id="lake-live" aria-live="polite">${lakeHTML()}</div>` : ""}
     ${notes ? `<ul class="ev-notes">${notes}</ul>` : ""}
+    ${commentaryFor(e.id)}
     ${pageLink(e)}
   </article>`;
 }
@@ -192,6 +194,7 @@ function pickPlace(id) {
     <h3>${title(p.name_en)} <span class="place-ar" lang="ar" dir="rtl">${esc(p.name_ar)}</span></h3>
     <p class="muted small">${esc(p.locator)}</p>
     ${(p.notes || []).map((n) => `<p class="small">${esc(n)}</p>`).join("")}
+    ${D.commentary.filter((c) => c.places.includes(id)).map(commentaryBlock).join("")}
     ${id === "tabariyya" ? `<p class="small"><a href="three-questions.html#lake-h">Open The Three Questions: the lake's level since 2012 →</a></p>` : ""}
     <ul>${evs.map((e) => `<li><a href="#ev-${esc(e.id)}">${title(e.title_en)}</a></li>`).join("") || "<li class=muted>No event shown with the current filters.</li>"}</ul>`;
   box.hidden = false;

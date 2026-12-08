@@ -1,7 +1,7 @@
 // Kitab al-Malahim (Sunan Abi Dawud, Book 39): the chain of 4294, the great battle, the places the book
 // names, the history, the guidance, and what is kept off the map. Quotations come from events-data.js.
 import { EVENTS_DATA as D } from "./events-data.js";
-import { $, esc, title, N, gradeChips, quote, wireFullDialog } from "./evparts.js";
+import { $, esc, title, N, gradeChips, quote, wireFullDialog, commentaryFor } from "./evparts.js";
 
 const E = Object.fromEntries(D.events.map((e) => [e.id, e]));
 const X = D.excerpts;
@@ -16,6 +16,7 @@ function eventCard(id, { only39 = false } = {}) {
     <h3 class="m-card-h">${title(e.title_en)}${e.weak ? ` <span class="gr gr-weak">Weak report</span>` : ""}</h3>
     ${ev.map(quote).join("")}
     ${notes ? `<ul class="ev-notes">${notes}</ul>` : ""}
+    ${only39 ? "" : commentaryFor(id)}
     <p class="ev-page-link"><a href="./#ev-${esc(id)}">See it on the timeline →</a></p>
   </article>`;
 }

@@ -152,6 +152,7 @@
           "event": "ibn-sayyad",
           "link": "not-stated",
           "source": null,
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -864,6 +865,7 @@
           "event": "truce-rum",
           "link": "stated",
           "source": "abudawud-4292",
+          "cite": null,
           "needs_citation": false
         },
         {
@@ -871,6 +873,7 @@
           "event": "maqdis-yathrib",
           "link": "stated",
           "source": "abudawud-4294",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -950,6 +953,7 @@
           "event": "rum-land",
           "link": "stated",
           "source": "muslim-2897",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1007,6 +1011,7 @@
           "event": "battle-thirds",
           "link": "stated",
           "source": "muslim-2897",
+          "cite": null,
           "needs_citation": false
         },
         {
@@ -1014,6 +1019,7 @@
           "event": "malhama",
           "link": "stated",
           "source": "abudawud-4294",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1065,6 +1071,7 @@
           "event": "constantinople",
           "link": "stated",
           "source": "muslim-2897",
+          "cite": null,
           "needs_citation": false
         },
         {
@@ -1072,7 +1079,8 @@
           "event": "dajjal-emerges",
           "link": "scholars",
           "source": null,
-          "needs_citation": true
+          "cite": "ibnkathir-dajjal-after-constantinople",
+          "needs_citation": false
         }
       ],
       "accounts": null,
@@ -1169,6 +1177,7 @@
           "event": "dajjal-emerges",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1210,6 +1219,7 @@
           "event": "dajjal-emerges",
           "link": "not-stated",
           "source": null,
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1271,6 +1281,7 @@
           "event": "dajjal-emerges",
           "link": "not-stated",
           "source": null,
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1323,6 +1334,7 @@
           "event": "dajjal-emerges",
           "link": "not-stated",
           "source": null,
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1380,6 +1392,7 @@
           "event": "dajjal-trials",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1438,7 +1451,8 @@
           "event": "isa-descends",
           "link": "scholars",
           "source": null,
-          "needs_citation": true
+          "cite": "ibnkathir-minaret-prayer",
+          "needs_citation": false
         }
       ],
       "accounts": "who-leads-prayer",
@@ -1491,6 +1505,7 @@
           "event": "dajjal-in-sham",
           "link": "stated",
           "source": "muslim-2897",
+          "cite": null,
           "needs_citation": false
         },
         {
@@ -1498,7 +1513,8 @@
           "event": "isa-descends",
           "link": "scholars",
           "source": null,
-          "needs_citation": true
+          "cite": "ibnkathir-battle-order",
+          "needs_citation": false
         }
       ],
       "accounts": "who-leads-prayer",
@@ -1580,6 +1596,7 @@
           "event": "isa-descends",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         },
         {
@@ -1587,6 +1604,7 @@
           "event": "isa-leads-them",
           "link": "stated",
           "source": "muslim-2897",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1628,6 +1646,7 @@
           "event": "dajjal-killed",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1683,6 +1702,7 @@
           "event": "isa-descends",
           "link": "not-stated",
           "source": null,
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1737,6 +1757,7 @@
           "event": "protected-people",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1778,6 +1799,7 @@
           "event": "tur-withdrawal",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1821,6 +1843,7 @@
           "event": "lake-drunk",
           "link": "stated",
           "source": "muslim-2937b",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1874,6 +1897,7 @@
           "event": "jabal-khamar",
           "link": "stated",
           "source": "muslim-2937b",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1924,6 +1948,7 @@
           "event": "yajuj-perish",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -1963,6 +1988,7 @@
           "event": "dajjal-killed",
           "link": "stated",
           "source": "muslim-2940a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -2004,6 +2030,7 @@
           "event": "dajjal-killed",
           "link": "stated",
           "source": "abudawud-4324",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -2048,6 +2075,7 @@
           "event": "isa-forty-years",
           "link": "not-stated",
           "source": null,
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -2099,6 +2127,7 @@
           "event": "earth-blessed",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         },
         {
@@ -2106,6 +2135,7 @@
           "event": "seven-years",
           "link": "stated",
           "source": "muslim-2940a",
+          "cite": null,
           "needs_citation": false
         }
       ],
@@ -2145,6 +2175,7 @@
           "event": "pleasant-wind",
           "link": "stated",
           "source": "muslim-2937a",
+          "cite": null,
           "needs_citation": false
         }
       ],
