@@ -8,6 +8,31 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const title = (s) => esc(s).replace(/ﷺ/g, '<span class="salawat">ﷺ</span>');
 
 export const N = Object.fromEntries(D.narrations.map((n) => [n.id, n]));
+export const CM = Object.fromEntries(D.commentary.map((c) => [c.id, c]));
+
+// "Ibn Kathir, al-Nihaya 1:191", with the edition in the tooltip.
+export function citeLabel(c) {
+  const s = D.sources[c.source];
+  return `<cite title="${esc(`${s.title_en} (${s.title_ar}), ${s.edition}. Text: OpenITI.`)}">${esc(s.short)} ${esc(c.vol)}:${esc(c.page)}</cite>`;
+}
+
+// One commentary passage: the Arabic as printed, our translation, the citation, and our note if any.
+export function commentaryBlock(c) {
+  return `<figure class="cm">
+    <blockquote class="q-pair">
+      <p class="q-ar" lang="ar" dir="rtl">${esc(c.ar)}</p>
+      <p class="cm-en">${title(c.en)} <span class="muted small">(our translation)</span></p>
+    </blockquote>
+    <figcaption class="q-ref small">${citeLabel(c)}${c.note ? ` <span class="muted">· ${title(c.note)}</span>` : ""}</figcaption>
+  </figure>`;
+}
+
+// All commentary attached to an event, under one heading.
+export function commentaryFor(eventId) {
+  const list = D.commentary.filter((c) => c.events.includes(eventId));
+  if (!list.length) return "";
+  return `<details class="cm-box" open><summary class="kicker">From the commentators</summary>${list.map(commentaryBlock).join("")}</details>`;
+}
 
 export const GRADER = {
   "Al-Albani": "al-Albani", "Muhammad Muhyi Al-Din Abdul Hamid": "Muhyi al-Din", "Shuaib Al Arnaut": "Shu'ayb al-Arna'ut",

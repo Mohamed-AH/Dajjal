@@ -168,7 +168,7 @@ P = [
     dict(id="damascus-east", short="Damascus (east)", name_ar="المنارة البيضاء شرقي دمشق", name_en="The white minaret, east of Damascus", locator="Damascus, al-Sham",
          precision="area", geometry=dict(type="Point", coordinates=[36.31, 33.51]), radius_km=4,
          notes=["The text says «شرقي دمشق», east of Damascus.",
-                "The eastern minaret of the Umayyad Mosque is popularly called the Minaret of 'Isa; that identification is popular, not textual."]),
+                "Ibn Kathir identifies it with the minaret at the east of the Umayyad Mosque (al-Nihaya 1:191); that is his reading, not the text's."]),
     dict(id="ludd", name_ar="باب لد", name_en="The gate of Ludd", locator="al-Lidd, coastal plain of al-Sham",
          precision="town", geometry=dict(type="Point", coordinates=[34.89, 31.95]),
          notes=["The town is known; the gate itself is not located."]),
@@ -178,7 +178,7 @@ P = [
                      dict(label="Jabal al-Tur (Tabor), al-Sham", coordinates=[35.39, 32.69])],
          notes=["The text does not say which mountain is meant.",
                 "«الطور» can mean \"a mountain\" in general as well as a named peak.",
-                "Shown as two candidates until a verified commentary is cited."]),
+                "Al-Nawawi (al-Minhaj 18:67) explains the command but does not name the mountain, so both candidates stay."]),
     dict(id="tabariyya", name_ar="بحيرة طبرية", name_en="Lake Tabariyya", locator="Sea of Galilee",
          precision="exact", geometry=dict(type="Point", coordinates=[35.58, 32.82]),
          notes=["Live water level on The Three Questions page."]),
@@ -280,14 +280,14 @@ def ev(id, seq, era, band, title, actors, places, evidence, relations=(), accoun
 def x(n, ar, en):
     return dict(narration=n, ar=ar, en=en)
 
-def after(e, link, src=None):
-    return dict(type="after", event=e, link=link, source=src)
+def after(e, link, src=None, cite=None):
+    return dict(type="after", event=e, link=link, source=src, cite=cite)
 
-def during(e, link, src=None):
-    return dict(type="during", event=e, link=link, source=src)
+def during(e, link, src=None, cite=None):
+    return dict(type="during", event=e, link=link, source=src, cite=cite)
 
-def same(e, link, src=None):
-    return dict(type="same-moment", event=e, link=link, source=src)
+def same(e, link, src=None, cite=None):
+    return dict(type="same-moment", event=e, link=link, source=src, cite=cite)
 
 E = [
     # --- prophetic era (history)
@@ -426,7 +426,7 @@ E = [
     ev("dajjal-in-sham", 25, "foretold", "beside", "When they reach al-Sham, he comes out", ["dajjal", "believers"], ["sham"],
        [x("muslim-2897", "فإذا جاءوا الشأم خرج", "And when they would come to Syria, he would come out"),
         x("abudawud-4294", "وفتح القسطنطينية خروج الدجال", "the conquest of Constantinople when the Dajjal (Antichrist) comes forth")],
-       relations=[after("constantinople", "stated", "muslim-2897"), same("dajjal-emerges", "scholars")],
+       relations=[after("constantinople", "stated", "muslim-2897"), same("dajjal-emerges", "scholars", cite="ibnkathir-dajjal-after-constantinople")],
        route_from="constantinople"),
 
     # --- the spine (Muslim 2937a)
@@ -475,14 +475,14 @@ E = [
           "Jesus son of Mary would then descend and their (Muslims') commander would invite him to come and lead them in prayer, but he would say: No, some amongst you are commanders over some (amongst you). This is the honour from Allah for this Ummah"),
         x("muslim-155d", "كيف أنتم إذا نزل ابن مريم فيكم وإمامكم منكم",
           "What will be your state when the son of Mary descends amongst you and there will be an Imam amongst you?")],
-       relations=[same("isa-descends", "scholars")], accounts="who-leads-prayer",
+       relations=[same("isa-descends", "scholars", cite="ibnkathir-minaret-prayer")], accounts="who-leads-prayer",
        notes=["The Arabic says «أميرهم», their commander; the name Mahdi comes from other narrations and the scholars."]),
     ev("isa-leads-them", 35, "foretold", "beside", "In al-Sham, at prayer time, 'Isa descends and leads them", ["isa", "believers", "dajjal"], ["sham"],
        [x("muslim-2897", "إذ أقيمت الصلاة فينزل عيسى ابن مريم فأمهم",
           "the time of prayer shall come and then Jesus (peace be upon him) son of Mary would descend and would lead them."),
         x("muslim-2897", "فإذا رآه عدو الله ذاب كما يذوب الملح في الماء",
           "When the enemy of Allah would see him, it would (disappear) just as the salt dissolves itself in water")],
-       relations=[after("dajjal-in-sham", "stated", "muslim-2897"), same("isa-descends", "scholars")], accounts="who-leads-prayer",
+       relations=[after("dajjal-in-sham", "stated", "muslim-2897"), same("isa-descends", "scholars", cite="ibnkathir-battle-order")], accounts="who-leads-prayer",
        notes=["«فأمهم»: here he leads them; in Muslim 156 he declines. Both accounts are shown, with no reconciliation of our own."]),
     ev("dajjal-killed", 36, "foretold", "spine", "'Isa pursues the Dajjal and kills him at the gate of Ludd", ["isa", "dajjal"], ["ludd"],
        [x("muslim-2937a", "فيطلبه حتى يدركه بباب لد فيقتله",
@@ -579,4 +579,78 @@ EXCERPTS = [
                             "Allah will not fail to detain this community for less than half a day")),
     dict(id="five-hundred", **x("abudawud-4350", "قيل لسعد وكم نصف يوم قال خمسمائة سنة",
                                 "Sa'd was asked: How long is half a day? He said: It is five hundred years")),
+]
+
+# ---------------------------------------------------------------- commentary (phase 6)
+# Only from texts we can open: the OpenITI corpus (plain text of the Shamela editions, with page markers).
+# tools/build_events.py downloads each text at the pinned commit, finds every Arabic needle (marks ignored),
+# and reads the volume and page from the edition's page markers. The English is our own translation.
+SOURCES = {
+    "nawawi": dict(
+        short="al-Nawawi, al-Minhaj", author="al-Nawawi (d. 676 AH)",
+        title_ar="المنهاج شرح صحيح مسلم بن الحجاج", title_en="al-Minhaj, Sharh Sahih Muslim",
+        edition="Dar Ihya' al-Turath al-'Arabi, Beirut, 2nd ed., 1392 AH",
+        text="https://raw.githubusercontent.com/OpenITI/0700AH/be0d457b3830bdef87b286d7e619726a36ac5fc9/data/0676Nawawi/0676Nawawi.MinhajFiSharhMuslim/0676Nawawi.MinhajFiSharhMuslim.Shamela0001711-ara1"),
+    "ibnkathir": dict(
+        short="Ibn Kathir, al-Nihaya", author="Ibn Kathir (d. 774 AH)",
+        title_ar="النهاية في الفتن والملاحم", title_en="al-Nihaya fi al-Fitan wa al-Malahim",
+        edition="ed. Muhammad Ahmad 'Abd al-'Aziz, Dar al-Jil, Beirut, 1408 AH / 1988",
+        text="https://raw.githubusercontent.com/OpenITI/0775AH/61b0c7891699554aeff8dffdb8b1a2a59d2d22ab/data/0774IbnKathir/0774IbnKathir.NihayaFiFitan/0774IbnKathir.NihayaFiFitan.Shamela0011818-ara1"),
+}
+
+COMMENTARY = [
+    # al-Nawawi on Muslim 2897, 2937, 2938, 2944 and 155
+    dict(id="nawawi-amaq", source="nawawi", events=["rum-land"], places=["amaq-dabiq"],
+         ar="والاعماق ودابق موضعان بالشام بقرب حلب",
+         en="Al-A'maq and Dabiq are two places in al-Sham, near Halab (Aleppo)."),
+    dict(id="nawawi-minaret", source="nawawi", events=["isa-descends"], places=["damascus-east"],
+         ar="وهذه المنارة موجودة اليوم شرقي دمشق",
+         en="This minaret exists today, east of Damascus."),
+    dict(id="nawawi-ludd", source="nawawi", events=["dajjal-killed"], places=["ludd"],
+         ar="هو بضم اللام وتشديد الدال مصروف وهو بلدة قريبة من بيت المقدس",
+         en="It is Ludd, with a damma on the lam and a doubled dal, and declinable; it is a town near Bayt al-Maqdis."),
+    dict(id="nawawi-tur", source="nawawi", events=["tur-withdrawal"], places=["tur"],
+         ar="ومعنى حرزهم إلى الطور أي ضمهم واجعله لهم حرزا",
+         en="The meaning of \"take them safely to al-Tur\" is: gather them, and make it a refuge for them.",
+         note="Al-Nawawi explains the command but does not say which mountain al-Tur is, so both candidates stay on the map."),
+    dict(id="nawawi-khamar", source="nawawi", events=["jabal-khamar"], places=["jabal-khamar"],
+         ar="والخمر الشجر الملتف الذي يستر من فيه وقد فسره في الحديث بأنه جبل بيت المقدس",
+         en="Al-khamar is thick trees that hide whoever is among them; the hadith itself explains it as the mountain of Bayt al-Maqdis."),
+    dict(id="nawawi-abu-ishaq", source="nawawi", events=["believer-revived"], places=[],
+         ar="أبو إسحاق هذا هو إبراهيم بن سفيان راوي الكتاب عن مسلم",
+         en="This Abu Ishaq is Ibrahim ibn Sufyan, who transmitted the book from Muslim.",
+         note="So the closing line about al-Khadir is a transmitter's report, not part of the hadith."),
+    dict(id="nawawi-isfahan", source="nawawi", events=["dajjal-isfahan"], places=["isfahan"],
+         ar="وفي رواية بن ماهان تسعون ألفا بالتاء المثناة قبل السين والصحيح المشهور الأول",
+         en="In Ibn Mahan's transmission it is \"ninety thousand\"; the sound and well-known reading is the first (seventy)."),
+    dict(id="nawawi-hakam", source="nawawi", events=["isa-rule"], places=[],
+         ar="أي ينزل حاكما بهذه الشريعة لا ينزل نبيا برسالة مستقلة وشريعة ناسخة بل هو حاكم من حكام هذه الأمة",
+         en="That is, he descends judging by this Shari'a; he does not descend as a prophet with a separate message and an abrogating law. He is one of the judges of this Ummah."),
+
+    # Ibn Kathir, al-Nihaya fi al-Fitan wa al-Malahim
+    dict(id="ibnkathir-battle-order", source="ibnkathir", events=["constantinople", "dajjal-in-sham", "isa-leads-them"], places=[],
+         ar="ذكر قتال الملحمة مع الروم الذي آخره فتح القسطنطينية وعنده يخرج المسيح الدجال فينزل عيسى ابن مريم من السماء الدنيا إلى الأرض على المنارة البيضاء الشرقية بدمشق وقت صلاة الفجر",
+         en="The fighting of the great battle with al-Rum, whose end is the conquest of Constantinople; at that the Masih al-Dajjal comes out, and 'Isa ibn Maryam descends from the lowest heaven to the earth, onto the white eastern minaret in Damascus, at the time of the dawn prayer.",
+         note="Ibn Kathir joins Muslim 2897's battle strand to al-Nawwas's account of the Dajjal and 'Isa."),
+    dict(id="ibnkathir-dajjal-after-constantinople", source="ibnkathir", events=["dajjal-emerges", "dajjal-in-sham", "dajjal-isfahan"], places=[],
+         ar="ثم يؤذن له في الخروج في آخر الزمان بعد فتح المسلمين مدينة الروم المسماة بقسطنطينية فيكون بدء ظهوره من أصبهان",
+         en="Then he is permitted to come out at the end of time, after the Muslims conquer the city of al-Rum called Constantinople, and the beginning of his appearance is from Isfahan."),
+    dict(id="ibnkathir-minaret-prayer", source="ibnkathir", events=["isa-descends", "prayer-commander"], places=["damascus-east"],
+         ar="وليس بدمشق منارة تعرف بالشرقية سوى التي إلى شرق الجامع الأموي، وهذا هو الأنسب والأليق، لأنه ينزل وقد أقيمت الصلاة",
+         en="There is no minaret in Damascus known as the eastern one except the one at the east of the Umayyad Mosque. That is the most fitting, because he descends when the prayer has been called.",
+         note="The identification with the Umayyad Mosque is Ibn Kathir's reading; the hadith says only «شرقي دمشق», east of Damascus."),
+    dict(id="ibnkathir-minaret-741", source="ibnkathir", events=[], places=["damascus-east"],
+         ar="وقد جدد بناء المنارة في زماننا في سنة إحدى وأربعين وسبعمائة من حجارة بيض",
+         en="The minaret was rebuilt in our time, in the year 741, of white stone."),
+    dict(id="ibnkathir-mahdi-before-isa", source="ibnkathir", events=["mahdi-raised"], places=[],
+         ar="وأظن ظهوره يكون قبل نزول عيسى ابن مريم كما دلت على ذلك الأحاديث",
+         en="I think his appearance will be before the descent of 'Isa ibn Maryam, as the hadith indicate.",
+         note="Ibn Kathir gives this as his own estimate («وأظن», \"I think\")."),
+    dict(id="ibnkathir-forty-seven", source="ibnkathir", events=["isa-forty-years", "seven-years"], places=[],
+         ar="وثبت في صحيح مسلم عن عبد الله بن عمر أنه يمكث في الأرض سبع سنين فهذا مع هذا مشكل، اللهم إلا إذا حملت هذه السبع على مدة إقامته بعد نزوله وتكون مضافة إلى مدة مكثه فيها قبل رفعه إلى السماء، وكان عمره إذ ذاك ثلاثا وثلاثين سنة على المشهور",
+         en="It is established in Sahih Muslim from 'Abd Allah ibn 'Umar that he stays on earth seven years, and this with that is difficult, unless these seven are taken as his stay after his descent, added to his stay on earth before he was raised to heaven, when he was thirty-three years old, as is well known.",
+         note="Ibn Kathir reads Muslim's seven years as 'Isa's stay and offers this reconciliation. The name is as printed in this edition; the narration in Muslim 2940a is from 'Abd Allah ibn 'Amr."),
+    dict(id="ibnkathir-ibn-sayyad", source="ibnkathir", events=["ibn-sayyad"], places=[],
+         ar="وقد قدمنا أن الصحيح أن الدجال غير ابن صياد وأن ابن صياد كان دجالا من الدجاجلة",
+         en="We have already said that the correct view is that the Dajjal is other than Ibn Sayyad, and that Ibn Sayyad was one of the liars (dajjals)."),
 ]
