@@ -243,9 +243,25 @@ export async function createMap(root, data, { onPick } = {}) {
 
   // ---- state
   let active = null;
-  const setVisible = (eventIds) => {
+  let anyPlace = true;
+  let emptyHint = "";
+  // A note over the map says so plainly when the text being read, or every text shown, names no place.
+  const note = document.createElement("p");
+  note.className = "emap-note";
+  note.hidden = true;
+  root.appendChild(note);
+  const updateNote = (hasPlace) => {
+    const msg = !anyPlace ? `None of the events now shown names a place, so nothing is marked on the map.${emptyHint ? " " + emptyHint : ""}`
+      : active && !hasPlace ? "No place is named in this text." : "";
+    note.innerHTML = msg;
+    note.hidden = !msg;
+  };
+  const setVisible = (eventIds, { hint = "" } = {}) => {
     const used = new Set(data.events.filter((e) => eventIds.has(e.id)).flatMap((e) => [...e.places, e.route_from].filter(Boolean)));
     for (const [id, g] of Object.entries(placeNodes)) g.classList.toggle("is-unused", !used.has(id));
+    anyPlace = used.size > 0;
+    emptyHint = hint;
+    updateNote(root.classList.contains("has-active"));
     applyView(view);
   };
   const setActive = (eventId, { zoom = true } = {}) => {
@@ -258,7 +274,8 @@ export async function createMap(root, data, { onPick } = {}) {
     for (const [id, g] of Object.entries(routeNodes)) g.classList.toggle("is-active", id === eventId);
     root.classList.toggle("has-active", ids.length > 0);
     const cap = root.parentElement.querySelector(".emap-caption");
-    if (cap) cap.textContent = e ? (ids.length ? e.title_en : `${e.title_en}: no place is named in this text`) : "";
+    if (cap) cap.textContent = e ? e.title_en : "";
+    updateNote(ids.length > 0);
     applyView(view);
     if (zoom && ids.length) {
       const b = boxFor(ids);
