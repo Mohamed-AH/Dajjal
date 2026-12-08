@@ -55,18 +55,28 @@ export async function createMap(root, data, { onPick } = {}) {
   setTheme();
   dark.addEventListener?.("change", setTheme);
 
-  const gLabels = el("g", { class: "emap-labels" }, svg);
+  // Labels are HTML laid over the map (always crisp, same size at every zoom), placed each frame
+  // and thinned so they never overlap: the event being read first, then towns, areas, regions, seas.
+  const labelLayer = document.createElement("div");
+  labelLayer.className = "emap-labels";
+  labelLayer.setAttribute("aria-hidden", "true");
+  root.appendChild(labelLayer);
+  const labels = [];
+  const addLabel = (x, y, html, cls, prio, place = null) => {
+    const d = document.createElement("div");
+    d.className = `emap-l ${cls}`;
+    d.innerHTML = html;
+    labelLayer.appendChild(d);
+    labels.push({ d, x, y, prio, place, w: 0, h: 0 });
+  };
+  const escH = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
   for (const r of REGION_LABELS) {
     const [x, y] = project(r.lon, r.lat);
-    const t = el("text", { x, y, class: "emap-region-label" }, gLabels);
-    t.textContent = r.en;
-    const a = el("text", { x, y, dy: "1.25em", class: "emap-region-label emap-ar" }, gLabels);
-    a.textContent = r.ar;
+    addLabel(x, y, `${escH(r.en)}<span lang="ar" dir="rtl">${r.ar}</span>`, "emap-l-region", 6);
   }
-  for (const s of SEA_LABELS) {
-    const [x, y] = project(s.lon, s.lat);
-    const t = el("text", { x, y, class: "emap-sea-label", transform: s.rotate ? `rotate(${s.rotate} ${x} ${y})` : null }, gLabels);
-    t.textContent = s.en;
+  for (const sl of SEA_LABELS) {
+    const [x, y] = project(sl.lon, sl.lat);
+    addLabel(x, y, escH(sl.en), "emap-l-sea", 7);
   }
 
   const gRoutes = el("g", { class: "emap-routes" }, svg);
@@ -79,18 +89,15 @@ export async function createMap(root, data, { onPick } = {}) {
   for (const p of data.places) {
     if (p.precision === "none") continue;
     const g = el("g", { class: `emap-place prec-${p.precision}`, "data-place": p.id, tabindex: "0", role: "button", "aria-label": `${p.name_en}: ${p.locator}` }, gPlaces);
-    const label = (x, y, text, cls = "") => {
-      const t = el("text", { x, y, class: `emap-label ${cls}` }, g);
-      t.textContent = text;
-      return t;
-    };
+    const prio = { exact: 2, town: 2, area: 3, region: 4, candidates: 3 }[p.precision] ?? 4;
+    const label = (x, y, text, cls = "") => addLabel(x, y, escH(text), `emap-l-place ${cls}`, prio, p.id);
     if (p.precision === "candidates") {
       const pts = p.candidates.map((c) => project(c.coordinates[0], c.coordinates[1]));
       placePoints[p.id] = pts;
       el("line", { x1: pts[0][0], y1: pts[0][1], x2: pts[1][0], y2: pts[1][1], class: "emap-cand-line" }, g);
       pts.forEach(([x, y], i) => {
-        el("circle", { cx: x, cy: y, class: "emap-cand" }, g);
-        label(x, y, `${p.candidates[i].label}?`, "emap-label-cand");
+        el("circle", { cx: x, cy: y, class: "emap-cand", "data-px": 5 }, g);
+        label(x, y, `${p.candidates[i].label}?`, "emap-l-cand");
       });
     } else {
       const [lon, lat] = p.geometry.coordinates;
@@ -100,9 +107,9 @@ export async function createMap(root, data, { onPick } = {}) {
         el("circle", { cx: x, cy: y, r: kmToPx(p.radius_km, lat), class: "emap-region", fill: "url(#emap-region)" }, g);
       } else if (p.precision === "area") {
         el("circle", { cx: x, cy: y, r: kmToPx(p.radius_km || 5, lat), class: "emap-area" }, g);
-        el("circle", { cx: x, cy: y, class: "emap-area-min" }, g);
+        el("circle", { cx: x, cy: y, class: "emap-area-min", "data-px": 3 }, g);
       } else {
-        el("circle", { cx: x, cy: y, class: "emap-dot" }, g);
+        el("circle", { cx: x, cy: y, class: "emap-dot", "data-px": 4.5 }, g);
       }
       label(x, y, p.short || p.name_en);
     }
@@ -138,8 +145,35 @@ export async function createMap(root, data, { onPick } = {}) {
     svg.setAttribute("viewBox", v.join(" "));
     const k = root.clientWidth / v[2] || 1;
     svg.style.setProperty("--k", k);
-    svg.classList.toggle("is-zoomed", k > 1.4);
+    // marker sizes in screen pixels, set as attributes so every browser draws them
+    for (const c of svg.querySelectorAll("circle[data-px]")) {
+      const grow = c.closest(".is-active") ? 1.5 : 1;
+      c.setAttribute("r", (Number(c.dataset.px) * grow) / k);
+    }
+    placeLabels(v, k);
   };
+  const placeLabels = (v, k) => {
+    const W = root.clientWidth, H = root.clientHeight;
+    const taken = [];
+    const order = labels.slice().sort((a, b) => rank(a) - rank(b));
+    for (const L of order) {
+      const sx = (L.x - v[0]) * k, sy = (L.y - v[1]) * k;
+      const unusedPlace = L.place && placeNodes[L.place]?.classList.contains("is-unused");
+      if (!L.w) { L.w = L.d.offsetWidth; L.h = L.d.offsetHeight; }
+      const centred = !L.place;
+      const x0 = centred ? sx - L.w / 2 : sx + 7, y0 = centred ? sy - L.h / 2 : sy - L.h / 2;
+      const box = [x0 - 2, y0 - 1, x0 + L.w + 2, y0 + L.h + 1];
+      const inside = box[0] >= 0 && box[1] >= 0 && box[2] <= W && box[3] <= H;
+      const free = !taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]);
+      const show = !unusedPlace && inside && free && L.w > 0;
+      L.d.style.transform = `translate(${x0}px, ${y0}px)`;
+      L.d.classList.toggle("is-on", show);
+      L.d.classList.toggle("is-active", !!L.place && L.place in activePlaces);
+      if (show) taken.push(box);
+    }
+  };
+  const rank = (L) => (L.place && L.place in activePlaces ? 0 : L.prio);
+  let activePlaces = {};
   const fit = (box) => {
     // expand box to the container's aspect ratio
     const ar = (root.clientWidth || 1) / (root.clientHeight || 1);
@@ -147,7 +181,18 @@ export async function createMap(root, data, { onPick } = {}) {
     if (w / h > ar) { const nh = w / ar; y -= (nh - h) / 2; h = nh; } else { const nw = h * ar; x -= (nw - w) / 2; w = nw; }
     return [x, y, w, h];
   };
+  // Keep the view on the relief image: shrink to fit inside it, then slide back in from any edge.
+  const clamp = ([x, y, w, h]) => {
+    const R = region;
+    const s = Math.min(1, R.w / w, R.h / h);
+    const cx = x + w / 2, cy = y + h / 2;
+    w *= s; h *= s;
+    x = Math.min(Math.max(cx - w / 2, R.x), R.x + R.w - w);
+    y = Math.min(Math.max(cy - h / 2, R.y), R.y + R.h - h);
+    return [x, y, w, h];
+  };
   const animateTo = (target) => {
+    target = clamp(target);
     cancelAnimationFrame(anim);
     const from = view.slice();
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -183,15 +228,17 @@ export async function createMap(root, data, { onPick } = {}) {
     return fit([cx - w * pad / 2, cy - h * pad / 2, w * pad + w * 0.3, h * pad]);
   };
 
-  applyView(fit(full));
-  view = fit(full);
-  new ResizeObserver(() => applyView(view)).observe(root);
+  view = clamp(fit(full));
+  applyView(view);
+  new ResizeObserver(() => { view = clamp(fit(view)); applyView(view); }).observe(root);
+  document.fonts?.ready.then(() => { labels.forEach((L) => { L.w = 0; }); applyView(view); });
 
   // ---- state
   let active = null;
   const setVisible = (eventIds) => {
     const used = new Set(data.events.filter((e) => eventIds.has(e.id)).flatMap((e) => [...e.places, e.route_from].filter(Boolean)));
     for (const [id, g] of Object.entries(placeNodes)) g.classList.toggle("is-unused", !used.has(id));
+    applyView(view);
   };
   const setActive = (eventId, { zoom = true } = {}) => {
     if (eventId === active) return;
@@ -199,10 +246,12 @@ export async function createMap(root, data, { onPick } = {}) {
     const e = data.events.find((x) => x.id === eventId);
     const ids = e ? [...e.places, e.route_from].filter(Boolean) : [];
     for (const [id, g] of Object.entries(placeNodes)) g.classList.toggle("is-active", ids.includes(id));
+    activePlaces = Object.fromEntries(ids.map((id) => [id, true]));
     for (const [id, g] of Object.entries(routeNodes)) g.classList.toggle("is-active", id === eventId);
     root.classList.toggle("has-active", ids.length > 0);
     const cap = root.parentElement.querySelector(".emap-caption");
     if (cap) cap.textContent = e ? (ids.length ? e.title_en : `${e.title_en}: no place is named in this text`) : "";
+    applyView(view);
     if (zoom && ids.length) {
       const b = boxFor(ids);
       if (b) animateTo(b);
