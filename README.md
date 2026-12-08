@@ -13,6 +13,7 @@ All quoted texts are generated verbatim from published sources by `tools/build_t
 ## Stack
 
 - **Fetcher:** Python (`fetcher/fetch_status.py`), run daily by GitHub Actions. Writes `data/status.json`.
+- **Daily trigger:** a small Cloudflare Worker (`cron/`) starts the GitHub Action at 04:30 UTC, with GitHub's own schedule as a backup. See [cron/README.md](cron/README.md).
 - **Frontend:** Static HTML + Three.js (`frontend/`), reads `status.json`.
 - **Hosting:** Cloudflare Pages, deploying from this repo on every push.
 
@@ -21,6 +22,7 @@ All quoted texts are generated verbatim from published sources by `tools/build_t
 ```
 fetcher/   Python data fetcher (step 2)
 frontend/  Three.js dashboard (step 3), see frontend/README.md
+cron/      Cloudflare cron Worker that starts the daily fetch, see cron/README.md
 tools/     one-off scripts that build the vendored terrain grid and Three.js bundle
 data/      status.json + cached baselines used as fallback
 docs/      data-sources.md: where the data comes from and which keys you need
@@ -30,6 +32,7 @@ docs/      data-sources.md: where the data comes from and which keys you need
 
 1. Copy `.env.example` to `.env` and fill in the keys described in [docs/data-sources.md](docs/data-sources.md). Everything still works without keys, using keyless sources and cached baselines.
 2. For GitHub Actions, add the same values as repository secrets.
+3. Deploy the cron Worker once and give it a GitHub token, as described in [cron/README.md](cron/README.md).
 
 ## Disclaimer
 

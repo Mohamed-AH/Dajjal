@@ -75,4 +75,4 @@ Not needed: the ORNL MODIS service is keyless. Only create an [Earthdata login](
 
 ## 4. Daily pipeline (built in steps 2–4)
 
-GitHub Actions runs `fetcher/fetch_status.py` once a day on a cron schedule, commits the new `data/status.json`, and Cloudflare Pages redeploys automatically. If any source fails, that site keeps its last good value with a "Cached baseline" badge and timestamp.
+The `dajjal-cron` Cloudflare Worker (`cron/`) starts the GitHub Action every day at 04:30 UTC. GitHub's own schedule is kept as a backup, and whichever runs second skips if today's data is already committed. The Action runs `fetcher/fetch_status.py`, commits the new `data/status.json`, and Cloudflare Pages redeploys automatically. If any source fails, that site keeps its last good value with a "Cached baseline" badge and timestamp.
