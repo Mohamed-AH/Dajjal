@@ -107,7 +107,6 @@
 .accounts .q-ar, .accounts .q-en { grid-column: 1; grid-row: auto; }
 @media (max-width: 860px) { .accounts-grid { grid-template-columns: 1fr; } }
 
-.ev-not { margin-top: 0; }
 
 /* ---------- full narration dialog ---------- */
 .ev-dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--rule);
