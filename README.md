@@ -25,7 +25,8 @@ frontend/  Three.js dashboard (step 3), see frontend/README.md
 cron/      Cloudflare cron Worker that starts the daily fetch, see cron/README.md
 tools/     one-off scripts that build the vendored terrain grid and Three.js bundle
 data/      status.json + cached baselines used as fallback
-docs/      data-sources.md: where the data comes from and which keys you need
+data/events/  events map content (narrations, places, actors, events), built by tools/build_events.py
+docs/      data-sources.md (data sources and keys); events-review.html (printable check of the events data)
 ```
 
 ## Setup
