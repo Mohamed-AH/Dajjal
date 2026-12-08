@@ -3,6 +3,7 @@
   "places": [
     {
       "id": "khalla",
+      "short": "Between al-Sham and Iraq",
       "name_ar": "خلة بين الشام والعراق",
       "name_en": "Between al-Sham and Iraq",
       "locator": "Steppe between the Euphrates and the Syrian desert",
@@ -21,6 +22,7 @@
     },
     {
       "id": "damascus-east",
+      "short": "Damascus (east)",
       "name_ar": "المنارة البيضاء شرقي دمشق",
       "name_en": "The white minaret, east of Damascus",
       "locator": "Damascus, al-Sham",
@@ -103,6 +105,7 @@
     },
     {
       "id": "jabal-khamar",
+      "short": "Jabal al-Khamar",
       "name_ar": "جبل الخمر، جبل بيت المقدس",
       "name_en": "Jabal al-Khamar, the mountain of Bayt al-Maqdis",
       "locator": "Hills of Bayt al-Maqdis",
@@ -135,6 +138,7 @@
     },
     {
       "id": "medina-hujra",
+      "short": "The Prophet's house",
       "name_ar": "بيت النبي ﷺ",
       "name_en": "The Prophet's house, Medina",
       "locator": "al-Hujra, Medina",
@@ -152,6 +156,7 @@
     },
     {
       "id": "mecca",
+      "short": "Mecca",
       "name_ar": "مكة، البيت",
       "name_en": "Mecca, the House",
       "locator": "al-Hijaz",
@@ -166,6 +171,7 @@
     },
     {
       "id": "medina-sabakha",
+      "short": "Salt flat (al-Juruf)",
       "name_ar": "السبخة، سبخة الجرف",
       "name_en": "The salt flat by Medina (al-Juruf)",
       "locator": "Outside Medina",
@@ -184,6 +190,7 @@
     },
     {
       "id": "bayda",
+      "short": "al-Bayda'",
       "name_ar": "بيداء المدينة",
       "name_en": "Al-Bayda' of Medina",
       "locator": "Plain south-west of Medina",
@@ -202,6 +209,7 @@
     },
     {
       "id": "amaq-dabiq",
+      "short": "al-A'maq or Dabiq",
       "name_ar": "الأعماق أو دابق",
       "name_en": "Al-A'maq or Dabiq",
       "locator": "Northern al-Sham",
