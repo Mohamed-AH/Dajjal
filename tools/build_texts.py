@@ -68,6 +68,11 @@ def main():
     e05, a05 = by_number("eng-muslim", 5), by_number("ara-muslim", 5)
     e06, a06 = by_number("eng-muslim", 6), by_number("ara-muslim", 6)
     en, ar = e54["2942.01"].strip(), a54["2942.01"]
+    # The translator's bracketed "(of Medina)" is not in the Arabic (أهلها = "its people",
+    # the people of Zughar), so it is dropped. This is the only change to the translation;
+    # the page's translation notes say so.
+    assert en.count("the inhabitants (of Medina) irrigate") == 1
+    en = en.replace("the inhabitants (of Medina) irrigate", "the inhabitants irrigate")
     e37, a37 = e54["2937.01"], a54["2937.01"]
 
     dialogue = [
@@ -85,7 +90,7 @@ def main():
              q_ar=seg(ar, "أَخْبِرُونِي عَنْ عَيْنِ زُغَرَ") + " … " + seg(ar, "هَلْ فِي الْعَيْنِ مَاءٌ وَهَلْ يَزْرَعُ أَهْلُهَا بِمَاءِ الْعَيْنِ"),
              q_en=seg(en, "Inform me about the spring of Zughar.") + " … " + seg(en, "Is there water in it and does it irrigate (the land)?"),
              a_ar=seg(ar, "نَعَمْ هِيَ كَثِيرَةُ الْمَاءِ وَأَهْلُهَا يَزْرَعُونَ مِنْ مَائِهَا"),
-             a_en=seg(en, "Yes, there is abundance of water in it and the inhabitants (of Medina) irrigate (land) with the help of it"),
+             a_en=seg(en, "Yes, there is abundance of water in it and the inhabitants irrigate (land) with the help of it"),
              f_ar=None, f_en=None),
         dict(id="prophet",
              q_ar=seg(ar, "أَخْبِرُونِي عَنْ نَبِيِّ الأُمِّيِّينَ مَا فَعَلَ"),

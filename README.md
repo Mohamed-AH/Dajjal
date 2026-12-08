@@ -2,7 +2,7 @@
 
 A single-page site built around the Hadith of Tamim al-Dari and al-Jassasa (Sahih Muslim 2942a). In it, the Dajjal, chained on an island, asks about the palms of Baysan, the lake of Tabariyya and the spring of Zughar. The page gives the narration in Arabic and English, then shows how each place answers today from public data, with a per-sign meter ("As Tamim found it", "Under strain", "As foretold") that makes no prediction: knowledge of the Hour is with Allah alone.
 
-All quoted texts are generated verbatim from published sources by `tools/build_texts.py` (see `frontend/texts.js`). The three places tracked:
+All quoted texts are generated verbatim from published sources by `tools/build_texts.py` (see `frontend/texts.js`). The one exception: the translator's bracketed “(of Medina)” in the answer about Zughar is removed, because the Arabic أهلها means the people of Zughar. The three places tracked:
 
 | Site | Modern location | Coordinates | What we track |
 |---|---|---|---|
