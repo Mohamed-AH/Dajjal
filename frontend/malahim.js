@@ -2,6 +2,7 @@
 // names, the history, the guidance, and what is kept off the map. Quotations come from events-data.js.
 import { EVENTS_DATA as D } from "./events-data.js";
 import { $, esc, title, N, gradeChips, quote, wireFullDialog, commentaryFor } from "./evparts.js";
+import { mapAside, mountMap } from "./mapwire.js";
 
 const E = Object.fromEntries(D.events.map((e) => [e.id, e]));
 const X = D.excerpts;
@@ -12,7 +13,7 @@ function eventCard(id, { only39 = false } = {}) {
   const e = E[id];
   const ev = only39 ? e.evidence.filter(fromBook39) : e.evidence;
   const notes = (e.notes || []).map((t) => `<li>${esc(t)}</li>`).join("");
-  return `<article class="ev-card m-card${e.weak ? " is-weak" : ""}" id="m-${esc(id)}">
+  return `<article class="ev-card m-card${e.weak ? " is-weak" : ""}" id="m-${esc(id)}" data-event="${esc(id)}">
     <h3 class="m-card-h">${title(e.title_en)}${e.weak ? ` <span class="gr gr-weak">Weak report</span>` : ""}</h3>
     ${ev.map(quote).join("")}
     ${notes ? `<ul class="ev-notes">${notes}</ul>` : ""}
@@ -26,7 +27,7 @@ function chain() {
   const ids = ["maqdis-yathrib", "malhama", "constantinople", "dajjal-in-sham"];
   const links = ids.map((id) => E[id].evidence.find((x) => x.narration === "abudawud-4294"));
   const n = N["abudawud-4294"];
-  return `<ol class="m-chain">${links.map((x, i) => `<li>
+  return `<ol class="m-chain">${links.map((x, i) => `<li id="chain-${i + 1}" data-event="${esc(ids[i])}">
       <span class="m-chain-n">${i + 1}</span>
       <p class="q-ar" lang="ar" dir="rtl">${esc(x.ar)}</p>
       <p class="q-en">${esc(x.clean_en)}</p>
@@ -37,7 +38,7 @@ function chain() {
 }
 
 function excerpt(ids, extra = "") {
-  return `<article class="ev-card m-card">${[].concat(ids).map((id) => quote(X[id])).join("")}${extra}</article>`;
+  return `<article class="ev-card m-card" data-event="">${[].concat(ids).map((id) => quote(X[id])).join("")}${extra}</article>`;
 }
 
 const SECTIONS = [
@@ -67,7 +68,7 @@ const SECTIONS = [
     body: () => `
       ${excerpt(["seven-months", "six-years"], `<p class="m-why">Both are graded da'if, and they give durations that do not agree with each other. They are not used to space the timeline.</p>`)}
       ${excerpt(["half-day", "five-hundred"], `<p class="m-why">Texts of this kind are used to set dates. The “five hundred years” is Sa'd's own explanation, and Zubair Ali Zai grades 4350 da'if. No date is drawn from them.</p>`)}
-      <article class="ev-card m-card"><p class="q-ref small"><a href="${esc(N["abudawud-4335"].url)}" target="_blank" rel="noopener">${esc(N["abudawud-4335"].ref)}</a> ${gradeChips(N["abudawud-4335"])}</p>
+      <article class="ev-card m-card" data-event=""><p class="q-ref small"><a href="${esc(N["abudawud-4335"].url)}" target="_blank" rel="noopener">${esc(N["abudawud-4335"].ref)}</a> ${gradeChips(N["abudawud-4335"])}</p>
         <p class="m-why">A narrator's words, not the Prophet's ﷺ, and graded da'if; it names a person, which this site does not do. Not quoted here.</p></article>
       <p class="muted small">The rest of the book (among them 4291, 4297, 4301 to 4304, 4333 to 4334, 4336 to 4347) is true and important but names no place and gives no order, so it has no place on a map. Read it in full on <a href="https://sunnah.com/abudawud/39" target="_blank" rel="noopener">sunnah.com</a>.</p>` },
 ];
@@ -86,4 +87,6 @@ function render() {
 
 wireFullDialog();
 render();
+$("#layout").insertAdjacentHTML("beforeend", mapAside());
+mountMap();
 if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();

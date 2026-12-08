@@ -2,6 +2,7 @@
 // Quotations, gradings and translation notes come from events-data.js (tools/build_events.py).
 import { EVENTS_DATA as D } from "./events-data.js";
 import { $, esc, title, N, gradeChips, quote, wireFullDialog, commentaryFor } from "./evparts.js";
+import { mapAside, mountMap } from "./mapwire.js";
 
 const E = Object.fromEntries(D.events.map((e) => [e.id, e]));
 
@@ -51,7 +52,7 @@ function renderWords() {
 function renderSections() {
   $("#sections").innerHTML = SECTIONS.map((s, i) => {
     const e = E[s.ev];
-    return `<section class="chapter m-section" id="m-${esc(e.id)}" aria-labelledby="mh-${esc(e.id)}">
+    return `<section class="chapter m-section" id="m-${esc(e.id)}" data-event="${esc(e.id)}" aria-labelledby="mh-${esc(e.id)}">
       <div class="section-head">
         <span class="section-num">${String(i + 1).padStart(2, "0")}</span>
         <h2 id="mh-${esc(e.id)}">${title(s.h)}</h2>
@@ -70,4 +71,6 @@ function renderSections() {
 wireFullDialog();
 renderWords();
 renderSections();
+$("#layout").insertAdjacentHTML("beforeend", mapAside());
+mountMap();
 if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
