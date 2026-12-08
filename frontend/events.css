@@ -239,3 +239,13 @@
   .m-chain { grid-template-columns: 1fr; }
   .m-chain li:not(:last-child)::after { content: "↓"; right: auto; left: 18px; top: auto; bottom: -12px; transform: none; }
 }
+
+/* ---------- commentary ---------- */
+.cm-box { margin: 12px 0 0; padding: 8px 12px 4px; border: 1px solid var(--rule-soft); border-radius: 4px; background: color-mix(in srgb, var(--ochre-bg) 45%, transparent); }
+.cm-box > summary { cursor: pointer; color: var(--ochre); }
+.cm { margin: 8px 0 10px; }
+.cm .q-pair { margin: 0; padding: 0; border: 0; }
+.cm .q-ar { margin: 0 0 4px; font: 1.08rem/1.8 var(--naskh); color: var(--ink); }
+.cm-en { margin: 0 0 4px; font-size: .92rem; }
+.cm cite { font-style: normal; font-weight: 600; color: var(--ink-2); }
+.emap-pick .cm .q-ar { font-size: 1rem; }

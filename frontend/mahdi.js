@@ -1,7 +1,7 @@
 // The Mahdi: the narrations about him, grouped by what they say, with the word each Arabic text uses.
 // Quotations, gradings and translation notes come from events-data.js (tools/build_events.py).
 import { EVENTS_DATA as D } from "./events-data.js";
-import { $, esc, title, N, gradeChips, quote, wireFullDialog } from "./evparts.js";
+import { $, esc, title, N, gradeChips, quote, wireFullDialog, commentaryFor } from "./evparts.js";
 
 const E = Object.fromEntries(D.events.map((e) => [e.id, e]));
 
@@ -60,6 +60,7 @@ function renderSections() {
       <p class="section-intro">${esc(s.lead)}</p>
       <article class="ev-card m-card${e.weak ? " is-weak" : ""}">
         ${e.evidence.map(quote).join("")}
+        ${commentaryFor(e.id)}
         <p class="ev-page-link"><a href="./#ev-${esc(e.id)}">See it on the timeline: ${title(e.title_en)} →</a></p>
       </article>
     </section>`;
