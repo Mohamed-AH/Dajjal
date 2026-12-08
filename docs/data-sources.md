@@ -6,13 +6,13 @@ Researched 2026-12-07. Every site has a keyless path, so the app works without a
 
 | Site | Primary source | Key needed? | Keyless fallback | Last resort |
 |---|---|---|---|---|
-| Tabariyya (Lake Kinneret) | Israel Water Authority daily level on data.gov.il (CKAN API) | No | Yearly extremes in `data/kinneret_yearly_extremes.csv` | `data/baseline.json` |
+| Tabariyya (Lake Kinneret) | Water Authority of the Jewish state daily level on data.gov.il (CKAN API) | No | Yearly extremes in `data/kinneret_yearly_extremes.csv` | `data/baseline.json` |
 | Baysan (date palms) | Sentinel-2 NDVI via Copernicus Statistical API | Yes (free) | NASA MODIS MOD13Q1 NDVI via ORNL DAAC web service | `data/baseline.json` |
 | Zughar (Ghor al-Safi) | Sentinel-2 NDVI + NDWI via Copernicus Statistical API | Yes (free) | MODIS MOD13Q1 NDVI + MOD09A1 NDWI via ORNL DAAC | `data/baseline.json` |
 
 ## 1. Lake Tabariyya: water level
 
-**Source:** Israel Water Authority, published on Israel's open-data portal: dataset "מפלס הכנרת" ([data.gov.il dataset 682](https://data.gov.il/he/datasets/water_authority/https-www-data-gov-il-dataset-682)). Daily readings in metres below sea level.
+**Source:** Water Authority of the Jewish state, published on the Jewish state's open-data portal: dataset "מפלס הכנרת" ([data.gov.il dataset 682](https://data.gov.il/he/datasets/water_authority/https-www-data-gov-il-dataset-682)). Daily readings in metres below sea level.
 
 - **API:** CKAN, no key. `GET https://data.gov.il/api/3/action/package_show?id=https-www-data-gov-il-dataset-682` lists the resources; then `GET https://data.gov.il/api/3/action/datastore_search?resource_id=<id>&sort=<date_field> desc&limit=1` for the latest reading (or a larger `limit` for history back to 2012).
 - The fetcher should discover the resource id via `package_show` at runtime rather than hard-coding it, since ids can change when the ministry republishes.

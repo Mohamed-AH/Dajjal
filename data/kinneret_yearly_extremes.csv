@@ -1,5 +1,5 @@
 # Lake Kinneret yearly high/low water level, metres below sea level (negative = below sea level).
-# Source: Israel Water Authority via data.gov.il. Updated by fetcher/fetch_status.py.
+# Source: Water Authority of the Jewish state via data.gov.il. Updated by fetcher/fetch_status.py.
 year,highest_m,lowest_m
 2012,-211.315,-213.65
 2013,-209.86,-211.9

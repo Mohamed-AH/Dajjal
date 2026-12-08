@@ -12,7 +12,7 @@ python fetcher/fetch_status.py --offline  # no network, build from cached data o
 
 | Site | 1st | 2nd | Last resort |
 |---|---|---|---|
-| Tabariyya | Israel Water Authority daily level (data.gov.il CKAN, keyless) | | `data/baseline.json` |
+| Tabariyya | Water Authority of the Jewish state daily level (data.gov.il CKAN, keyless) | | `data/baseline.json` |
 | Baysan | Sentinel-2 via Copernicus Statistical API (`CDSE_CLIENT_ID`/`SECRET`) | NASA MODIS via ORNL DAAC (keyless) | `data/baseline.json` |
 | Zughar | Sentinel-2 via Copernicus | NASA MODIS via ORNL DAAC | `data/baseline.json` |
 

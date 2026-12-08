@@ -1,4 +1,4 @@
-# Lake Kinneret monthly water level (m, negative = below sea level). Source: Israel Water Authority via data.gov.il.
+# Lake Kinneret monthly water level (m, negative = below sea level). Source: Water Authority of the Jewish state via data.gov.il.
 month,mean_m,min_m,max_m
 2012-01,-213.43,-213.65,-213.14
 2012-02,-212.774,-213.105,-212.41
