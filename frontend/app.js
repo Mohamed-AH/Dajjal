@@ -30,8 +30,8 @@ const PLACE = {
   tabariyya: {
     today:
       "Lake Tabariyya is the Sea of Galilee (Lake Kinneret), the region's largest freshwater lake, fed mainly by the " +
-      "Jordan River. The Upper (−208.8 m) and Lower (−213.0 m) Red Lines are operating limits set by the Israel Water " +
-      "Authority. The lowest month on record here is November 2018 (−214.66 m); by 2020 the lake was back near the Upper Red Line.",
+      "Jordan River. The Upper (−208.8 m) and Lower (−213.0 m) Red Lines are operating limits set by the Water " +
+      "Authority of the Jewish state. The lowest month on record here is November 2018 (−214.66 m); by 2020 the lake was back near the Upper Red Line.",
     scholars: [
       { en: "In Muslim 2937a the Prophet ﷺ himself describes the lake being drunk dry by Ya'juj and Ma'juj (Gog and Magog), after the Dajjal is killed. See “How close are we?”.", who: "Sahih Muslim 2937a" },
     ],

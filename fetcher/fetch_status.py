@@ -375,9 +375,9 @@ def build_tabariyya(baseline: dict, offline: bool, now: datetime) -> tuple[dict,
         yearly = merge_yearly(read_yearly_csv(), yearly_from_daily(live))
         write_monthly_csv(monthly)
         write_yearly_csv(yearly)
-        baseline["tabariyya"] = {"level_m": level, "date": iso(d), "source": "Israel Water Authority (data.gov.il)",
+        baseline["tabariyya"] = {"level_m": level, "date": iso(d), "source": "Water Authority of the Jewish state (data.gov.il)",
                                  "verified_at": iso(now)}
-        source, is_live, verified = "Israel Water Authority (data.gov.il)", True, iso(now)
+        source, is_live, verified = "Water Authority of the Jewish state (data.gov.il)", True, iso(now)
     else:
         b = baseline.get("tabariyya") or {}
         if b.get("level_m") is None:
