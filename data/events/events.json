@@ -68,6 +68,147 @@
       "chapter": "prophet"
     },
     {
+      "id": "ibn-sayyad",
+      "seq": 3,
+      "era": "history",
+      "band": "spine",
+      "title_en": "The Prophet ﷺ tests Ibn Sayyad; 'Umar swears he is the Dajjal",
+      "actors": [
+        "prophet"
+      ],
+      "places": [
+        "banu-maghala"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4329",
+          "ar": "وَهُوَ يَلْعَبُ مَعَ الْغِلْمَانِ عِنْدَ أُطُمِ بَنِي مَغَالَةَ",
+          "raw_en": "He was playing with boys near the fortress of Banu Maghalah.",
+          "clean_en": "He was playing with boys near the fortress of Banu Maghalah.",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4329",
+          "ar": "إِنْ يَكُنْ فَلَنْ تُسَلَّطَ عَلَيْهِ",
+          "raw_en": "If he is the one (the Dajjal), you will not be given power over him, and if he is not, you will not do well in killing him",
+          "clean_en": "If he is the one (the Dajjal), you will not be given power over him, and if he is not, you will not do well in killing him",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4331",
+          "ar": "إِنِّي سَمِعْتُ عُمَرَ يَحْلِفُ عَلَى ذَلِكَ عِنْدَ رَسُولِ اللَّهِ صلى الله عليه وسلم فَلَمْ يُنْكِرْهُ رَسُولُ اللَّهِ صلى الله عليه وسلم",
+          "raw_en": "I heard Umar swearing to that in the presence of the Messenger of Allah (ﷺ), but the Messenger of Allah (ﷺ) did not make any objection to it",
+          "clean_en": "I heard Umar swearing to that in the presence of the Messenger of Allah (ﷺ), but the Messenger of Allah (ﷺ) did not make any objection to it",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4330",
+          "ar": "وَاللَّهِ مَا أَشُكُّ أَنَّ الْمَسِيحَ الدَّجَّالَ ابْنُ صَيَّادٍ",
+          "raw_en": "I swear by Allah that I do not doubt that Antichrist is Ibn Sayyad",
+          "clean_en": "I swear by Allah that I do not doubt that Antichrist is Ibn Sayyad",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "What the Companions asked in their own time. Muslim 2942a, the chained man on the island, is a different account; both are shown, with no ruling of our own between them."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "prophet"
+    },
+    {
+      "id": "harra-lost",
+      "seq": 4,
+      "era": "history",
+      "band": "spine",
+      "title_en": "Ibn Sayyad is lost on the day of al-Harra (63 AH)",
+      "actors": [],
+      "places": [
+        "harra"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4332",
+          "ar": "فَقَدْنَا ابْنَ صَيَّادٍ يَوْمَ الْحَرَّةِ",
+          "raw_en": "We saw the last of Ibn Sayyad at the battle of the Harrah",
+          "clean_en": "We saw the last of Ibn Sayyad at the battle of the Harrah",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "after",
+          "event": "ibn-sayyad",
+          "link": "not-stated",
+          "source": null,
+          "needs_citation": false
+        }
+      ],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "«فقدنا» means \"we lost him\": he went missing that day. The battle of al-Harra was in 63 AH."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "split"
+      ],
+      "chapter": "prophet"
+    },
+    {
+      "id": "hundred-years",
+      "seq": 5,
+      "era": "history",
+      "band": "spine",
+      "title_en": "No one alive that night remains after a hundred years",
+      "actors": [
+        "prophet"
+      ],
+      "places": [],
+      "evidence": [
+        {
+          "narration": "abudawud-4348",
+          "ar": "فَإِنَّ عَلَى رَأْسِ مِائَةِ سَنَةٍ مِنْهَا لاَ يَبْقَى مِمَّنْ هُوَ عَلَى ظَهْرِ الأَرْضِ أَحَدٌ",
+          "raw_en": "No one of those who are on the surface of the earth will survive at the ends of one hundred years.",
+          "clean_en": "No one of those who are on the surface of the earth will survive at the ends of one hundred years.",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4348",
+          "ar": "يُرِيدُ أَنْ يَنْخَرِمَ ذَلِكَ الْقَرْنُ",
+          "raw_en": "meaning when that century comes to and end",
+          "clean_en": "meaning when that century comes to and end",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Ibn 'Umar explains that this meant the end of that generation, not the end of the world. It is history, not a sign of the Hour."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "prophet"
+    },
+    {
       "id": "mahdi-raised",
       "seq": 10,
       "era": "foretold",
@@ -236,8 +377,516 @@
       "chapter": "beside"
     },
     {
-      "id": "rum-land",
+      "id": "rukn-maqam",
+      "seq": 13.5,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "Allegiance between the Corner and the Maqam; an army from al-Sham swallowed (weak report)",
+      "actors": [
+        "mahdi"
+      ],
+      "places": [
+        "mecca",
+        "bayda"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4286",
+          "ar": "فَيُبَايِعُونَهُ بَيْنَ الرُّكْنِ وَالْمَقَامِ وَيُبْعَثُ إِلَيْهِ بَعْثٌ مِنَ الشَّامِ فَيُخْسَفُ بِهِمْ بِالْبَيْدَاءِ بَيْنَ مَكَّةَ وَالْمَدِينَةِ",
+          "raw_en": "swear allegiance to him between the Corner and the Maqam. An expeditionary force will then be sent against him from Syria but will be swallowed up in the desert between Mecca and Medina.",
+          "clean_en": "swear allegiance to him between the Corner and the Maqam. An expeditionary force will then be sent against him from Syria but will be swallowed up in the desert between Mecca and Medina.",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4286",
+          "ar": "فَيَلْبَثُ سَبْعَ سِنِينَ ثُمَّ يُتَوَفَّى وَيُصَلِّي عَلَيْهِ الْمُسْلِمُونَ",
+          "raw_en": "He will remain seven years, then die, and the Muslims will pray over him.",
+          "clean_en": "He will remain seven years, then die, and the Muslims will pray over him.",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Graded da'if by all four graders listed on sunnah.com; hidden by default.",
+        "The text does not use the word Mahdi; Abu Dawud places it in his Kitab al-Mahdi."
+      ],
+      "route_from": "sham",
+      "weak": true,
+      "grade_status": [
+        "weak"
+      ],
+      "chapter": "beside"
+    },
+    {
+      "id": "ten-signs",
+      "seq": 14,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "Ten signs before the Hour",
+      "actors": [],
+      "places": [],
+      "evidence": [
+        {
+          "narration": "muslim-2901a",
+          "ar": "إِنَّهَا لَنْ تَقُومَ حَتَّى تَرَوْنَ قَبْلَهَا عَشْرَ آيَاتٍ",
+          "raw_en": "It will not come until you see ten signs before",
+          "clean_en": "It will not come until you see ten signs before",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "muslim-2901a",
+          "ar": "فَذَكَرَ الدُّخَانَ وَالدَّجَّالَ وَالدَّابَّةَ وَطُلُوعَ الشَّمْسِ مِنْ مَغْرِبِهَا وَنُزُولَ عِيسَى ابْنِ مَرْيَمَ صلى الله عليه وسلم وَيَأْجُوجَ وَمَأْجُوجَ وَثَلاَثَةَ خُسُوفٍ خَسْفٌ بِالْمَشْرِقِ وَخَسْفٌ بِالْمَغْرِبِ وَخَسْفٌ بِجَزِيرَةِ الْعَرَبِ وَآخِرُ ذَلِكَ نَارٌ تَخْرُجُ مِنَ الْيَمَنِ تَطْرُدُ النَّاسَ إِلَى مَحْشَرِهِمْ",
+          "raw_en": "he made a mention of the smoke, Dajjal, the beast, the rising of the sun from the west, the descent of Jesus son of Mary (Allah be pleased with him), the Gog and Magog, and land-slides in three places, one in the east, one in the west and one in Arabia at the end of which fire would burn forth from the Yemen, and would drive people to the place of their assembly",
+          "clean_en": "he made a mention of the smoke, Dajjal, the beast, the rising of the sun from the west, the descent of Jesus son of Mary (Allah be pleased with him), the Gog and Magog, and land-slides in three places, one in the east, one in the west and one in Arabia at the end of which fire would burn forth from the Yemen, and would drive people to the place of their assembly",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4311",
+          "ar": "لَنْ تَكُونَ - أَوْ لَنْ تَقُومَ - السَّاعَةُ حَتَّى يَكُونَ قَبْلَهَا عَشْرُ آيَاتٍ",
+          "raw_en": "The last hour will not come or happen until there appear ten signs before it",
+          "clean_en": "The last hour will not come or happen until there appear ten signs before it",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "The list is the frame for the rest of this page. The order of the list is not a stated order of events, except that the fire from Yemen is named as the last."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed",
+        "sahihayn"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "first-signs",
+      "seq": 15,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "The first of the signs: the sun rising from its setting place, or the Beast",
+      "actors": [],
+      "places": [],
+      "evidence": [
+        {
+          "narration": "abudawud-4310",
+          "ar": "إِنَّ أَوَّلَ الآيَاتِ خُرُوجًا طُلُوعُ الشَّمْسِ مِنْ مَغْرِبِهَا أَوِ الدَّابَّةُ عَلَى النَّاسِ ضُحًى فَأَيَّتُهُمَا كَانَتْ قَبْلَ صَاحِبَتِهَا فَالأُخْرَى عَلَى أَثَرِهَا",
+          "raw_en": "The first of the signs to appear will be the rising of the sun in its place of setting and the coming forth of the beast against mankind in the forenoon. Whichever of them comes first will soon be followed by the other.",
+          "clean_en": "The first of the signs to appear will be the rising of the sun in its place of setting and the coming forth of the beast against mankind in the forenoon. Whichever of them comes first will soon be followed by the other.",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4312",
+          "ar": "فَإِذَا طَلَعَتْ وَرَآهَا النَّاسُ آمَنَ مَنْ عَلَيْهَا",
+          "raw_en": "When it rises (there) and the people see it, those who are on it (the earth) will believe.",
+          "clean_en": "When it rises (there) and the people see it, those who are on it (the earth) will believe.",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "'Abd Allah ibn 'Amr adds his own opinion that the sun will be first («وأظن»)."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "euphrates-gold",
+      "seq": 16,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "The Euphrates uncovers a treasure of gold; take nothing of it",
+      "actors": [],
+      "places": [
+        "euphrates"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4313",
+          "ar": "يُوشِكُ الْفُرَاتُ أَنْ يَحْسِرَ عَنْ كَنْزٍ مِنْ ذَهَبٍ فَمَنْ حَضَرَهُ فَلاَ يَأْخُذْ مِنْهُ شَيْئًا",
+          "raw_en": "The Euphrates is soon to uncover a treasure of gold, but those who are present must not take any of it",
+          "clean_en": "The Euphrates is soon to uncover a treasure of gold, but those who are present must not take any of it",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4314",
+          "ar": "يَحْسِرُ عَنْ جَبَلٍ مِنْ ذَهَبٍ",
+          "raw_en": "“Uncover a mountain of gold”",
+          "clean_en": "“Uncover a mountain of gold”",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Also in al-Bukhari (7119) and Muslim (2894), as Zubair Ali Zai notes. No spot on the river is named."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "kaba-treasure",
+      "seq": 17,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "Only the short-legged one of Abyssinia takes out the treasure of the Ka'ba",
+      "actors": [],
+      "places": [
+        "mecca"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4309",
+          "ar": "اتْرُكُوا الْحَبَشَةَ مَا تَرَكُوكُمْ فَإِنَّهُ لاَ يَسْتَخْرِجُ كَنْزَ الْكَعْبَةِ إِلاَّ ذُو السُّوَيْقَتَيْنِ مِنَ الْحَبَشَةِ",
+          "raw_en": "Leave the Abyssinians alone as long as they leave you alone, for it is only the Abyssinian with short legs who will seek to take out the treasure of the Ka'bah",
+          "clean_en": "Leave the Abyssinians alone as long as they leave you alone, for it is only the Abyssinian with short legs who will seek to take out the treasure of the Ka'bah",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "basra-qantura",
+      "seq": 18,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "At al-Basra by the Dijla, Banu Qantura' come at the end of time",
+      "actors": [],
+      "places": [
+        "basra"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4306",
+          "ar": "يَنْزِلُ نَاسٌ مِنْ أُمَّتِي بِغَائِطٍ يُسَمُّونَهُ الْبَصْرَةَ عِنْدَ نَهْرٍ يُقَالُ لَهُ دِجْلَةُ يَكُونُ عَلَيْهِ جِسْرٌ",
+          "raw_en": "Some of my people will alight on low-lying ground, which they will call al-Basrah, beside a river called Dajjal (the Tigris) over which there is a bridge.",
+          "clean_en": "Some of my people will alight on low-lying ground, which they will call al-Basrah, beside a river called Dijla (the Tigris) over which there is a bridge.",
+          "insertions_removed": [],
+          "corrections": [
+            {
+              "published": "a river called Dajjal (the Tigris)",
+              "corrected": "a river called Dijla (the Tigris)",
+              "why": "the Arabic is «دجلة», Dijla, the Tigris; \"Dajjal\" is an error"
+            }
+          ]
+        },
+        {
+          "narration": "abudawud-4306",
+          "ar": "فَإِذَا كَانَ فِي آخِرِ الزَّمَانِ جَاءَ بَنُو قَنْطُورَاءَ عِرَاضُ الْوُجُوهِ صِغَارُ الأَعْيُنِ حَتَّى يَنْزِلُوا عَلَى شَطِّ النَّهْرِ",
+          "raw_en": "At the end of time the descendants of Qantura' will come with broad faces and small eyes and alight on the bank of the river.",
+          "clean_en": "At the end of time the descendants of Qantura' will come with broad faces and small eyes and alight on the bank of the river.",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4306",
+          "ar": "وَفِرْقَةٌ يَجْعَلُونَ ذَرَارِيَّهُمْ خَلْفَ ظُهُورِهِمْ وَيُقَاتِلُونَهُمْ وَهُمُ الشُّهَدَاءُ",
+          "raw_en": "a third will put their children behind their backs and fight the invaders, and they will be the martyrs",
+          "clean_en": "a third will put their children behind their backs and fight the invaders, and they will be the martyrs",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Shown as the text gives it. This page does not tie Banu Qantura' to any people of our time."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "basra-swallowing",
+      "seq": 18.5,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "In al-Basra: the earth swallows, stones fall, the ground shakes",
+      "actors": [],
+      "places": [
+        "basra"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4307",
+          "ar": "فَإِنَّهُ يَكُونُ بِهَا خَسْفٌ وَقَذْفٌ وَرَجْفٌ وَقَوْمٌ يَبِيتُونَ يُصْبِحُونَ قِرَدَةً وَخَنَازِيرَ",
+          "raw_en": "for the earth will swallow some people up, pelting rain will fall and earthquakes will take place in it, and there will be people who will spend the night in it and become apes and swine in the morning",
+          "clean_en": "for the earth will swallow some people up, pelting rain will fall and earthquakes will take place in it, and there will be people who will spend the night in it and become apes and swine in the morning",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Graders differ: al-Albani and Muhyi al-Din grade it sahih; Zubair Ali Zai grades it da'if."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "split"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "medina-besieged",
+      "seq": 19,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "The Muslims besieged back to Medina; their farthest outpost is Salah",
+      "actors": [
+        "believers"
+      ],
+      "places": [
+        "medina",
+        "salah"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4299",
+          "ar": "يُوشِكُ الْمُسْلِمُونَ أَنْ يُحَاصَرُوا إِلَى الْمَدِينَةِ حَتَّى يَكُونَ أَبْعَدَ مَسَالِحِهِمْ سَلاَحُ",
+          "raw_en": "The Muslims will soon be besieged up to Madina so that their most distant frontier outpost will be Salah",
+          "clean_en": "The Muslims will soon be besieged up to Madina so that their most distant frontier outpost will be Salah",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4300",
+          "ar": "وَسَلاَحُ قَرِيبٌ مِنْ خَيْبَرَ",
+          "raw_en": "Salah is near Khaibar",
+          "clean_en": "Salah is near Khaibar",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Abu Dawud says «حُدِّثْتُ», \"I was told\", for this chain. Salah is placed near Khaybar on al-Zuhri's word."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "small-eyes",
+      "seq": 19.5,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "Those with small eyes driven back three times (weak report)",
+      "actors": [],
+      "places": [],
+      "evidence": [
+        {
+          "narration": "abudawud-4305",
+          "ar": "تَسُوقُونَهُمْ ثَلاَثَ مِرَارٍ حَتَّى تُلْحِقُوهُمْ بِجَزِيرَةِ الْعَرَبِ",
+          "raw_en": "You will drive them off three times till you catch up with them in Arabia.",
+          "clean_en": "You will drive them off three times till you catch up with them in Arabia.",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Graded da'if by al-Albani, Muhyi al-Din and Shu'ayb al-Arna'ut; hidden by default."
+      ],
+      "route_from": null,
+      "weak": true,
+      "grade_status": [
+        "weak"
+      ],
+      "chapter": "signs"
+    },
+    {
+      "id": "maqdis-yathrib",
       "seq": 20,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "Bayt al-Maqdis flourishes; Yathrib is ruined",
+      "actors": [],
+      "places": [
+        "bayt-maqdis",
+        "medina"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4294",
+          "ar": "عُمْرَانُ بَيْتِ الْمَقْدِسِ خَرَابُ يَثْرِبَ",
+          "raw_en": "The flourishing state of Jerusalem will be when Yathrib is in ruins",
+          "clean_en": "The flourishing state of Jerusalem will be when Yathrib is in ruins",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "The first link of the chain in Abu Dawud 4294. This page does not tie \"the flourishing of Bayt al-Maqdis\" to any event of our time."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "battle"
+    },
+    {
+      "id": "truce-rum",
+      "seq": 20.5,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "A secure truce with al-Rum; a shared enemy; the cross raised and broken",
+      "actors": [
+        "rum",
+        "believers"
+      ],
+      "places": [],
+      "evidence": [
+        {
+          "narration": "abudawud-4292",
+          "ar": "سَتُصَالِحُونَ الرُّومَ صُلْحًا آمِنًا فَتَغْزُونَ أَنْتُمْ وَهُمْ عَدُوًّا مِنْ وَرَائِكُمْ فَتُنْصَرُونَ وَتَغْنَمُونَ وَتَسْلَمُونَ",
+          "raw_en": "you will make a secure peace with the Byzantines, then you and they will fight an enemy behind you, and you will be victorious, take booty, and be safe.",
+          "clean_en": "you will make a secure peace with the Byzantines, then you and they will fight an enemy behind you, and you will be victorious, take booty, and be safe.",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4292",
+          "ar": "ثُمَّ تَرْجِعُونَ حَتَّى تَنْزِلُوا بِمَرْجٍ ذِي تُلُولٍ فَيَرْفَعُ رَجُلٌ مِنْ أَهْلِ النَّصْرَانِيَّةِ الصَّلِيبَ فَيَقُولُ غَلَبَ الصَّلِيبُ فَيَغْضَبُ رَجُلٌ مِنَ الْمُسْلِمِينَ فَيَدُقُّهُ فَعِنْدَ ذَلِكَ تَغْدِرُ الرُّومُ وَتَجْمَعُ لِلْمَلْحَمَةِ",
+          "raw_en": "You will then return and alight in a meadow with mounds and one of the Christians will raise the cross and say: The cross has conquered. One of the Muslims will become angry and smash it, and the Byzantines will act treacherously and prepare for the battle",
+          "clean_en": "You will then return and alight in a meadow with mounds and one of the Christians will raise the cross and say: The cross has conquered. One of the Muslims will become angry and smash it, and the Byzantines will act treacherously and prepare for the battle",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4293",
+          "ar": "وَيَثُورُ الْمُسْلِمُونَ إِلَى أَسْلِحَتِهِمْ فَيَقْتَتِلُونَ فَيُكْرِمُ اللَّهُ تِلْكَ الْعِصَابَةَ بِالشَّهَادَةِ",
+          "raw_en": "The Muslims will then make for their weapons and will fight, and Allah will honor that body with martryrdom.",
+          "clean_en": "The Muslims will then make for their weapons and will fight, and Allah will honor that body with martryrdom.",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "The meadow with mounds, «مرج ذي تلول», is not located, so no point is drawn."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "battle"
+    },
+    {
+      "id": "malhama",
+      "seq": 21,
+      "era": "foretold",
+      "band": "beside",
+      "title_en": "The great battle; the Muslims' camp is at al-Ghuta beside Damascus",
+      "actors": [
+        "rum",
+        "believers"
+      ],
+      "places": [
+        "ghuta"
+      ],
+      "evidence": [
+        {
+          "narration": "abudawud-4298",
+          "ar": "إِنَّ فُسْطَاطَ الْمُسْلِمِينَ يَوْمَ الْمَلْحَمَةِ بِالْغُوطَةِ إِلَى جَانِبِ مَدِينَةٍ يُقَالُ لَهَا دِمَشْقُ مِنْ خَيْرِ مَدَائِنِ الشَّامِ",
+          "raw_en": "The place of assembly of the Muslims at the time of the war will be in al-Ghutah near a city called Damascus, one of the best cities in Syria",
+          "clean_en": "The place of assembly of the Muslims at the time of the war will be in al-Ghutah near a city called Damascus, one of the best cities in Syria",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4294",
+          "ar": "وَخَرَابُ يَثْرِبَ خُرُوجُ الْمَلْحَمَةِ",
+          "raw_en": "the ruined state of Yathrib will be when the great war comes",
+          "clean_en": "the ruined state of Yathrib will be when the great war comes",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "after",
+          "event": "truce-rum",
+          "link": "stated",
+          "source": "abudawud-4292",
+          "needs_citation": false
+        },
+        {
+          "type": "after",
+          "event": "maqdis-yathrib",
+          "link": "stated",
+          "source": "abudawud-4294",
+          "needs_citation": false
+        }
+      ],
+      "accounts": "great-battle",
+      "duration": null,
+      "notes": [],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "agreed"
+      ],
+      "chapter": "battle"
+    },
+    {
+      "id": "rum-land",
+      "seq": 22,
       "era": "foretold",
       "band": "beside",
       "title_en": "Al-Rum land at al-A'maq or Dabiq; an army comes from Medina",
@@ -260,9 +909,11 @@
         }
       ],
       "relations": [],
-      "accounts": null,
+      "accounts": "great-battle",
       "duration": null,
-      "notes": [],
+      "notes": [
+        "Muslim 2897's account of a great battle with al-Rum. Whether it is the same battle as Abu Dawud 4298's is not stated in the texts; the two are shown side by side."
+      ],
       "route_from": "medina",
       "weak": false,
       "grade_status": [
@@ -272,7 +923,7 @@
     },
     {
       "id": "battle-thirds",
-      "seq": 21,
+      "seq": 23,
       "era": "foretold",
       "band": "beside",
       "title_en": "The battle: a third flee, a third are martyred, a third win",
@@ -314,7 +965,7 @@
     },
     {
       "id": "constantinople",
-      "seq": 22,
+      "seq": 24,
       "era": "foretold",
       "band": "beside",
       "title_en": "Constantinople is conquered; a false cry that the Dajjal has come",
@@ -340,6 +991,14 @@
           "clean_en": "the Satan would cry: The Dajjal has taken your place among your family. They would then come out, but it would be of no avail.",
           "insertions_removed": [],
           "corrections": []
+        },
+        {
+          "narration": "abudawud-4294",
+          "ar": "وَخُرُوجُ الْمَلْحَمَةِ فَتْحُ قُسْطَنْطِينِيَّةَ",
+          "raw_en": "the outbreak of the great war will be at the conquest of Constantinople",
+          "clean_en": "the outbreak of the great war will be at the conquest of Constantinople",
+          "insertions_removed": [],
+          "corrections": []
         }
       ],
       "relations": [
@@ -349,6 +1008,13 @@
           "link": "stated",
           "source": "muslim-2897",
           "needs_citation": false
+        },
+        {
+          "type": "after",
+          "event": "malhama",
+          "link": "stated",
+          "source": "abudawud-4294",
+          "needs_citation": false
         }
       ],
       "accounts": null,
@@ -357,13 +1023,14 @@
       "route_from": null,
       "weak": false,
       "grade_status": [
+        "agreed",
         "sahihayn"
       ],
       "chapter": "battle"
     },
     {
       "id": "dajjal-in-sham",
-      "seq": 23,
+      "seq": 25,
       "era": "foretold",
       "band": "beside",
       "title_en": "When they reach al-Sham, he comes out",
@@ -380,6 +1047,14 @@
           "ar": "فَإِذَا جَاءُوا الشَّأْمَ خَرَجَ",
           "raw_en": "And when they would come to Syria, he would come out",
           "clean_en": "And when they would come to Syria, he would come out",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "abudawud-4294",
+          "ar": "وَفَتْحُ الْقُسْطَنْطِينِيَّةِ خُرُوجُ الدَّجَّالِ",
+          "raw_en": "the conquest of Constantinople when the Dajjal (Antichrist) comes forth",
+          "clean_en": "the conquest of Constantinople when the Dajjal (Antichrist) comes forth",
           "insertions_removed": [],
           "corrections": []
         }
@@ -406,6 +1081,7 @@
       "route_from": "constantinople",
       "weak": false,
       "grade_status": [
+        "agreed",
         "sahihayn"
       ],
       "chapter": "battle"
@@ -507,6 +1183,49 @@
       "chapter": "dajjal"
     },
     {
+      "id": "dajjal-isfahan",
+      "seq": 31.5,
+      "era": "foretold",
+      "band": "dajjal-time",
+      "title_en": "Seventy thousand of the Jews of Isfahan follow him",
+      "actors": [
+        "dajjal"
+      ],
+      "places": [
+        "isfahan"
+      ],
+      "evidence": [
+        {
+          "narration": "muslim-2944",
+          "ar": "يَتْبَعُ الدَّجَّالَ مِنْ يَهُودِ أَصْبَهَانَ سَبْعُونَ أَلْفًا عَلَيْهِمُ الطَّيَالِسَةُ",
+          "raw_en": "The Dajjal would be followed by seventy thousand Jews of Isfahan wearing Persian shawls",
+          "clean_en": "The Dajjal would be followed by seventy thousand Jews of Isfahan wearing Persian shawls",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "during",
+          "event": "dajjal-emerges",
+          "link": "not-stated",
+          "source": null,
+          "needs_citation": false
+        }
+      ],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Within his forty days; the point in that period is not stated."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "sahihayn"
+      ],
+      "chapter": "dajjal"
+    },
+    {
       "id": "dajjal-mecca-medina",
       "seq": 32,
       "era": "foretold",
@@ -568,6 +1287,58 @@
       "chapter": "dajjal"
     },
     {
+      "id": "believer-revived",
+      "seq": 32.5,
+      "era": "foretold",
+      "band": "dajjal-time",
+      "title_en": "By the salt flats of Medina he kills a believer and revives him, then cannot kill him again",
+      "actors": [
+        "dajjal",
+        "believers"
+      ],
+      "places": [
+        "medina-sabakha"
+      ],
+      "evidence": [
+        {
+          "narration": "muslim-2938a",
+          "ar": "يَأْتِي وَهُوَ مُحَرَّمٌ عَلَيْهِ أَنْ يَدْخُلَ نِقَابَ الْمَدِينَةِ فَيَنْتَهِي إِلَى بَعْضِ السِّبَاخِ الَّتِي تَلِي الْمَدِينَةَ",
+          "raw_en": "He would come but would not be allowed to enter the mountain passes to Medina. So he will alight at some of the barren tracts near Medina,",
+          "clean_en": "He would come but would not be allowed to enter the mountain passes to Medina. So he will alight at some of the barren tracts near Medina,",
+          "insertions_removed": [],
+          "corrections": []
+        },
+        {
+          "narration": "muslim-2938a",
+          "ar": "فَيُرِيدُ الدَّجَّالُ أَنْ يَقْتُلَهُ فَلاَ يُسَلَّطُ عَلَيْهِ",
+          "raw_en": "The Dajjal would then make an attempt to kill him (again) but he would not be able to do that.",
+          "clean_en": "The Dajjal would then make an attempt to kill him (again) but he would not be able to do that.",
+          "insertions_removed": [],
+          "corrections": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "during",
+          "event": "dajjal-emerges",
+          "link": "not-stated",
+          "source": null,
+          "needs_citation": false
+        }
+      ],
+      "accounts": null,
+      "duration": null,
+      "notes": [
+        "Within his forty days; the point in that period is not stated."
+      ],
+      "route_from": null,
+      "weak": false,
+      "grade_status": [
+        "sahihayn"
+      ],
+      "chapter": "dajjal"
+    },
+    {
       "id": "isa-descends",
       "seq": 33,
       "era": "foretold",
@@ -587,6 +1358,20 @@
           "clean_en": "Allah would send Jesus, son of Mary, and he will descend at the white minaret in the eastern side of Damascus wearing two garments lightly dyed with saffron and placing his hands on the wings of two Angels.",
           "insertions_removed": [],
           "corrections": []
+        },
+        {
+          "narration": "abudawud-4321",
+          "ar": "ثُمَّ يَنْزِلُ عِيسَى ابْنُ مَرْيَمَ عِنْدَ الْمَنَارَةِ الْبَيْضَاءِ شَرْقِيَّ دِمَشْقَ",
+          "raw_en": "Then Jesus son of Marry will descend at the white minaret to the east of Damascus.",
+          "clean_en": "Then Jesus son of Mary will descend at the white minaret to the east of Damascus.",
+          "insertions_removed": [],
+          "corrections": [
+            {
+              "published": "son of Marry",
+              "corrected": "son of Mary",
+              "why": "typo"
+            }
+          ]
         }
       ],
       "relations": [
@@ -604,6 +1389,7 @@
       "route_from": null,
       "weak": false,
       "grade_status": [
+        "agreed",
         "sahihayn"
       ],
       "chapter": "isa"
@@ -772,6 +1558,20 @@
           "clean_en": "He will destroy the Antichrist",
           "insertions_removed": [],
           "corrections": []
+        },
+        {
+          "narration": "abudawud-4321",
+          "ar": "فَيُدْرِكُهُ عِنْدَ بَابِ لُدٍّ فَيَقْتُلُهُ",
+          "raw_en": "He will then catch him up at the date of Ludd and kill him",
+          "clean_en": "He will then catch him up at the gate of Ludd and kill him",
+          "insertions_removed": [],
+          "corrections": [
+            {
+              "published": "at the date of Ludd",
+              "corrected": "at the gate of Ludd",
+              "why": "the Arabic is «باب لد», the gate of Ludd"
+            }
+          ]
         }
       ],
       "relations": [

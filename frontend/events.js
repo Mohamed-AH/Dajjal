@@ -14,6 +14,7 @@ const REL = { after: "Follows", during: "During", "same-moment": "Same moment as
 const PREC = {
   exact: ["●", "Exact place"], town: ["●", "Town named in the text"], area: ["◌", "An area, not a point"],
   region: ["◍", "A region, not a point"], candidates: ["⁂", "Not determined: two candidates"], none: ["→", "A direction only"],
+  river: ["〰", "A river; no spot on it is named"],
 };
 const FILTER_ACTORS = ["dajjal", "isa", "mahdi", "yajuj"];
 
@@ -21,10 +22,15 @@ const FILTER_ACTORS = ["dajjal", "isa", "mahdi", "yajuj"];
 const MAHDI_LINK = { href: "mahdi.html", label: "Read the Mahdi narrations together" };
 const PAGE_LINK = {
   "mahdi-raised": MAHDI_LINK, "mahdi-seven-years": MAHDI_LINK, "caliph-wealth": MAHDI_LINK,
-  "prayer-commander": MAHDI_LINK, "army-swallowed": MAHDI_LINK,
+  "prayer-commander": MAHDI_LINK, "army-swallowed": MAHDI_LINK, "rukn-maqam": MAHDI_LINK,
   "tamim-report": { href: "three-questions.html", label: "Open The Three Questions: the full narration and its places today" },
   "lake-drunk": { href: "three-questions.html#lake-h", label: "Open The Three Questions: the lake's level since 2012" },
 };
+
+// Events drawn from Abu Dawud's Kitab al-Malahim (Book 39) link to that page.
+const MALAHIM_LINK = { href: "malahim.html", label: "Open Kitab al-Malahim: Abu Dawud's Book 39 together" };
+for (const id of ["maqdis-yathrib", "truce-rum", "malhama", "medina-besieged", "basra-qantura", "basra-swallowing",
+  "euphrates-gold", "kaba-treasure", "first-signs", "ten-signs", "small-eyes", "ibn-sayyad", "harra-lost", "hundred-years"]) PAGE_LINK[id] = MALAHIM_LINK;
 
 let lake = null; // the Tabariyya site from status.json, once loaded
 
@@ -77,7 +83,7 @@ function card(e, evidence, num) {
 function pageLink(e) {
   const l = PAGE_LINK[e.id];
   if (!l) return "";
-  const href = l === MAHDI_LINK ? `${l.href}#m-${e.id}` : l.href;
+  const href = l === MAHDI_LINK || l === MALAHIM_LINK ? `${l.href}#m-${e.id}` : l.href;
   return `<p class="ev-page-link"><a href="${esc(href)}">${esc(l.label)} →</a></p>`;
 }
 

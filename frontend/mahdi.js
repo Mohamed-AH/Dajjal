@@ -14,6 +14,7 @@ const WORDS = [
   { n: "muslim-156", ar: "أَمِيرُهُمْ", en: "their commander", mahdi: false, sec: "prayer-commander" },
   { n: "muslim-155d", ar: "وَإِمَامُكُمْ مِنْكُمْ", en: "and your imam is from among you", mahdi: false, sec: "prayer-commander" },
   { n: "muslim-2882a", ar: "يَعُوذُ عَائِذٌ بِالْبَيْتِ", en: "one seeking refuge will seek refuge at the House", mahdi: false, sec: "army-swallowed" },
+  { n: "abudawud-4286", ar: "فَيَخْرُجُ رَجُلٌ مِنْ أَهْلِ الْمَدِينَةِ هَارِبًا إِلَى مَكَّةَ", en: "a man of the people of Medina will come out, fleeing to Mecca", mahdi: false, sec: "rukn-maqam" },
 ];
 
 // One section per timeline event, in this order. Each lead restates that event's notes in full.
@@ -27,7 +28,9 @@ const SECTIONS = [
   { ev: "prayer-commander", h: "The commander at the prayer when 'Isa descends",
     lead: "The only one of these texts that is set in the order of events. The Arabic says «أميرهم», their commander, and in 155d «إمامكم منكم», your imam from among you. The name Mahdi comes from other narrations and from the scholars." },
   { ev: "army-swallowed", h: "A text often read as being about him",
-    lead: "Umm Salama's narration in Sahih Muslim does not name the one who seeks refuge at the House. Reading it as the Mahdi rests on Abu Dawud 4286, which is graded da'if and is not shown here." },
+    lead: "Umm Salama's narration in Sahih Muslim does not name the one who seeks refuge at the House. Reading it as the Mahdi rests on Abu Dawud 4286, shown next." },
+  { ev: "rukn-maqam", h: "A weak report: allegiance between the Corner and the Maqam",
+    lead: "Abu Dawud places this narration of Umm Salama in his Kitab al-Mahdi, but the text does not use the word Mahdi. All four graders listed on sunnah.com grade it da'if. It is shown because it is widely cited, and it is hidden on the timeline unless weaker narrations are turned on." },
 ];
 
 function renderWords() {

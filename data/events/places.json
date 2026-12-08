@@ -274,6 +274,200 @@
       "notes": [
         "No point is drawn; a direction arrow only (Muslim 2942a)."
       ]
+    },
+    {
+      "id": "bayt-maqdis",
+      "name_ar": "بيت المقدس",
+      "name_en": "Bayt al-Maqdis",
+      "locator": "al-Sham",
+      "precision": "town",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.235,
+          31.776
+        ]
+      }
+    },
+    {
+      "id": "ghuta",
+      "short": "al-Ghuta",
+      "name_ar": "الغوطة إلى جانب دمشق",
+      "name_en": "Al-Ghuta, beside Damascus",
+      "locator": "The orchards around Damascus",
+      "precision": "area",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.4,
+          33.52
+        ]
+      },
+      "radius_km": 14,
+      "notes": [
+        "The text says «بالغوطة إلى جانب مدينة يقال لها دمشق», at al-Ghuta beside a city called Damascus."
+      ]
+    },
+    {
+      "id": "salah",
+      "short": "Salah (near Khaybar)",
+      "name_ar": "سلاح",
+      "name_en": "Salah, near Khaybar",
+      "locator": "North of Medina",
+      "precision": "area",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.29,
+          25.7
+        ]
+      },
+      "radius_km": 20,
+      "notes": [
+        "Placed near Khaybar on al-Zuhri's word (Abu Dawud 4300); the text of the hadith names Salah only."
+      ]
+    },
+    {
+      "id": "basra",
+      "short": "al-Basra",
+      "name_ar": "البصرة عند دجلة",
+      "name_en": "Al-Basra, by the Dijla",
+      "locator": "Lower Iraq",
+      "precision": "town",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.81,
+          30.51
+        ]
+      },
+      "notes": [
+        "Drawn at today's city. The early town stood a little to the south-west."
+      ]
+    },
+    {
+      "id": "euphrates",
+      "short": "The Euphrates",
+      "name_ar": "الفرات",
+      "name_en": "The Euphrates",
+      "locator": "Its course through al-Sham and Iraq",
+      "precision": "river",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            38.03,
+            36.82
+          ],
+          [
+            38.55,
+            36.0
+          ],
+          [
+            39.0,
+            35.95
+          ],
+          [
+            40.14,
+            35.33
+          ],
+          [
+            40.92,
+            34.45
+          ],
+          [
+            41.97,
+            34.37
+          ],
+          [
+            42.82,
+            33.64
+          ],
+          [
+            43.3,
+            33.42
+          ],
+          [
+            43.78,
+            33.35
+          ],
+          [
+            44.23,
+            32.78
+          ],
+          [
+            44.43,
+            32.48
+          ],
+          [
+            45.29,
+            31.31
+          ],
+          [
+            46.26,
+            31.04
+          ],
+          [
+            47.43,
+            31.0
+          ]
+        ]
+      },
+      "notes": [
+        "The text names the river, not a spot on it. The whole course is drawn, approximately."
+      ]
+    },
+    {
+      "id": "isfahan",
+      "name_ar": "أصبهان",
+      "name_en": "Isfahan",
+      "locator": "Persia",
+      "precision": "town",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.67,
+          32.65
+        ]
+      }
+    },
+    {
+      "id": "banu-maghala",
+      "short": "Banu Maghala",
+      "name_ar": "أطم بني مغالة",
+      "name_en": "The fortress of Banu Maghala, Medina",
+      "locator": "Within Medina",
+      "precision": "area",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.606,
+          24.472
+        ]
+      },
+      "radius_km": 1.5,
+      "notes": [
+        "A fortified house of the Banu Maghala in Medina; its exact site is not fixed."
+      ]
+    },
+    {
+      "id": "harra",
+      "short": "al-Harra",
+      "name_ar": "الحرة",
+      "name_en": "Al-Harra, east of Medina",
+      "locator": "Harrat Waqim",
+      "precision": "area",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.645,
+          24.465
+        ]
+      },
+      "radius_km": 3,
+      "notes": [
+        "The battle of al-Harra, 63 AH, on the lava field east of Medina."
+      ]
     }
   ]
 }

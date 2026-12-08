@@ -89,7 +89,7 @@ export async function createMap(root, data, { onPick } = {}) {
   for (const p of data.places) {
     if (p.precision === "none") continue;
     const g = el("g", { class: `emap-place prec-${p.precision}`, "data-place": p.id, tabindex: "0", role: "button", "aria-label": `${p.name_en}: ${p.locator}` }, gPlaces);
-    const prio = { exact: 2, town: 2, area: 3, region: 4, candidates: 3 }[p.precision] ?? 4;
+    const prio = { exact: 2, town: 2, area: 3, region: 4, candidates: 3, river: 4 }[p.precision] ?? 4;
     const label = (x, y, text, cls = "") => addLabel(x, y, escH(text), `emap-l-place ${cls}`, prio, p.id);
     if (p.precision === "candidates") {
       const pts = p.candidates.map((c) => project(c.coordinates[0], c.coordinates[1]));
@@ -99,6 +99,14 @@ export async function createMap(root, data, { onPick } = {}) {
         el("circle", { cx: x, cy: y, class: "emap-cand", "data-px": 5 }, g);
         label(x, y, `${p.candidates[i].label}?`, "emap-l-cand");
       });
+    } else if (p.precision === "river") {
+      // A river named without a spot: draw its course; the label sits at the middle vertex.
+      const pts = p.geometry.coordinates.map(([lon, lat]) => project(lon, lat));
+      placePoints[p.id] = pts;
+      el("polyline", { points: pts.map((q) => q.join(",")).join(" "), class: "emap-river-hit" }, g);
+      el("polyline", { points: pts.map((q) => q.join(",")).join(" "), class: "emap-river" }, g);
+      const [mx, my] = pts[Math.floor(pts.length / 2)];
+      label(mx, my, p.short || p.name_en);
     } else {
       const [lon, lat] = p.geometry.coordinates;
       const [x, y] = project(lon, lat);
@@ -214,7 +222,7 @@ export async function createMap(root, data, { onPick } = {}) {
     // include area/region radii
     for (const id of ids) {
       const p = P[id];
-      if (p?.radius_km && p.geometry) {
+      if (p?.radius_km && p.geometry?.type === "Point") {
         const r = kmToPx(p.radius_km, p.geometry.coordinates[1]);
         const [cx, cy] = placePoints[id][0];
         x0 = Math.min(x0, cx - r); x1 = Math.max(x1, cx + r); y0 = Math.min(y0, cy - r); y1 = Math.max(y1, cy + r);
