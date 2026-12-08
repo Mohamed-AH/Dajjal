@@ -316,7 +316,7 @@ E = [
        [x("muslim-2937a", "فيمر أوائلهم على بحيرة طبرية فيشربون ما فيها ويمر آخرهم فيقولون لقد كان بهذه مرة ماء",
           "The first of them would pass the lake of Tiberias and drink out of it. And when the last of them would pass, he would say: There was once water there.")],
        relations=[after("tur-withdrawal", "stated", "muslim-2937a")],
-       notes=["See the live lake level on The Three Questions page. A low lake today is a reminder, not a sign that these events are near."]),
+       notes=["The reading above is today's level, from The Three Questions page. A low lake today is a reminder, not a sign that these events are near."]),
     ev("jabal-khamar", 41, "foretold", "spine", "They reach Jabal al-Khamar and shoot at the sky", ["yajuj"], ["jabal-khamar"],
        [x("muslim-2937b", "ثم يسيرون حتى ينتهوا إلى جبل الخمر وهو جبل بيت المقدس فيقولون لقد قتلنا من في الأرض هلم فلنقتل من في السماء",
           "Gog and Magog would walk until they would reach the mountain of al-Khamar and it is a mountain of Bait-ul-Maqdis and they would say:We have killed those who are upon the earth. Let us now kill those who are In the sky")],

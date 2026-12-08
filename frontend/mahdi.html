@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Mahdi in the narrations: what the texts say, and the words they use</title>
+  <meta name="description" content="For students of hadith: the narrations about the Mahdi in Abu Dawud and Sahih Muslim, in Arabic and English, with each grading and the word each text uses for him.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314231f'/%3E%3Cpath d='M4 12h24' stroke='%23c23b1e' stroke-width='2'/%3E%3Cpath d='M4 16c4 6 8 9 12 9s8-3 12-9' stroke='%23efe7d6' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="events-data.js">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="events.css">
+</head>
+<body class="events-page mahdi-page">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <nav class="site-nav wrap" aria-label="Site">
+    <a class="nav-brand" href="./">Signs in the Hadith</a>
+    <span class="nav-links">
+      <a href="./">The timeline</a>
+      <a href="mahdi.html" aria-current="page">The Mahdi</a>
+      <a href="three-questions.html">The Three Questions</a>
+    </span>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="hero-main">
+      <div>
+        <p class="basmala reveal" style="--d:0" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h1 class="reveal" style="--d:1">
+          <span class="title-names">The <em>Mahdi</em></span>
+          <span class="title-sub">What the narrations say about him · and the words they use</span>
+        </h1>
+        <p class="subtitle reveal" style="--d:2">Abu Dawud gathers these narrations in his Kitab al-Mahdi. Only two of the texts below use the word <span lang="ar" dir="rtl">«المهدي»</span>. The others speak of a man of the Prophet's family <span class="salawat">ﷺ</span>, a caliph, or the believers' commander, and the scholars have understood them to mean him. Each section says which word the Arabic uses.</p>
+      </div>
+      <div class="hero-arabic reveal" style="--d:2" lang="ar" dir="rtl">
+        <span>المهدي</span><span>خليفة</span><span>أميرهم</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="m-words reveal" style="--d:3" aria-labelledby="words-h">
+      <div class="section-head">
+        <span class="section-num">00</span>
+        <h2 id="words-h">The word each text uses</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="section-intro muted">None of these narrations names a place, so this page has no map. Only Muslim 156 is placed in the order of events, beside 'Isa's descent; see <a href="./#ev-prayer-commander">the timeline</a>.</p>
+      <div class="m-table-wrap"><table class="m-table" id="words"></table></div>
+    </section>
+
+    <div id="sections" class="timeline"></div>
+  </main>
+
+  <dialog id="full" class="ev-dialog" aria-labelledby="full-title">
+    <form method="dialog" class="ev-dialog-head">
+      <h2 id="full-title"></h2>
+      <button class="btn btn-quiet" value="close" aria-label="Close">Close</button>
+    </form>
+    <div id="full-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-mark" lang="ar" dir="rtl" aria-hidden="true">والله أعلم</div>
+      <div>
+        <p>This site helps students of hadith see where and in what order the narrations place the events of the last times. It makes no prediction: knowledge of the Hour is with Allah alone.</p>
+        <p class="muted small">Texts: Arabic and English from the <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">hadith-api</a> dataset, <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a> numbering and gradings. English: Abdul Hamid Siddiqui (Sahih Muslim, with insertions not in the Arabic removed and marked), Muhammad Muhsin Khan (al-Bukhari), Ahmad Hasan (Abu Dawud), sunnah.com (al-Tirmidhi), as published except two marked typo corrections. Qur'an 7:187: Sahih International.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="mahdi.js"></script>
+</body>
+</html>

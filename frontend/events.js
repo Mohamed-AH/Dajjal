@@ -3,13 +3,8 @@
 import { EVENTS_DATA as D } from "./events-data.js";
 import { TEXTS } from "./texts.js";
 import { createMap } from "./eventsmap.js";
+import { $, esc, title, N, gradeChips, quote, wireFullDialog, loadStatus } from "./evparts.js";
 
-const $ = (s, el = document) => el.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-// The ﷺ ligature has no glyph in the display face; set it in the Naskh face.
-const title = (s) => esc(s).replace(/ﷺ/g, '<span class="salawat">ﷺ</span>');
-
-const N = Object.fromEntries(D.narrations.map((n) => [n.id, n]));
 const P = Object.fromEntries(D.places.map((p) => [p.id, p]));
 const A = Object.fromEntries(D.actors.map((a) => [a.id, a]));
 const E = Object.fromEntries(D.events.map((e) => [e.id, e]));
@@ -20,59 +15,22 @@ const PREC = {
   exact: ["●", "Exact place"], town: ["●", "Town named in the text"], area: ["◌", "An area, not a point"],
   region: ["◍", "A region, not a point"], candidates: ["⁂", "Not determined: two candidates"], none: ["→", "A direction only"],
 };
-const GRADER = {
-  "Al-Albani": "al-Albani", "Muhammad Muhyi Al-Din Abdul Hamid": "Muhyi al-Din", "Shuaib Al Arnaut": "Shu'ayb al-Arna'ut",
-  "Zubair Ali Zai": "Zubair Ali Zai", "Ahmad Muhammad Shakir": "Ahmad Shakir", "Bashar Awad Maarouf": "Bashar 'Awwad",
-};
 const FILTER_ACTORS = ["dajjal", "isa", "mahdi", "yajuj"];
+
+// Links from a card to the theme page that treats it in full.
+const MAHDI_LINK = { href: "mahdi.html", label: "Read the Mahdi narrations together" };
+const PAGE_LINK = {
+  "mahdi-raised": MAHDI_LINK, "mahdi-seven-years": MAHDI_LINK, "caliph-wealth": MAHDI_LINK,
+  "prayer-commander": MAHDI_LINK, "army-swallowed": MAHDI_LINK,
+  "tamim-report": { href: "three-questions.html", label: "Open The Three Questions: the full narration and its places today" },
+  "lake-drunk": { href: "three-questions.html#lake-h", label: "Open The Three Questions: the lake's level since 2012" },
+};
+
+let lake = null; // the Tabariyya site from status.json, once loaded
 
 const state = { actor: "all", coreOnly: false, showWeak: false };
 
 // ------------------------------------------------------------------ pieces
-function gradeChips(n) {
-  if (n.grade_status === "sahihayn") {
-    return `<span class="gr gr-sahihayn" title="In ${esc(n.collection)}">Sahih · ${esc(n.collection.replace("Sahih ", ""))}</span>`;
-  }
-  const cls = { agreed: "gr-agreed", split: "gr-split", weak: "gr-weak" }[n.grade_status];
-  const lead = { agreed: "", split: "Graders differ: ", weak: "Weak: " }[n.grade_status];
-  const list = n.grades.map((g) => `${GRADER[g.by] || g.by}: ${g.grade.replace(/Daif/g, "Da'if").replace("Isnaad", "isnad").replace("Mauquf", "mawquf").replace("Maqtu", "maqtu'")}`).join(" · ");
-  return `<span class="gr ${cls}">${esc(lead + list)}</span>`;
-}
-
-function roleChip(n) {
-  if (n.role === "core") return "";
-  return `<span class="role">${n.role === "supporting" ? "Supporting narration" : "Context"}</span>`;
-}
-
-function changedNote(x) {
-  if (x.raw_en === x.clean_en) return "";
-  let shown = esc(x.raw_en);
-  for (const ins of x.insertions_removed) shown = shown.replace(esc(ins), `<del>${esc(ins)}</del>`);
-  for (const c of x.corrections) shown = shown.replace(esc(c.published), `<del>${esc(c.published)}</del> <ins>${esc(c.corrected)}</ins>`);
-  const what = [
-    x.insertions_removed.length ? "a translator's insertion not in the Arabic was removed" : "",
-    x.corrections.length ? "a typo was corrected" : "",
-  ].filter(Boolean).join("; ");
-  return `<details class="tr-note"><summary>Translation note: ${esc(what)}</summary><p>As published: ${shown}</p></details>`;
-}
-
-function quote(x) {
-  const n = N[x.narration];
-  return `<figure class="quote">
-    <blockquote class="q-pair">
-      <p class="q-ar" lang="ar" dir="rtl">${esc(x.ar)}</p>
-      <p class="q-en">${esc(x.clean_en)}</p>
-    </blockquote>
-    <figcaption class="q-ref">
-      <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.ref)}</a>
-      <span class="muted">· ${esc(n.narrator)}</span>
-      ${gradeChips(n)} ${roleChip(n)}
-      <button type="button" class="link-btn" data-full="${esc(n.id)}">Full narration</button>
-    </figcaption>
-    ${changedNote(x)}
-  </figure>`;
-}
-
 function placeChips(e) {
   return e.places.map((id) => {
     const p = P[id];
@@ -110,8 +68,42 @@ function card(e, evidence, num) {
     </div>
     <div class="ev-rels">${relations(e)}</div>
     ${evidence.map(quote).join("")}
+    ${e.id === "lake-drunk" ? `<div class="live-reading" id="lake-live" aria-live="polite">${lakeHTML()}</div>` : ""}
     ${notes ? `<ul class="ev-notes">${notes}</ul>` : ""}
+    ${pageLink(e)}
   </article>`;
+}
+
+function pageLink(e) {
+  const l = PAGE_LINK[e.id];
+  if (!l) return "";
+  const href = l === MAHDI_LINK ? `${l.href}#m-${e.id}` : l.href;
+  return `<p class="ev-page-link"><a href="${esc(href)}">${esc(l.label)} →</a></p>`;
+}
+
+const fmtM = (v) => `${Math.abs(v).toFixed(2)} m ${v < 0 ? "below" : "above"} sea level`;
+function lakeHTML() {
+  if (!lake) return `<p class="muted small">Loading today's lake level…</p>`;
+  const v = lake.metric?.value;
+  if (v == null) return `<p class="muted small">Today's lake level could not be read.</p>`;
+  const lower = lake.thresholds?.lower_red_line_m;
+  const upper = lake.thresholds?.upper_red_line_m;
+  const day = lake.observed_on ? new Date(`${lake.observed_on}T00:00:00Z`).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  let rel = "";
+  if (lower != null && v < lower) rel = `That is ${(lower - v).toFixed(2)} m below the Lower Red Line (${fmtM(lower)}).`;
+  else if (upper != null && v > upper) rel = `Above the Upper Red Line (${fmtM(upper)}).`;
+  else if (lower != null && upper != null) rel = `Between the Lower (${fmtM(lower)}) and Upper (${fmtM(upper)}) Red Lines.`;
+  return `<p class="kicker">The lake today${lake.bundled ? " · last saved reading" : ""}</p>
+    <p class="live-value"><strong>${fmtM(v)}</strong>${day ? ` <span class="muted">· read ${esc(day)}</span>` : ""}. ${esc(rel)}</p>
+    <p class="muted small">Source: ${esc(lake.source || "status.json")}.</p>`;
+}
+
+async function loadLake() {
+  const got = await loadStatus();
+  const site = got?.data.sites.find((x) => x.id === "tabariyya");
+  lake = site ? { ...site, bundled: got.bundled } : { metric: {} };
+  const box = $("#lake-live");
+  if (box) box.innerHTML = lakeHTML();
 }
 
 // ------------------------------------------------------------------ render
@@ -194,6 +186,7 @@ function pickPlace(id) {
     <h3>${title(p.name_en)} <span class="place-ar" lang="ar" dir="rtl">${esc(p.name_ar)}</span></h3>
     <p class="muted small">${esc(p.locator)}</p>
     ${(p.notes || []).map((n) => `<p class="small">${esc(n)}</p>`).join("")}
+    ${id === "tabariyya" ? `<p class="small"><a href="three-questions.html#lake-h">Open The Three Questions: the lake's level since 2012 →</a></p>` : ""}
     <ul>${evs.map((e) => `<li><a href="#ev-${esc(e.id)}">${title(e.title_en)}</a></li>`).join("") || "<li class=muted>No event shown with the current filters.</li>"}</ul>`;
   box.hidden = false;
 }
@@ -236,34 +229,12 @@ function renderAyah() {
     <figcaption class="kicker">Al-A'raf 7:187</figcaption>`;
 }
 
-function openFull(id) {
-  const n = N[id];
-  $("#full-title").textContent = n.ref;
-  const changes = [
-    ...n.insertions_removed.map((i) => `Removed the translator's insertion “${i}”, which is not in the Arabic.`),
-    ...n.corrections.map((c) => `Corrected “${c.published}” to “${c.corrected}”: ${c.why}.`),
-  ];
-  $("#full-body").innerHTML = `
-    <p class="small">${esc(n.collection)} · narrated by ${esc(n.narrator)} · ${gradeChips(n)}</p>
-    <div class="full-pair">
-      <p class="full-ar" lang="ar" dir="rtl">${esc(n.ar)}</p>
-      <p class="full-en">${esc(n.clean_en)}</p>
-    </div>
-    <p class="muted small">English: ${esc(n.translator)}${n.en_policy === "as_published" ? ", as published" : ""}.
-      <a href="${esc(n.url)}" target="_blank" rel="noopener">Open on sunnah.com</a></p>
-    ${changes.length ? `<ul class="small">${changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
-    ${[...(n.notes || []), ...(n.flags || [])].map((t) => `<p class="muted small">${esc(t)}</p>`).join("")}`;
-  $("#full").showModal();
-}
-
 // ------------------------------------------------------------------ wiring
 document.addEventListener("click", (ev) => {
   const chip = ev.target.closest("[data-actor]");
   if (chip) { state.actor = chip.dataset.actor; renderFilters(); render(); return; }
-  const full = ev.target.closest("[data-full]");
-  if (full) openFull(full.dataset.full);
 });
-$("#full").addEventListener("click", (ev) => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+wireFullDialog();
 $("#core-only").addEventListener("change", (ev) => { state.coreOnly = ev.target.checked; render(); });
 $("#show-weak").addEventListener("change", (ev) => { state.showWeak = ev.target.checked; render(); });
 
@@ -271,6 +242,7 @@ renderAyah();
 renderFilters();
 render();
 initMap();
+loadLake();
 // A link to a hidden weak event (e.g. #ev-isa-burial) turns weaker narrations on.
 if (location.hash.startsWith("#ev-") && !$(location.hash)) {
   $("#show-weak").checked = state.showWeak = true;
