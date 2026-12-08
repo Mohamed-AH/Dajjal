@@ -182,7 +182,10 @@ addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimat
 function afterRender() {
   if (!map) return;
   cards = [...document.querySelectorAll(".ev-card")];
-  map.setVisible(new Set(cards.map((c) => c.id.slice(3))));
+  const hint = state.actor === "mahdi"
+    ? `Turn on weaker narrations to see Abu Dawud 4286 (Mecca, al-Bayda'), or open <a href="mahdi.html#m-army-swallowed">the Mahdi page</a>, which maps the army swallowed at al-Bayda' from a text that does not name him.`
+    : "";
+  map.setVisible(new Set(cards.map((c) => c.id.slice(3))), { hint });
   pickActive();
 }
 
