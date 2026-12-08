@@ -1,0 +1,124 @@
+/* The Path of the Signs (timeline page). Builds on styles.css ("Salt & Brine"). */
+
+.events-page .hero-arabic span:nth-child(2) { color: var(--brine); }
+.events-page main { gap: 40px; }
+
+/* ---------- intro: the ayah and the legend ---------- */
+.ev-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: start;
+  padding: 22px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+@media (max-width: 860px) { .ev-intro { grid-template-columns: 1fr; gap: 18px; } }
+.ev-ayah { margin: 0; }
+.ev-ayah-ar { margin: 0 0 8px; font: 1.5rem/1.9 var(--naskh); color: var(--brine); }
+.ev-ayah-en { margin: 0 0 6px; padding: 0; border: 0; font: 1.15rem/1.4 var(--display); }
+.ev-legend h2 { margin: 0 0 6px; }
+.ev-legend h2 + ul + h2 { margin-top: 14px; }
+.ev-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .92rem; }
+.ev-legend li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 10px; align-items: baseline; }
+.ev-legend li > span:first-child { justify-self: start; }
+@media (max-width: 520px) { .ev-legend li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* link labels and grading chips */
+.lk, .gr, .role, .duration {
+  display: inline-block; font: 600 .62rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 3px; border: 1px solid transparent; vertical-align: 1px;
+}
+.lk-stated { color: var(--palm); background: var(--palm-bg); }
+.lk-scholars { color: var(--ochre); background: var(--ochre-bg); }
+.lk-not-stated { color: var(--ink-2); background: var(--dust-bg); }
+.gr { text-transform: none; letter-spacing: .02em; font-weight: 500; }
+.gr-sahihayn { color: var(--palm); background: var(--palm-bg); }
+.gr-agreed { color: var(--palm); border-color: currentColor; }
+.gr-split { color: var(--ink-2); border-color: var(--ink-3); }
+.gr-weak { color: var(--ink-2); border: 1px dashed var(--ink-3); }
+.role { color: var(--foretold); background: var(--foretold-bg); }
+.duration { color: var(--brine); background: var(--brine-soft); text-transform: none; letter-spacing: .02em; font-weight: 500; }
+
+/* ---------- filters ---------- */
+.ev-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+  position: sticky; top: 0; z-index: 5; padding: 10px 0; margin: -10px 0;
+  background: color-mix(in srgb, var(--salt) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule-soft); }
+.ev-filter { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: 500 .85rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--rule);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:focus-visible, .toggle-line input:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--madder); outline-offset: 2px; }
+.ev-toggles { display: flex; gap: 16px; flex-wrap: wrap; font-size: .9rem; }
+.toggle-line { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.toggle-line input { accent-color: var(--madder); }
+#filter-count { margin: 0 0 0 auto; }
+@media (max-width: 640px) { .ev-controls { position: static; } #filter-count { margin: 0; } }
+
+/* ---------- timeline ---------- */
+.timeline { display: flex; flex-direction: column; gap: 46px; }
+.chapter .section-intro { margin: -6px 0 16px; max-width: 80ch; }
+.ev-list { position: relative; display: flex; flex-direction: column; gap: 14px; padding-left: 26px; }
+.ev-list::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--ink); opacity: .55; }
+.chapter-beside .ev-list::before, .chapter-prophet .ev-list::before { background: none; border-left: 2px dashed var(--ink-3); width: 0; }
+
+.ev-card { position: relative; background: color-mix(in srgb, var(--paper) 82%, transparent); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 16px 18px 12px; scroll-margin-top: 70px; }
+.ev-card::before { content: ""; position: absolute; left: -24px; top: 22px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--ink); }
+.ev-card.band-spine::before { background: var(--madder); border-color: var(--madder); }
+.ev-card.band-beside { border-style: dashed; }
+.ev-card.is-weak { border-style: dashed; background: color-mix(in srgb, var(--dust-bg) 60%, transparent); }
+.ev-card:target { box-shadow: 0 0 0 2px var(--madder); }
+
+.ev-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.ev-num { font: 400 1.6rem/1 var(--display); color: var(--madder); min-width: 1.6ch; }
+.ev-card h3 { font: 400 1.3rem/1.2 var(--display); }
+.ev-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; align-items: center; }
+.place { font-size: .86rem; color: var(--ink); }
+.place > span:first-child { color: var(--brine); }
+.place-ar { font-family: var(--naskh); color: var(--ink-2); margin-left: 2px; }
+.prec-candidates > span:first-child, .prec-none > span:first-child { color: var(--ochre); }
+
+.ev-rels { margin: 10px 0 4px; padding-top: 8px; border-top: 1px dashed var(--rule); }
+.rel { margin: 2px 0; font-size: .88rem; }
+.rel a { color: var(--ink); }
+
+.quote { margin: 12px 0 0; }
+.q-pair { margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--madder); font: inherit;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 22px; }
+.q-ar { margin: 0; font: 1.22rem/1.95 var(--naskh); grid-column: 2; grid-row: 1; }
+.q-en { margin: 0; font: 1.04rem/1.45 var(--display); grid-column: 1; grid-row: 1; }
+@media (max-width: 860px) { .q-pair { grid-template-columns: 1fr; } .q-ar, .q-en { grid-column: 1; grid-row: auto; } }
+.q-ref { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 8px 0 0 14px; font-size: .84rem; }
+.link-btn { font: inherit; font-size: .84rem; color: var(--brine); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link-btn:hover { color: var(--madder); }
+.tr-note { margin: 6px 0 0 14px; font-size: .84rem; color: var(--ink-2); }
+.tr-note summary { cursor: pointer; }
+.tr-note p { margin: 4px 0; }
+.tr-note del { color: var(--madder); }
+.tr-note ins { color: var(--palm); text-decoration: none; font-weight: 600; }
+.ev-notes { margin: 10px 0 0; padding-left: 18px; font-size: .86rem; color: var(--ink-2); }
+.ev-notes li { margin: 3px 0; }
+
+/* side-by-side accounts */
+.accounts { border: 1px solid var(--rule); border-left: 3px solid var(--ochre); border-radius: 4px; padding: 10px; position: relative; }
+.accounts-label { margin: 0 0 8px; color: var(--ochre); }
+.accounts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.accounts .ev-card::before { left: -35px; }
+.accounts .ev-card + .ev-card::before { display: none; }
+.accounts .q-pair { grid-template-columns: 1fr; }
+.accounts .q-ar, .accounts .q-en { grid-column: 1; grid-row: auto; }
+@media (max-width: 860px) { .accounts-grid { grid-template-columns: 1fr; } }
+
+.ev-not { margin-top: 0; }
+
+/* ---------- full narration dialog ---------- */
+.ev-dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--paper); color: var(--ink); }
+.ev-dialog::backdrop { background: rgba(10, 16, 14, .55); }
+.ev-dialog-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 18px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.ev-dialog-head h2 { font-size: 1.3rem; }
+#full-body { padding: 4px 18px 18px; }
+.full-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.full-pair .full-ar { margin: 0; font: 1.15rem/2 var(--naskh); grid-column: 2; grid-row: 1; }
+.full-pair .full-en { margin: 0; grid-column: 1; grid-row: 1; }
+@media (max-width: 760px) { .full-pair { grid-template-columns: 1fr; } .full-pair .full-ar, .full-pair .full-en { grid-column: 1; grid-row: auto; } }
+.salawat { font-family: var(--naskh); font-size: .85em; }

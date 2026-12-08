@@ -14,7 +14,7 @@ All quoted texts are generated verbatim from published sources by `tools/build_t
 
 - **Fetcher:** Python (`fetcher/fetch_status.py`), run daily by GitHub Actions. Writes `data/status.json`.
 - **Daily trigger:** a small Cloudflare Worker (`cron/`) starts the GitHub Action at 04:30 UTC, with GitHub's own schedule as a backup. See [cron/README.md](cron/README.md).
-- **Frontend:** Static HTML + Three.js (`frontend/`), reads `status.json`.
+- **Frontend:** Static HTML + Three.js (`frontend/`). Home is the events timeline (`index.html`, data from `tools/build_events.py`); The Three Questions is `three-questions.html` and reads `status.json`.
 - **Hosting:** Cloudflare Pages, deploying from this repo on every push.
 
 ## Layout

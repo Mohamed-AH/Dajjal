@@ -3,219 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Three Questions — Baysan, Tabariyya &amp; Zughar in Sahih Muslim 2942a</title>
-  <meta name="description" content="Learn the Hadith of Tamim al-Dari and al-Jassasa (Sahih Muslim 2942a) and see how the three places the Dajjal asked about, the palms of Baysan, Lake Tabariyya and the spring of Zughar, answer today, from public data.">
+  <title>The Path of the Signs: where and in what order the hadith place the events of the last times</title>
+  <meta name="description" content="A guide for students of hadith: the events of the last times as the narrations describe them, where they happen, the order each text gives, and how strong each text is. Arabic and English.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1412" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314231f'/%3E%3Cpath d='M4 12h24' stroke='%23c23b1e' stroke-width='2'/%3E%3Cpath d='M4 16c4 6 8 9 12 9s8-3 12-9' stroke='%23efe7d6' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+  <script>
+    // Links to the old home page's sections (e.g. /#lake-h) now live on /three-questions.
+    (function () {
+      var old = ["narration-h", "sites-h", "close-h", "relief-h", "lake-h", "season-h", "taught-h", "affirm", "dialogue", "cards"];
+      var h = location.hash.slice(1);
+      if (old.indexOf(h) >= 0) location.replace("three-questions.html#" + h);
+    })();
+  </script>
   <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="vendor/three.bundle.min.js" as="script" crossorigin>
-  <link rel="modulepreload" href="texts.js">
+  <link rel="modulepreload" href="events-data.js">
   <link rel="stylesheet" href="styles.css">
-  <script type="importmap">{ "imports": { "three": "./vendor/three.bundle.min.js" } }</script>
+  <link rel="stylesheet" href="events.css">
 </head>
-<body>
+<body class="events-page">
   <div class="atmosphere" aria-hidden="true"></div>
 
-  <header class="hero wrap">
-    <div class="hero-bar reveal" style="--d:0">
-      <span class="kicker">A reading of the Hadith of al-Jassasa · Jordan Valley · <span class="nowrap">32°N 35°E</span></span>
-      <div class="updated">
-        <div class="updated-text">
-          <span class="kicker">Last updated</span>
-          <time id="last-updated">Loading…</time>
-          <span id="data-age" class="muted small"></span>
-        </div>
-        <button id="refresh" type="button" class="btn" title="Reload the latest published status.json">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Refresh</span>
-        </button>
-      </div>
-    </div>
+  <nav class="site-nav wrap" aria-label="Site">
+    <a class="nav-brand" href="./">Signs in the Hadith</a>
+    <span class="nav-links">
+      <a href="./" aria-current="page">The timeline</a>
+      <a href="three-questions.html">The Three Questions</a>
+    </span>
+  </nav>
 
+  <header class="hero wrap">
     <div class="hero-main">
       <div>
         <p class="basmala reveal" style="--d:0" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <h1 class="reveal" style="--d:1">
-          <span class="title-names">The Three <em>Questions</em></span>
-          <span class="title-sub">Baysan, Tabariyya &amp; Zughar · Sahih Muslim 2942a</span>
+          <span class="title-names">The Path of the <em>Signs</em></span>
+          <span class="title-sub">Events of the last times · as the hadith describe them</span>
         </h1>
-        <p class="subtitle reveal" style="--d:2">Chained on an island, the Dajjal asked Tamim al-Dari's companions about three places. The Prophet ﷺ confirmed their account (<cite>Sahih Muslim 2942a</cite>). Here is how those places answer today.</p>
+        <p class="subtitle reveal" style="--d:2">For students of hadith: what each narration describes, <strong>where</strong> it happens, <strong>in what order</strong> the text itself puts it, and <strong>how strong</strong> the text is. Every quotation is the Arabic and its published English translation.</p>
       </div>
       <div class="hero-arabic reveal" style="--d:2" lang="ar" dir="rtl">
-        <span>نخل بيسان</span><span>بحيرة الطبرية</span><span>عين زغر</span>
+        <span>الشام</span><span>الحجاز</span><span>العراق</span>
       </div>
     </div>
-
-    <figure class="profile reveal" style="--d:3" aria-labelledby="profile-cap">
-      <div id="profile" class="profile-plot"></div>
-      <figcaption id="profile-cap" class="kicker">Valley floor, north to south · metres relative to sea level</figcaption>
-    </figure>
   </header>
 
   <main class="wrap">
-    <div id="notice" class="notice" hidden></div>
-
-    <section class="panel reveal" style="--d:4" aria-labelledby="narration-h">
-      <div class="section-head">
-        <span class="section-num">01</span>
-        <h2 id="narration-h">The narration</h2>
-        <span class="rule"></span>
-      </div>
-      <div class="story">
-        <div class="story-text">
-          <p class="lede">Fatima bint Qays (may Allah be pleased with her) heard the call to congregational prayer. After it, the Prophet ﷺ sat on the minbar, smiling, and told the people he had gathered them neither for exhortation nor for a warning, but for something Tamim al-Dari had told him.</p>
-          <p>Tamim al-Dari (may Allah be pleased with him), a Christian who had come and accepted Islam, had sailed with thirty men of Lakhm and Judham. The waves tossed them for a month until they reached an island at sunset. There they met a creature so thick with hair they could not tell its front from its back. It called itself <strong>al-Jassasa</strong> and sent them to a man in a monastery: a huge figure, chained hand to neck and knee to ankle in iron.</p>
-          <p>Before saying who he was, the chained man asked them four questions. The first three were about places in the Jordan Valley. The fourth was about the Prophet ﷺ. Then he said he was al-Masih al-Dajjal, that he would soon be permitted to come out, and that Makkah and Taiba (al-Madinah) would be barred to him.</p>
-          <p class="muted small">This is a short retelling to set the scene. The quotations below and the full text are the published translation and the Arabic, word for word.</p>
-        </div>
-        <figure class="affirm" id="affirm"></figure>
-      </div>
-
-      <h3 class="sub-head">The four questions</h3>
-      <div id="dialogue" class="dialogue"></div>
-      <aside class="note">
-        <span class="kicker">The fourth question</span>
-        <p>The fourth question, about the unlettered Prophet ﷺ, his leaving Makkah, settling in Yathrib (al-Madinah) and prevailing over those around him, was already fulfilled in his lifetime. It is settled history, so it needs no sensor. The three valley places are followed below with public data, for reflection and awareness, never as a countdown to the Hour.</p>
-      </aside>
-
-      <aside class="note note-translation">
-        <span class="kicker">Notes on the translation (ours)</span>
+    <section class="ev-intro reveal" style="--d:3" aria-label="How to read this timeline">
+      <figure class="ev-ayah" id="ayah"></figure>
+      <div class="ev-legend">
+        <h2 class="kicker">How to read the links</h2>
         <ul>
-          <li>After “the inhabitants” the translator added “(of Medina)” in brackets. We have removed it, because the Arabic says <bdi lang="ar" dir="rtl" class="ar-inline">أَهْلُهَا</bdi>, “its people”, meaning the people of Zughar. This is the only change we have made to the translation.</li>
-          <li>“I think these would not bear fruits” renders <bdi lang="ar" dir="rtl" class="ar-inline">أَمَا إِنَّهُ يُوشِكُ أَنْ لاَ تُثْمِرَ</bdi>. The word <bdi lang="ar" dir="rtl" class="ar-inline">يُوشِكُ</bdi> means “it is near” or “soon”: the time is near when they will not bear fruit. The same word is used of the lake: its water is about to go.</li>
+          <li><span class="lk lk-stated">Stated</span><span>The cited narration orders the two events itself. This is the order <em>within that narration</em>, not a calendar across every chain.</span></li>
+          <li><span class="lk lk-scholars">Joined by scholars</span><span>Two narrations put together by the commentators, not by one text.</span></li>
+          <li><span class="lk lk-not-stated">Not stated</span><span>The texts give no order.</span></li>
         </ul>
-      </aside>
-
-      <details class="full-text">
-        <summary>Read the full narration <span class="muted">Sahih Muslim 2942a · Arabic and English</span></summary>
-        <div class="full-grid">
-          <div class="full-en"><p id="full-en"></p></div>
-          <div class="full-ar" lang="ar" dir="rtl"><p id="full-ar"></p></div>
-        </div>
-        <p class="refs small">Reference: Sahih Muslim 2942a, Book 54 (The Book of Tribulations and Portents of the Last Hour), hadith 147. English translation by Abdul Hamid Siddiqui, as published on <a href="https://sunnah.com/muslim:2942a" target="_blank" rel="noopener">sunnah.com</a>. The same account is in Sunan Abi Dawud 4326 (graded sahih by al-Albani and Shu'ayb al-Arna'ut) and Jami' al-Tirmidhi 2253 (graded sahih by al-Albani and Ahmad Shakir).</p>
-      </details>
-    </section>
-
-    <section aria-labelledby="sites-h">
-      <div class="section-head reveal" style="--d:5">
-        <span class="section-num">02</span>
-        <h2 id="sites-h">The three signs</h2>
-        <span class="rule"></span>
-      </div>
-      <p class="section-intro muted">Each place answers the question three times: as Tamim's companions answered it, as the Dajjal said it would become, and as public data answers it today. The forecasts are the Dajjal's own words, and he is a liar; what gives them weight is that the Prophet ﷺ confirmed Tamim's account agreed with what he had taught. They are shown as part of the narration, not as revelation.</p>
-      <div id="cards" class="cards" aria-live="polite"></div>
-    </section>
-
-    <section class="panel reveal" style="--d:6" aria-labelledby="close-h">
-      <div class="section-head">
-        <span class="section-num">03</span>
-        <h2 id="close-h">How close are we?</h2>
-        <span class="rule"></span>
-      </div>
-      <figure class="ayah" id="ayah"></figure>
-      <p class="close-headline" id="close-headline"></p>
-      <div id="meters" class="meters"></div>
-      <div class="close-notes">
-        <aside class="note">
-          <span class="kicker">How to read the meters</span>
-          <p>Each meter runs from “As Tamim found it” to “As foretold”. The dot is today's reading; faint dots are earlier years. A place enters “As foretold” only after a full year of sustained readings, never from one dry or cloudy scene. The zones are a reading aid, not to scale.</p>
-        </aside>
-        <aside class="note">
-          <span class="kicker">The fourth question</span>
-          <p>The Prophet's ﷺ emigration to al-Madinah and his victory are established history. Only the three valley places are followed here.</p>
-        </aside>
-        <aside class="note" id="order-note">
-          <span class="kicker">The order of events · Muslim 2937a</span>
-          <p>In the hadith of al-Nawwas ibn Sam'an, the lake is drunk dry by Ya'juj and Ma'juj (Gog and Magog), after 'Isa ibn Maryam (peace be upon him) has killed the Dajjal:</p>
-          <figure class="quote-pair" id="m2937"></figure>
-          <p>A low lake today is a reminder, not a sign that the Dajjal's emergence is imminent. Both texts are shown as they are, without reading more into them.</p>
-        </aside>
-      </div>
-      <p class="muted small">This section does not give dates, odds or a score for the Hour, and it links no modern event or person to the Dajjal. And Allah knows best.</p>
-    </section>
-
-    <section class="panel reveal" style="--d:7" aria-labelledby="relief-h">
-      <div class="section-head">
-        <span class="section-num">04</span>
-        <h2 id="relief-h">Where the signs lie</h2>
-        <span class="rule"></span>
-        <button id="reset-view" type="button" class="btn btn-quiet">Reset view</button>
-      </div>
-      <div class="relief-intro">
-        <div id="locator" class="locator" role="img" aria-label="Globe showing the Jordan Rift Valley at the eastern end of the Mediterranean, between Egypt, Saudi Arabia, Syria and Iraq">
-          <div class="locator-title kicker">Where on Earth</div>
-        </div>
-        <div class="relief-intro-text">
-          <p class="lede">All three places the Dajjal asked about lie along one valley, the <strong>Jordan Rift</strong> in al-Sham, at the eastern end of the Mediterranean. In the narration the Prophet ﷺ said the Dajjal is not in the Syrian or Yemeni sea but in the east, and pointed east. The red circle on the globe marks the area of the 3D map below.</p>
-          <p class="muted small">The map runs about 245 km north to south, from the Sea of Galilee (about 210 m below sea level) down to the Dead Sea (about 430 m below, the lowest land on Earth), covering both banks of the Jordan River in the heart of al-Sham. The Mediterranean coast is roughly 50 km west of Tiberias.</p>
-          <p class="small distances" id="distances"></p>
-          <p class="muted small">Elevation is exaggerated 6×. Drag either view to rotate it; scroll or pinch the map to zoom.</p>
-        </div>
-      </div>
-      <div id="relief" class="relief" role="img" aria-label="3D terrain of the Jordan Rift Valley with markers for Baysan, Lake Tabariyya and Zughar">
-        <div class="relief-fallback muted">Loading 3D terrain…</div>
+        <h2 class="kicker">Gradings</h2>
+        <ul>
+          <li><span class="gr gr-sahihayn">Sahih</span><span>In Sahih al-Bukhari or Sahih Muslim.</span></li>
+          <li><span class="gr gr-agreed">Hasan</span><span>Graders listed on sunnah.com agree it is acceptable.</span></li>
+          <li><span class="gr gr-split">Graders differ</span><span>Each grader's verdict is shown.</span></li>
+          <li><span class="gr gr-weak">Da'if</span><span>Weak. Hidden unless you turn on weaker narrations.</span></li>
+        </ul>
       </div>
     </section>
 
-    <section class="panel reveal" style="--d:8" aria-labelledby="lake-h">
-      <div class="section-head">
-        <span class="section-num">05</span>
-        <h2 id="lake-h">“Is there water in it?” <span class="h2-sub">Lake Tabariyya since 2012</span></h2>
-        <span class="rule"></span>
+    <section class="ev-controls" aria-label="Filters">
+      <div class="ev-filter" role="group" aria-label="Show events about">
+        <span class="kicker">Show</span>
+        <div id="actor-filter" class="chips"></div>
       </div>
-      <div class="panel-head">
-        <p class="muted small" id="lake-sub">Metres relative to sea level. Shaded band spans each period's lowest to highest reading. The lowest month in this record is November 2018 (−214.66 m); the lake recovered to near the Upper Red Line by 2020.</p>
-        <div class="toggles" role="group" aria-label="Thresholds">
-          <label class="toggle"><input type="checkbox" id="t-upper" checked><span class="switch" aria-hidden="true"></span><span class="swatch swatch-upper"></span> Upper Red Line −208.8 m</label>
-          <label class="toggle"><input type="checkbox" id="t-lower" checked><span class="switch" aria-hidden="true"></span><span class="swatch swatch-lower"></span> Lower Red Line −213.0 m</label>
-        </div>
+      <div class="ev-toggles">
+        <label class="toggle-line"><input type="checkbox" id="core-only"> Core narrations only</label>
+        <label class="toggle-line"><input type="checkbox" id="show-weak"> Show weaker narrations</label>
       </div>
-      <div id="lake-chart" class="chart"></div>
-      <details class="table-view">
-        <summary>Show as table</summary>
-        <div id="lake-table"></div>
-      </details>
+      <p id="filter-count" class="muted small" aria-live="polite"></p>
     </section>
 
-    <section class="panel reveal" style="--d:9" aria-labelledby="season-h">
-      <div class="section-head">
-        <span class="section-num">06</span>
-        <h2 id="season-h">“Do they bear fruit? Does it irrigate?” <span class="h2-sub">Same month, year by year</span></h2>
-        <span class="rule"></span>
-      </div>
-      <p class="muted small" id="season-sub">Seasonal comparison of vegetation and irrigation for the current calendar month.</p>
-      <div class="bars-grid">
-        <figure class="bars" id="bars-baysan"></figure>
-        <figure class="bars" id="bars-zughar"></figure>
-      </div>
-    </section>
+    <div id="timeline" class="timeline"></div>
 
-    <section class="panel reveal" style="--d:10" aria-labelledby="taught-h">
-      <div class="section-head">
-        <span class="section-num">07</span>
-        <h2 id="taught-h">What we were taught to do</h2>
-        <span class="rule"></span>
-      </div>
-      <p class="section-intro muted">Knowing the signs is meant to lead to action, not anxiety. Two authentic narrations on protection from the trial of the Dajjal:</p>
-      <div class="taught" id="taught"></div>
-    </section>
+    <aside class="note ev-not">
+      <span class="kicker">What this page does not do</span>
+      <p>It gives no dates and no countdown, puts no "you are here" mark on the timeline, and ties no event to a modern state, army or person. Durations appear only where a text states them. Places are drawn with the precision the text gives: a town, an area, two candidates, or a direction. And Allah knows best.</p>
+    </aside>
   </main>
+
+  <dialog id="full" class="ev-dialog" aria-labelledby="full-title">
+    <form method="dialog" class="ev-dialog-head">
+      <h2 id="full-title"></h2>
+      <button class="btn btn-quiet" value="close" aria-label="Close">Close</button>
+    </form>
+    <div id="full-body"></div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-mark" lang="ar" dir="rtl" aria-hidden="true">نخل بيسان · بحيرة الطبرية · عين زغر</div>
+      <div class="footer-mark" lang="ar" dir="rtl" aria-hidden="true">والله أعلم</div>
       <div>
-        <p id="disclaimer">This site helps Muslims, and anyone curious, learn the Hadith of Tamim al-Dari and follow the three places it names, using public data. It makes no prediction: knowledge of the Hour is with Allah alone.</p>
-        <p class="muted small">Texts: Sahih Muslim 2942a, 2937a, 588a and 809a (Arabic; English by Abdul Hamid Siddiqui, with his bracketed “(of Medina)” removed, <a href="https://sunnah.com/muslim:2942a" target="_blank" rel="noopener">sunnah.com</a> numbering), Qur'an 7:187 (Sahih International). Commentary notes: al-Nawawi, <em>Sharh Sahih Muslim</em>; al-'Azimabadi, <em>'Awn al-Ma'bud</em>.</p>
-        <p class="muted small">Data: Water Authority of the Jewish state (data.gov.il), Copernicus Sentinel-2 / NASA MODIS, terrain from SRTM via AWS Terrain Tiles, world map from Natural Earth. <span id="sources-note"></span></p>
+        <p>This site helps students of hadith see where and in what order the narrations place the events of the last times. It makes no prediction: knowledge of the Hour is with Allah alone.</p>
+        <p class="muted small">Texts: Arabic and English from the <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">hadith-api</a> dataset, <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a> numbering and gradings. English: Abdul Hamid Siddiqui (Sahih Muslim, with insertions not in the Arabic removed and marked), Muhammad Muhsin Khan (al-Bukhari), Ahmad Hasan (Abu Dawud), sunnah.com (al-Tirmidhi), as published except two marked typo corrections. Qur'an 7:187: Sahih International.</p>
       </div>
     </div>
   </footer>
 
-  <div id="tooltip" class="tooltip" role="status" hidden></div>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="events.js"></script>
 </body>
 </html>

@@ -70,15 +70,18 @@ STRIP = {
     "muslim-2882a": ["(in order to kill him)"],
 }
 
-# Hand corrections of clear errors (decision 7). Empty for now: candidates are listed in the review table.
-CORRECT = {}
+# Hand corrections of clear errors (decision 7; approved by the person, Dec 8). Shown as "corrected".
+CORRECT = {
+    "abudawud-4285": [dict(published="fill the earth will equity", corrected="fill the earth with equity",
+                           why='"will" is a typo for "with" (Arabic «يملأ الأرض قسطا»)')],
+    "abudawud-4324": [dict(published="He will descent", corrected="He will descend",
+                           why='typo (Arabic «وإنه نازل»)')],
+}
 
-# Possible errors seen while reading, for the person to rule on (not applied).
+# Notes shown with a narration (not changes). Kept glosses were approved by the person, Dec 8.
 FLAGS = {
-    "abudawud-4285": ['"fill the earth will equity": "will" is a typo for "with".'],
-    "abudawud-4324": ['"He will descent": typo for "descend".'],
-    "muslim-2937a": ['Kept gloss "(make these pieces lie at a distance which is generally)": removing it breaks the sentence; the Arabic is «رمية الغرض», "the distance of an arrow-shot to the target".'],
-    "muslim-2882a": ['Kept gloss "(was the governor of Mecca)": the Arabic says only «في أيام ابن الزبير», "in the days of Ibn al-Zubayr"; removing it breaks the sentence.'],
+    "muslim-2937a": ['Kept gloss "(make these pieces lie at a distance which is generally)": the Arabic is «رمية الغرض», "the distance of an arrow-shot to the target".'],
+    "muslim-2882a": ['Kept gloss "(was the governor of Mecca)": the Arabic says only «في أيام ابن الزبير», "in the days of Ibn al-Zubayr".'],
     "muslim-2943a": ['"a barren place" renders «السبخة», "the salt flat".'],
 }
 
@@ -141,11 +144,26 @@ A = [
     dict(id="isa", name_ar="عيسى ابن مريم عليه السلام", name_en="'Isa ibn Maryam"),
     dict(id="mahdi", name_ar="المهدي", name_en="The Mahdi",
          notes=["Muslim 2913a says «خليفة», a caliph, and Muslim 156 says «أميرهم», their commander; neither text uses the word Mahdi. "
-                "They are labelled the Mahdi following other narrations and the scholars (decision 3)."]),
+                "They are labelled the Mahdi following other narrations and the scholars."]),
     dict(id="yajuj", name_ar="يأجوج ومأجوج", name_en="Ya'juj and Ma'juj"),
     dict(id="believers", name_ar="المؤمنون", name_en="The believers"),
     dict(id="rum", name_ar="الروم", name_en="Al-Rum"),
     dict(id="prophet", name_ar="النبي ﷺ", name_en="The Prophet ﷺ"),
+]
+
+# ---------------------------------------------------------------- chapters (sections of the timeline page)
+C = [
+    dict(id="prophet", title="In the Prophet's time ﷺ", seqs=(1, 9),
+         intro="Where the texts were spoken. This part is history."),
+    dict(id="beside", title="Texts whose place in the order is not stated", seqs=(10, 19),
+         intro="These narrations name no time relative to the others, so they stand beside the sequence, not on it."),
+    dict(id="battle", title="The great battle and Constantinople", seqs=(20, 29),
+         intro="Muslim 2897 gives this order itself, ending with the Dajjal coming out in al-Sham."),
+    dict(id="dajjal", title="The Dajjal's forty days", seqs=(30, 32),
+         intro="From al-Nawwas ibn Sam'an's narration (Muslim 2937a), the spine of this timeline."),
+    dict(id="isa", title="'Isa ibn Maryam descends", seqs=(33, 38), intro=""),
+    dict(id="yajuj", title="Ya'juj and Ma'juj", seqs=(39, 43), intro=""),
+    dict(id="end", title="The years after, the wind, and the Hour", seqs=(44, 49), intro=""),
 ]
 
 # ---------------------------------------------------------------- events
@@ -202,7 +220,7 @@ E = [
        [x("muslim-2882a", "يعوذ عائذ بالبيت فيبعث إليه بعث فإذا كانوا ببيداء من الأرض خسف بهم",
           "a seeker of refuge would seek refuge in the Sacred House and an army would be sent to him (in order to kill him) and when it would enter a plain ground, it would be made to sink."),
         x("muslim-2882a", "هي بيداء المدينة", "This plain, ground means the plain ground of Medina")],
-       notes=["The text does not name the one who seeks refuge. Linking him to the Mahdi rests on Abu Dawud 4286, graded da'if (phase 5)."]),
+       notes=["The text does not name the one who seeks refuge. Linking him to the Mahdi rests on Abu Dawud 4286, graded da'if."]),
 
     # --- the great battle (Muslim 2897)
     ev("rum-land", 20, "foretold", "beside", "Al-Rum land at al-A'maq or Dabiq; an army comes from Medina", ["rum", "believers"], ["amaq-dabiq", "medina"],
@@ -250,7 +268,7 @@ E = [
        [x("muslim-2937a", "إذ بعث الله المسيح ابن مريم فينزل عند المنارة البيضاء شرقي دمشق بين مهرودتين واضعا كفيه على أجنحة ملكين",
           "Allah would send Jesus, son of Mary, and he will descend at the white minaret in the eastern side of Damascus wearing two garments lightly dyed with saffron and placing his hands on the wings of two Angels.")],
        relations=[after("dajjal-trials", "stated", "muslim-2937a")]),
-    ev("prayer-commander", 34, "foretold", "spine", "Their commander asks 'Isa to lead the prayer; he declines", ["isa", "mahdi", "believers"], [],
+    ev("prayer-commander", 34, "foretold", "spine", "The Mahdi asks 'Isa to lead the prayer; he declines", ["isa", "mahdi", "believers"], [],
        [x("muslim-156", "لا تزال طائفة من أمتي يقاتلون على الحق ظاهرين إلى يوم القيامة",
           "A section of my people will not cease fighting for the Truth and will prevail till the Day of Resurrection."),
         x("muslim-156", "فينزل عيسى ابن مريم صلى الله عليه وسلم فيقول أميرهم تعال صل لنا فيقول لا إن بعضكم على بعض أمراء تكرمة الله هذه الأمة",
@@ -258,7 +276,7 @@ E = [
         x("muslim-155d", "كيف أنتم إذا نزل ابن مريم فيكم وإمامكم منكم",
           "What will be your state when the son of Mary descends amongst you and there will be an Imam amongst you?")],
        relations=[same("isa-descends", "scholars")], accounts="who-leads-prayer",
-       notes=["The Arabic says «أميرهم», their commander. Labelled the Mahdi (decision 3)."]),
+       notes=["The Arabic says «أميرهم», their commander; the name Mahdi comes from other narrations and the scholars."]),
     ev("isa-leads-them", 35, "foretold", "beside", "In al-Sham, at prayer time, 'Isa descends and leads them", ["isa", "believers", "dajjal"], ["sham"],
        [x("muslim-2897", "إذ أقيمت الصلاة فينزل عيسى ابن مريم فأمهم",
           "the time of prayer shall come and then Jesus (peace be upon him) son of Mary would descend and would lead them."),
