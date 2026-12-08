@@ -2,6 +2,7 @@
 // No dates, no countdown: order is shown only as the texts give it, with each link labelled.
 import { EVENTS_DATA as D } from "./events-data.js";
 import { TEXTS } from "./texts.js";
+import { createMap } from "./eventsmap.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -155,6 +156,71 @@ function render() {
   $("#timeline").innerHTML = html || `<p class="muted">No events match these filters.</p>`;
   const total = D.events.length;
   $("#filter-count").textContent = shown === total ? `${total} events` : `Showing ${shown} of ${total} events`;
+  afterRender();
+}
+
+// ------------------------------------------------------------------ map wiring
+let map = null;
+let cards = [];
+let ticking = false;
+// The active event is the card that crosses a reading line about a third of the way down the screen.
+function pickActive() {
+  ticking = false;
+  if (!map || !cards.length) return;
+  const mapBand = matchMedia("(max-width: 980px)").matches ? ($(".ev-map")?.getBoundingClientRect().bottom || 0) : 0;
+  const line = mapBand + (innerHeight - mapBand) * 0.3;
+  let best = null;
+  for (const c of cards) {
+    const r = c.getBoundingClientRect();
+    if (r.top <= line && r.bottom >= line) { best = c; break; }
+    if (r.top > line) { best = best || c; break; }
+    best = c;
+  }
+  if (best) map.setActive(best.id.slice(3));
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(pickActive); } }, { passive: true });
+function afterRender() {
+  if (!map) return;
+  cards = [...document.querySelectorAll(".ev-card")];
+  map.setVisible(new Set(cards.map((c) => c.id.slice(3))));
+  pickActive();
+}
+
+function pickPlace(id) {
+  const p = D.places.find((x) => x.id === id);
+  const evs = D.events.filter((e) => (e.places.includes(id) || e.route_from === id) && document.getElementById(`ev-${e.id}`));
+  const box = $("#emap-pick");
+  box.innerHTML = `<button type="button" class="emap-pick-close" aria-label="Close">×</button>
+    <h3>${title(p.name_en)} <span class="place-ar" lang="ar" dir="rtl">${esc(p.name_ar)}</span></h3>
+    <p class="muted small">${esc(p.locator)}</p>
+    ${(p.notes || []).map((n) => `<p class="small">${esc(n)}</p>`).join("")}
+    <ul>${evs.map((e) => `<li><a href="#ev-${esc(e.id)}">${title(e.title_en)}</a></li>`).join("") || "<li class=muted>No event shown with the current filters.</li>"}</ul>`;
+  box.hidden = false;
+}
+
+async function initMap() {
+  try {
+    map = await createMap($("#emap"), D, { onPick: pickPlace });
+  } catch (err) {
+    $("#emap").innerHTML = `<p class="muted small">The map could not be loaded.</p>`;
+    console.warn(err);
+    return;
+  }
+  afterRender();
+  document.addEventListener("pointerover", (ev) => {
+    const c = ev.target.closest(".ev-card");
+    if (c && ev.pointerType === "mouse") map.setActive(c.id.slice(3));
+  });
+  $("#emap-all").addEventListener("click", () => map.showAll());
+  $("#emap-collapse").addEventListener("click", (ev) => {
+    const aside = $(".ev-map");
+    const collapsed = aside.classList.toggle("is-collapsed");
+    ev.currentTarget.setAttribute("aria-expanded", String(!collapsed));
+    ev.currentTarget.textContent = collapsed ? "Show map" : "Hide map";
+  });
+  $("#emap-pick").addEventListener("click", (ev) => {
+    if (ev.target.closest(".emap-pick-close") || ev.target.closest("a")) $("#emap-pick").hidden = true;
+  });
 }
 
 function renderFilters() {
@@ -204,6 +270,7 @@ $("#show-weak").addEventListener("change", (ev) => { state.showWeak = ev.target.
 renderAyah();
 renderFilters();
 render();
+initMap();
 // A link to a hidden weak event (e.g. #ev-isa-burial) turns weaker narrations on.
 if (location.hash.startsWith("#ev-") && !$(location.hash)) {
   $("#show-weak").checked = state.showWeak = true;

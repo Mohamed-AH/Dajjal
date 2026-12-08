@@ -82,7 +82,21 @@
       <p id="filter-count" class="muted small" aria-live="polite"></p>
     </section>
 
-    <div id="timeline" class="timeline"></div>
+    <div class="ev-layout">
+      <div id="timeline" class="timeline"></div>
+      <aside class="ev-map" aria-label="Map of the places named in the narrations">
+        <div class="emap-frame">
+          <div class="emap-head">
+            <p class="emap-caption" aria-live="polite"></p>
+            <button type="button" class="chip emap-all" id="emap-all">Whole map</button>
+            <button type="button" class="chip emap-collapse" id="emap-collapse" aria-expanded="true">Hide map</button>
+          </div>
+          <div id="emap" class="emap"></div>
+          <div id="emap-pick" class="emap-pick" hidden></div>
+          <p class="emap-legend"><span><b class="lg-dot">●</b> town</span> <span><b class="lg-area">◌</b> area</span> <span><b class="lg-cand">⁂</b> two candidates</span> <span><b class="lg-route">⤳</b> order of movement in the narration, not a path</span> <span class="muted">No borders are drawn. Relief: SRTM via AWS Terrain Tiles.</span></p>
+        </div>
+      </aside>
+    </div>
 
     <aside class="note ev-not">
       <span class="kicker">What this page does not do</span>

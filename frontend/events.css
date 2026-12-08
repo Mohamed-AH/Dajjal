@@ -122,3 +122,68 @@
 .full-pair .full-en { margin: 0; grid-column: 1; grid-row: 1; }
 @media (max-width: 760px) { .full-pair { grid-template-columns: 1fr; } .full-pair .full-ar, .full-pair .full-en { grid-column: 1; grid-row: auto; } }
 .salawat { font-family: var(--naskh); font-size: .85em; }
+
+/* ---------- map + timeline layout ---------- */
+.ev-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 44%); gap: 28px; align-items: start; }
+.ev-map { position: sticky; top: 64px; }
+.emap-frame { display: flex; flex-direction: column; height: calc(100vh - 84px); min-height: 420px;
+  border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); overflow: hidden; }
+.emap-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+.emap-caption { margin: 0; flex: 1; min-width: 0; font: 400 1rem/1.25 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emap-head .chip { font-size: .78rem; padding: 3px 10px; white-space: nowrap; }
+.emap-collapse { display: none; }
+.emap { position: relative; flex: 1; min-height: 0; }
+.emap-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; --k: 1; }
+.emap-legend { margin: 0; padding: 6px 10px; font-size: .74rem; color: var(--ink-2); border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.lg-dot { color: var(--madder); } .lg-area, .lg-cand { color: var(--ochre); } .lg-route { color: var(--madder); }
+
+.emap-region-label { font: 600 calc(13px / var(--k)) var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  fill: var(--ink-2); opacity: .55; text-anchor: middle; pointer-events: none; }
+.emap-region-label.emap-ar { font-family: var(--naskh); letter-spacing: 0; font-size: calc(15px / var(--k)); text-transform: none; }
+.emap-sea-label { font: italic 400 calc(12px / var(--k)) var(--display); fill: var(--brine); opacity: .7; text-anchor: middle; pointer-events: none; }
+
+.emap-place { cursor: pointer; color: var(--madder); transition: opacity .3s var(--ease); }
+.emap-place.is-unused { opacity: .25; }
+.has-active .emap-place:not(.is-active) { opacity: .4; }
+.has-active .emap-place.is-unused:not(.is-active) { opacity: .12; }
+.emap-dot { r: calc(4.5px / var(--k)); fill: var(--madder); stroke: var(--paper); stroke-width: calc(1.5px / var(--k)); }
+.emap-area { fill: color-mix(in srgb, var(--ochre) 16%, transparent); stroke: var(--ochre); stroke-width: calc(1.2px / var(--k)); stroke-dasharray: calc(4px / var(--k)) calc(3px / var(--k)); }
+.emap-area-min { r: calc(3px / var(--k)); fill: var(--ochre); }
+.emap-region { color: var(--ochre); }
+.emap-cand { r: calc(5px / var(--k)); fill: var(--paper); stroke: var(--ochre); stroke-width: calc(1.8px / var(--k)); }
+.emap-cand-line { stroke: var(--ochre); stroke-width: calc(1.2px / var(--k)); stroke-dasharray: calc(2px / var(--k)) calc(4px / var(--k)); }
+.emap-label { font: 600 calc(12px / var(--k)) var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper);
+  stroke-width: calc(3px / var(--k)); stroke-linejoin: round; transform: translate(calc(8px / var(--k)), calc(4px / var(--k))); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.emap-label-cand { font-weight: 500; }
+.emap-place.is-active .emap-label, .emap-svg.is-zoomed .emap-place:not(.is-unused) .emap-label, .emap-place:hover .emap-label, .emap-place:focus .emap-label { opacity: 1; }
+.emap-place.is-active .emap-dot { r: calc(7px / var(--k)); }
+.emap-place.is-active .emap-cand { r: calc(7px / var(--k)); fill: var(--ochre-bg); }
+.emap-place.is-active .emap-area { fill: color-mix(in srgb, var(--madder) 18%, transparent); stroke: var(--madder); }
+.emap-place.is-active .emap-region { color: var(--madder); }
+.emap-place:focus { outline: none; }
+.emap-place:focus-visible .emap-label { text-decoration: underline; }
+
+.emap-route path { fill: none; stroke: var(--madder); stroke-width: calc(2px / var(--k)); stroke-linecap: round;
+  stroke-dasharray: 2 2; opacity: 0; transition: opacity .3s; }
+.emap-route.is-active path { opacity: .9; animation: route-draw 1.2s var(--ease) both; }
+@keyframes route-draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.emap-arrowhead { fill: var(--madder); }
+
+.emap-pick { position: absolute; left: 10px; right: 10px; bottom: 44px; max-height: 50%; overflow: auto; padding: 10px 12px;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.15); font-size: .9rem; }
+.ev-map .emap-frame { position: relative; }
+.emap-pick h3 { font: 400 1.15rem var(--display); margin-right: 24px; }
+.emap-pick ul { margin: 6px 0 0; padding-left: 18px; }
+.emap-pick-close { position: absolute; top: 4px; right: 8px; font-size: 1.3rem; background: none; border: 0; color: var(--ink-2); cursor: pointer; }
+
+@media (max-width: 980px) {
+  .ev-layout { grid-template-columns: 1fr; gap: 16px; }
+  .ev-map { order: -1; top: 0; z-index: 6; margin: 0 -16px; }
+  .emap-frame { height: 34vh; min-height: 220px; border-radius: 0; border-left: 0; border-right: 0; }
+  .emap-collapse { display: inline-block; }
+  .ev-map.is-collapsed .emap-frame { height: auto; min-height: 0; }
+  .ev-map.is-collapsed .emap, .ev-map.is-collapsed .emap-legend, .ev-map.is-collapsed .emap-all { display: none; }
+  .emap-legend { display: none; }
+  .ev-card { scroll-margin-top: calc(34vh + 20px); }
+}
+.ev-layout > * { min-width: 0; }
