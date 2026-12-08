@@ -30,10 +30,10 @@ const PLACE = {
   tabariyya: {
     today:
       "Lake Tabariyya is the Sea of Galilee (Lake Kinneret), the region's largest freshwater lake, fed mainly by the " +
-      "Jordan River. The Upper (−208.8 m) and Lower (−213.0 m) Red Lines are operating limits set by the Israel Water " +
-      "Authority. The lowest month on record here is November 2018 (−214.66 m); by 2020 the lake was back near the Upper Red Line.",
+      "Jordan River. The Upper (−208.8 m) and Lower (−213.0 m) Red Lines are operating limits set by the Water " +
+      "Authority of the Jewish state. The lowest month on record here is November 2018 (−214.66 m); by 2020 the lake was back near the Upper Red Line.",
     scholars: [
-      { en: "In Muslim 2937a the Prophet ﷺ himself describes the lake being drunk dry, by Gog and Magog, after the Dajjal is killed. See “How close are we?”.", who: "Sahih Muslim 2937a" },
+      { en: "In Muslim 2937a the Prophet ﷺ himself describes the lake being drunk dry by Ya'juj and Ma'juj (Gog and Magog), after the Dajjal is killed. See “How close are we?”.", who: "Sahih Muslim 2937a" },
     ],
   },
   zughar: {
@@ -277,7 +277,7 @@ function renderCards(data) {
         <dl class="qa">
           <div class="qa-row qa-q"><dt>Asked</dt><dd>“${esc(d.q_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.q_ar)}</span></dd></div>
           <div class="qa-row"><dt>Then</dt><dd>“${esc(d.a_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.a_ar)}</span></dd></div>
-          <div class="qa-row qa-f"><dt>Foretold</dt><dd>${d.f_en ? `“${esc(d.f_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.f_ar)}</span>` : `<span class="muted">No forecast is stated for the spring; only the question is asked.</span>`}</dd></div>
+          <div class="qa-row qa-f"><dt>He said</dt><dd>${d.f_en ? `“${esc(d.f_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.f_ar)}</span>` : `<span class="muted">No forecast is stated for the spring; only the question is asked.</span>`}</dd></div>
           <div class="qa-row qa-today"><dt>Today</dt><dd><strong>${esc(TODAY_ANSWER[s.id]?.[code] || "Awaiting the first reading.")}</strong></dd></div>
         </dl>
         <div class="status-row">
@@ -426,11 +426,11 @@ function renderTexts() {
   $("#affirm").innerHTML = `<span class="kicker">The Prophet ﷺ on Tamim's account</span>${quotePair(TEXTS.affirm.en, TEXTS.affirm.ar, "Sahih Muslim 2942a")}`;
   $("#full-en").textContent = TEXTS.full.en;
   $("#full-ar").textContent = TEXTS.full.ar;
-  $("#ayah").innerHTML = `<p class="ayah-ar" lang="ar" dir="rtl">${esc(TEXTS.q7_187.ar)}</p><blockquote>${esc(TEXTS.q7_187.en)}<footer>al-A'raf 7:187 · Sahih International</footer></blockquote><p class="ayah-note">Knowledge of the Hour is with Allah alone. These meters predict nothing. They show, as honestly as public data allows, how the three places the Dajjal asked about are doing today, so that the narration is known and remembered.</p>`;
+  $("#ayah").innerHTML = `<p class="ayah-intro">Allah, Exalted is He, says:</p><p class="ayah-ar" lang="ar" dir="rtl">${esc(TEXTS.q7_187.ar)}</p><blockquote>${esc(TEXTS.q7_187.en)}<footer>al-A'raf 7:187 · Sahih International</footer></blockquote><p class="ayah-note">Knowledge of the Hour is with Allah alone. These meters predict nothing. They show, as honestly as public data allows, how the three places the Dajjal asked about are doing today, so that the narration is known and remembered.</p>`;
   $("#m2937").innerHTML = quotePair(TEXTS.m2937.en, TEXTS.m2937.ar, "Sahih Muslim 2937a");
   $("#taught").innerHTML = [
-    { t: "Seek refuge in every prayer", q: TEXTS.m588, c: "Sahih Muslim 588a · Abu Huraira" },
-    { t: "Memorise the opening of al-Kahf", q: TEXTS.m809, c: "Sahih Muslim 809a · Abu al-Darda'" },
+    { t: "Seek refuge in every prayer", q: TEXTS.m588, c: "Sahih Muslim 588a · from Abu Hurayrah (may Allah be pleased with him)" },
+    { t: "Memorise the opening of al-Kahf", q: TEXTS.m809, c: "Sahih Muslim 809a · from Abu al-Darda' (may Allah be pleased with him)" },
   ].map((x) => `<figure class="taught-card"><h3>${esc(x.t)}</h3>${quotePair(x.q.en, x.q.ar, x.c)}</figure>`).join("");
 }
 

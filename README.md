@@ -7,7 +7,7 @@ All quoted texts are generated verbatim from published sources by `tools/build_t
 | Site | Modern location | Coordinates | What we track |
 |---|---|---|---|
 | Date-palms of Baysan (نخل بيسان) | Beit She'an Valley | 32.50° N, 35.50° E | Orchard NDVI (vegetation health) |
-| Lake of Tabariyya (بحيرة طبرية) | Sea of Galilee / Lake Kinneret | 32.82° N, 35.58° E | Water level (m below sea level) vs red lines |
+| Lake of Tabariyya (بحيرة الطبرية) | Sea of Galilee / Lake Kinneret | 32.82° N, 35.58° E | Water level (m below sea level) vs red lines |
 | Spring of Zughar (عين زغر) | Ghor al-Safi, Jordan | 31.04° N, 35.48° E | NDWI (water) and NDVI (irrigated farmland) |
 
 ## Stack

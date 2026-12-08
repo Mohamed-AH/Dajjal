@@ -5,7 +5,7 @@ Writes ../data/status.json, which the frontend reads. Each site tries its
 sources in order and falls back to the last good value stored in
 ../data/baseline.json, so the output is always complete:
 
-  Tabariyya  data.gov.il (Israel Water Authority)  -> cached baseline
+  Tabariyya  data.gov.il (Water Authority of the Jewish state)  -> cached baseline
   Baysan     Sentinel-2 via Copernicus (needs key) -> NASA MODIS via ORNL -> cached baseline
   Zughar     Sentinel-2 via Copernicus (needs key) -> NASA MODIS via ORNL -> cached baseline
 
@@ -100,7 +100,7 @@ SITES = {
     },
     "tabariyya": {
         "name_en": "Lake of Tabariyya",
-        "name_ar": "بحيرة طبرية",
+        "name_ar": "بحيرة الطبرية",
         "modern_location": "Sea of Galilee (Lake Kinneret)",
         "lat": 32.82, "lon": 35.58,
         "hadith": "Inform me about the lake of Tabariyya... Is there water in it?",
@@ -292,7 +292,7 @@ def read_monthly_csv() -> list[dict]:
 
 def write_monthly_csv(monthly: list[dict]) -> None:
     with KINNERET_MONTHLY_PATH.open("w", newline="") as f:
-        f.write("# Lake Kinneret monthly water level (m, negative = below sea level). Source: Israel Water Authority via data.gov.il.\n")
+        f.write("# Lake Kinneret monthly water level (m, negative = below sea level). Source: Water Authority of the Jewish state via data.gov.il.\n")
         w = csv.DictWriter(f, fieldnames=["month", "mean_m", "min_m", "max_m"])
         w.writeheader()
         w.writerows(monthly)
@@ -316,7 +316,7 @@ def merge_yearly(old: list[dict], new: list[dict]) -> list[dict]:
 def write_yearly_csv(yearly: list[dict]) -> None:
     with KINNERET_YEARLY_PATH.open("w", newline="") as f:
         f.write("# Lake Kinneret yearly high/low water level, metres below sea level (negative = below sea level).\n")
-        f.write("# Source: Israel Water Authority via data.gov.il. Updated by fetcher/fetch_status.py.\n")
+        f.write("# Source: Water Authority of the Jewish state via data.gov.il. Updated by fetcher/fetch_status.py.\n")
         w = csv.DictWriter(f, fieldnames=["year", "highest_m", "lowest_m"])
         w.writeheader()
         w.writerows(yearly)
@@ -375,9 +375,9 @@ def build_tabariyya(baseline: dict, offline: bool, now: datetime) -> tuple[dict,
         yearly = merge_yearly(read_yearly_csv(), yearly_from_daily(live))
         write_monthly_csv(monthly)
         write_yearly_csv(yearly)
-        baseline["tabariyya"] = {"level_m": level, "date": iso(d), "source": "Israel Water Authority (data.gov.il)",
+        baseline["tabariyya"] = {"level_m": level, "date": iso(d), "source": "Water Authority of the Jewish state (data.gov.il)",
                                  "verified_at": iso(now)}
-        source, is_live, verified = "Israel Water Authority (data.gov.il)", True, iso(now)
+        source, is_live, verified = "Water Authority of the Jewish state (data.gov.il)", True, iso(now)
     else:
         b = baseline.get("tabariyya") or {}
         if b.get("level_m") is None:
