@@ -94,7 +94,7 @@ SITES = {
         "name_en": "Date-Palm Trees of Baysan",
         "name_ar": "نخل بيسان",
         "modern_location": "Beit She'an Valley (Jordan Rift Valley)",
-        "lat": 32.50, "lon": 35.50,
+        "lat": 32.50, "lon": 35.50, "zoom": 14,
         "bbox": [35.47, 32.47, 35.53, 32.53],
         "hadith": "Tell me about the date-palm trees of Baisan... I ask you whether these trees bear fruit or not.",
     },
@@ -102,14 +102,14 @@ SITES = {
         "name_en": "Lake of Tabariyya",
         "name_ar": "بحيرة الطبرية",
         "modern_location": "Sea of Galilee (Lake Kinneret)",
-        "lat": 32.82, "lon": 35.58,
+        "lat": 32.82, "lon": 35.58, "zoom": 12,
         "hadith": "Inform me about the lake of Tabariyya... Is there water in it?",
     },
     "zughar": {
         "name_en": "Spring of Zughar",
         "name_ar": "عين زغر",
         "modern_location": "Zoara / Ghor al-Safi (southeastern Dead Sea basin, Jordan)",
-        "lat": 31.04, "lon": 35.48,
+        "lat": 31.04, "lon": 35.48, "zoom": 14,
         # Ghor al-Safi farm belt, kept east of the Dead Sea evaporation ponds and salt flats.
         "bbox": [35.46, 31.01, 35.51, 31.06],
         "hadith": "Inform me about the spring of Zughar... Is there water in it and does it irrigate (the land)?",
@@ -801,8 +801,10 @@ def site_header(site_id: str) -> dict:
         "modern_location": s["modern_location"],
         "coordinates": {"lat": s["lat"], "lon": s["lon"]},
         "map_links": {
-            "openstreetmap": f"https://www.openstreetmap.org/?mlat={s['lat']}&mlon={s['lon']}#map=12/{s['lat']}/{s['lon']}",
-            "google_maps": f"https://www.google.com/maps?q={s['lat']},{s['lon']}",
+            "openstreetmap": f"https://www.openstreetmap.org/?mlat={s['lat']}&mlon={s['lon']}#map={s['zoom']}/{s['lat']}/{s['lon']}",
+            # Centre a satellite view on the watched area with no pin. A "?q=" pin snaps to the
+            # nearest named place (for Baysan, the national park ruins), which is not what we watch.
+            "google_maps": f"https://www.google.com/maps/@{s['lat']},{s['lon']},{s['zoom']}z/data=!3m1!1e3",
         },
         "hadith_excerpt": s["hadith"],
     }
