@@ -190,3 +190,32 @@
 .emap-l-region span { display: block; font: 400 .9rem/1.2 var(--naskh); letter-spacing: 0; text-transform: none; }
 .emap-l-sea { font: italic 400 .78rem var(--display); color: var(--brine); }
 .emap-l-sea.is-on { opacity: .8; }
+
+/* ---------- links to the theme pages, and the live lake reading ---------- */
+.ev-page-link { margin: 12px 0 0; font-size: .9rem; }
+.ev-page-link a { color: var(--brine); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.live-reading { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--lake, var(--brine)); background: var(--brine-soft); border-radius: 0 4px 4px 0; }
+.live-reading p { margin: 0 0 4px; }
+.live-reading p:last-child { margin: 0; }
+.live-value strong { font: 400 1.25rem var(--display); }
+
+/* ---------- the Mahdi page ---------- */
+.mahdi-page main { gap: 34px; }
+.m-words { padding-top: 6px; }
+.m-table-wrap { overflow-x: auto; }
+.m-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.m-table th, .m-table td { text-align: start; vertical-align: baseline; padding: 9px 10px; border-bottom: 1px solid var(--rule-soft); }
+.m-table thead th { font: 500 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.m-table tbody th { font-weight: 500; white-space: nowrap; }
+.m-ar { font: 1.12rem/1.7 var(--naskh); color: var(--brine); }
+.m-en { display: block; color: var(--ink-2); font-size: .86rem; }
+.m-yes { color: var(--palm); font-weight: 600; }
+.m-section .section-intro { color: var(--ink); max-width: 76ch; }
+.m-card::before { display: none; }
+.m-card .quote:first-child { margin-top: 0; }
+@media (max-width: 720px) {
+  .m-table thead { display: none; }
+  .m-table, .m-table tbody, .m-table tr, .m-table th, .m-table td { display: block; }
+  .m-table tr { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .m-table th, .m-table td { border: 0; padding: 3px 0; }
+}
