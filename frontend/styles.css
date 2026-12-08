@@ -508,3 +508,12 @@ a.dlg-tag { color: var(--madder); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition: none !important; }
 }
+
+/* ---------- site navigation (shared by every page) ---------- */
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-top: 1rem; padding-bottom: .2rem; font-size: .9rem; }
+.nav-brand { font-family: var(--display); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.nav-links { display: flex; gap: .3rem; flex-wrap: wrap; }
+.nav-links a { color: var(--ink-2); text-decoration: none; padding: .25rem .7rem; border-radius: 999px; border: 1px solid transparent; }
+.nav-links a:hover { color: var(--ink); border-color: var(--rule); }
+.nav-links a[aria-current="page"] { color: var(--ink); background: var(--paper); border-color: var(--rule); }

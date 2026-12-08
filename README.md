@@ -14,8 +14,8 @@ All quoted texts are generated verbatim from published sources by `tools/build_t
 
 - **Fetcher:** Python (`fetcher/fetch_status.py`), run daily by GitHub Actions. Writes `data/status.json`.
 - **Daily trigger:** a small Cloudflare Worker (`cron/`) starts the GitHub Action at 04:30 UTC, with GitHub's own schedule as a backup. See [cron/README.md](cron/README.md).
-- **Frontend:** Static HTML + Three.js (`frontend/`), reads `status.json`.
-- **Hosting:** Cloudflare Pages, deploying from this repo on every push.
+- **Frontend:** Static HTML + Three.js (`frontend/`). Home is the events timeline (`index.html`, data from `tools/build_events.py`); The Three Questions is `three-questions.html` and reads `status.json`.
+- **Hosting:** the `dajjal` Cloudflare Worker serves `frontend/` as static assets, deployed by Workers Builds on every push. Its settings are pinned in the root `wrangler.jsonc`.
 
 ## Layout
 
@@ -25,7 +25,8 @@ frontend/  Three.js dashboard (step 3), see frontend/README.md
 cron/      Cloudflare cron Worker that starts the daily fetch, see cron/README.md
 tools/     one-off scripts that build the vendored terrain grid and Three.js bundle
 data/      status.json + cached baselines used as fallback
-docs/      data-sources.md: where the data comes from and which keys you need
+data/events/  events map content (narrations, places, actors, events), built by tools/build_events.py
+docs/      data-sources.md (data sources and keys); events-review.html (printable check of the events data)
 ```
 
 ## Setup
