@@ -1,0 +1,13 @@
+// The site Worker ("dajjal"): serves frontend/ as static assets.
+// Cloudflare Workers Builds runs `npx wrangler deploy` from the repository root. Without this file
+// wrangler had to guess the project settings on every build ("autoconfig"); this pins them.
+// The daily-fetch Worker is separate: see cron/wrangler.jsonc.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dajjal",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./frontend"
+  },
+  "observability": { "enabled": true }
+}
