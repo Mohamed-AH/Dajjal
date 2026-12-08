@@ -31,7 +31,7 @@ const PLACE = {
     today:
       "Lake Tabariyya is the Sea of Galilee (Lake Kinneret), the region's largest freshwater lake, fed mainly by the " +
       "Jordan River. The Upper (−208.8 m) and Lower (−213.0 m) Red Lines are operating limits set by the Water " +
-      "Authority of the Jewish state. The lowest month on record here is November 2018 (−214.66 m); by 2020 the lake was back near the Upper Red Line.",
+      "Authority of the Jewish state.",
     scholars: [
       { en: "In Muslim 2937a the Prophet ﷺ himself describes the lake being drunk dry by Ya'juj and Ma'juj (Gog and Magog), after the Dajjal is killed. See “How close are we?”.", who: "Sahih Muslim 2937a" },
     ],
@@ -58,11 +58,8 @@ const statusCode = (s) => s.status?.code || LEVEL_TO_CODE[s.status?.level] || "u
 const statusLabel = (s) => STATUS_TEXT[s.id]?.[statusCode(s)] || s.status?.label || "Awaiting first reading";
 const codeLevel = (code) => ({ normal: "green", strained: "amber", foretold: "foretold" }[code] || "unknown");
 
-const TODAY_ANSWER = {
-  baysan: { normal: "Yes, they bear fruit.", strained: "Yes, they still bear fruit, under strain this season.", foretold: "No fruit-bearing groves seen for a full year." },
-  tabariyya: { normal: "Yes, there is abundant water.", strained: "Yes, water remains, below the Lower Red Line.", foretold: "The gauge shows the water gone." },
-  zughar: { normal: "Yes, its people farm with its water.", strained: "Yes, its farms are irrigated, though less than usual.", foretold: "No irrigated farmland seen for a full year." },
-};
+// The short answer to the Dajjal's question; the status pill beside it carries the detail.
+const TODAY_ANSWER = { normal: "Yes.", strained: "Yes.", foretold: "No.", unknown: "Awaiting the first reading." };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -205,16 +202,15 @@ function metricBlock(site) {
       <div class="gauge" aria-label="Fill between red lines: ${fmt(pct, 0)} percent">
         <div class="gauge-track"><div class="gauge-fill" style="width:${pct}%"></div></div>
         <div class="gauge-scale"><span>Lower −213.0 m</span><span>${fmt(pct, 0)}% of band</span><span>Upper −208.8 m</span></div>
-      </div>
-      <div class="metric-detail">Lowest month on record here: ${fmt(site.thresholds?.record_low_m ?? -214.66)} m (November 2018).</div>`;
+      </div>`;
   } else if (site.id === "baysan" && m.value != null) {
     detail = m.seasonal_baseline != null
       ? `Usual for this month ${fmt(m.seasonal_baseline)} (${m.vs_baseline_pct >= 0 ? "+" : ""}${fmt(m.vs_baseline_pct, 1)}%). Under strain below ${fmt(m.strained_below ?? m.seasonal_baseline * 0.8)}.`
       : `Under strain below ${fmt(m.threshold ?? 0.35)} until a seasonal baseline exists.`;
   } else if (site.id === "zughar" && m.value != null) {
-    const parts = [`${fmt(m.irrigated_pct, 1)}% of farmland irrigated`];
-    if (m.seasonal_baseline_pct != null) parts.push(`usual ${fmt(m.seasonal_baseline_pct, 1)}% this month`);
-    detail = parts.join(", ") + ".";
+    detail = m.seasonal_baseline_pct != null
+      ? `Share of farmland irrigated. Usual for this month ${fmt(m.seasonal_baseline_pct, 1)}%.`
+      : "Share of farmland irrigated.";
     const sub = [];
     if (m.ndvi != null) sub.push(`NDVI ${fmt(m.ndvi)}`);
     if (m.ndwi != null) sub.push(`NDWI ${fmt(m.ndwi)}`);
@@ -276,16 +272,13 @@ function renderCards(data) {
         </div>
         <dl class="qa">
           <div class="qa-row qa-q"><dt>Asked</dt><dd>“${esc(d.q_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.q_ar)}</span></dd></div>
-          <div class="qa-row"><dt>Then</dt><dd>“${esc(d.a_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.a_ar)}</span></dd></div>
-          <div class="qa-row qa-f"><dt>He said</dt><dd>${d.f_en ? `“${esc(d.f_en)}”<span class="ar-line" lang="ar" dir="rtl">${esc(d.f_ar)}</span>` : `<span class="muted">No forecast is stated for the spring; only the question is asked.</span>`}</dd></div>
-          <div class="qa-row qa-today"><dt>Today</dt><dd><strong>${esc(TODAY_ANSWER[s.id]?.[code] || "Awaiting the first reading.")}</strong></dd></div>
+          <div class="qa-row"><dt>Then</dt><dd>“${esc(d.a_en)}”</dd></div>
+          <div class="qa-row qa-f"><dt>He said</dt><dd>${d.f_en ? `“${esc(d.f_en)}”` : `<span class="muted">No forecast is stated for the spring; only the question is asked.</span>`}</dd></div>
+          <div class="qa-row qa-today"><dt>Today</dt><dd class="status-row"><strong>${esc(TODAY_ANSWER[code] || TODAY_ANSWER.unknown)}</strong>
+            <span class="pill pill-${lvl}">${statusIcon(lvl)}${esc(statusLabel(s))}</span>
+            ${badge}</dd></div>
         </dl>
-        <div class="status-row">
-          <span class="pill pill-${lvl}">${statusIcon(lvl)}${esc(statusLabel(s))}</span>
-          ${badge}
-        </div>
         ${metricBlock(s)}
-        ${meterHtml(s, data, { compact: true })}
         <div class="coords">
           <span class="place">${esc(s.modern_location)}</span>
           ${fmt(lat)}° N &nbsp;${fmt(lon)}° E
@@ -419,14 +412,14 @@ function renderTexts() {
           <div class="dlg-line"><span class="who">He asked</span><span class="en">“${esc(d.q_en)}”</span><span class="ar" lang="ar" dir="rtl">${esc(d.q_ar)}</span></div>
           <div class="dlg-line"><span class="who">They said</span><span class="en">“${esc(d.a_en)}”</span><span class="ar" lang="ar" dir="rtl">${esc(d.a_ar)}</span></div>
           ${d.f_en ? `<div class="dlg-line"><span class="who">He said</span><span class="en">“${esc(d.f_en)}”</span><span class="ar" lang="ar" dir="rtl">${esc(d.f_ar)}</span></div>` : ""}
-          ${d.id === "prophet" ? `<p class="dlg-tag">Fulfilled in the Prophet's ﷺ lifetime: settled history, not tracked.</p>` : `<a class="dlg-tag" href="#card-${d.id}">See today's answer ↓</a>`}
+          ${d.id === "prophet" ? "" : `<a class="dlg-tag" href="#card-${d.id}">See today's answer ↓</a>`}
         </div>
       </div>`)
     .join("");
   $("#affirm").innerHTML = `<span class="kicker">The Prophet ﷺ on Tamim's account</span>${quotePair(TEXTS.affirm.en, TEXTS.affirm.ar, "Sahih Muslim 2942a")}`;
   $("#full-en").textContent = TEXTS.full.en;
   $("#full-ar").textContent = TEXTS.full.ar;
-  $("#ayah").innerHTML = `<p class="ayah-intro">Allah, Exalted is He, says:</p><p class="ayah-ar" lang="ar" dir="rtl">${esc(TEXTS.q7_187.ar)}</p><blockquote>${esc(TEXTS.q7_187.en)}<footer>al-A'raf 7:187 · Sahih International</footer></blockquote><p class="ayah-note">Knowledge of the Hour is with Allah alone. These meters predict nothing. They show, as honestly as public data allows, how the three places the Dajjal asked about are doing today, so that the narration is known and remembered.</p>`;
+  $("#ayah").innerHTML = `<p class="ayah-intro">Allah, Exalted is He, says:</p><p class="ayah-ar" lang="ar" dir="rtl">${esc(TEXTS.q7_187.ar)}</p><blockquote>${esc(TEXTS.q7_187.en)}<footer>al-A'raf 7:187 · Sahih International</footer></blockquote><p class="ayah-note">The meters below show, as honestly as public data allows, how the three places the Dajjal asked about are doing today, so that the narration is known and remembered.</p>`;
   $("#m2937").innerHTML = quotePair(TEXTS.m2937.en, TEXTS.m2937.ar, "Sahih Muslim 2937a");
   $("#taught").innerHTML = [
     { t: "Seek refuge in every prayer", q: TEXTS.m588, c: "Sahih Muslim 588a · from Abu Hurayrah (may Allah be pleased with him)" },
