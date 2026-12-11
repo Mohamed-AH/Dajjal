@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-10T19:56:08Z",
+  "generated_at": "2026-12-11T21:08:15Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-10T19:56:08Z",
+      "last_verified": "2026-12-11T21:08:15Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -121,13 +121,13 @@
       },
       "metric": {
         "label": "Water level",
-        "value": -213.655,
+        "value": -213.65,
         "unit": "m",
-        "display": "-213.66 m BSL",
+        "display": "-213.65 m BSL",
         "capacity_pct": 0.0,
         "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
-        "to_lower_red_line_m": -0.655,
-        "to_upper_red_line_m": -4.855
+        "to_lower_red_line_m": -0.65,
+        "to_upper_red_line_m": -4.85
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
@@ -139,11 +139,11 @@
           -207.0
         ]
       },
-      "observed_on": "2026-12-09",
+      "observed_on": "2026-12-10",
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-10T19:56:08Z"
+      "last_verified": "2026-12-11T21:08:15Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-10T19:56:08Z",
+      "last_verified": "2026-12-11T21:08:15Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -1319,9 +1319,9 @@
         },
         {
           "month": "2026-12",
-          "mean_m": -213.693,
+          "mean_m": -213.688,
           "min_m": -213.73,
-          "max_m": -213.655
+          "max_m": -213.65
         }
       ],
       "yearly": [
