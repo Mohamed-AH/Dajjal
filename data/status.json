@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-11T21:08:15Z",
+  "generated_at": "2026-12-12T19:54:35Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-11T21:08:15Z",
+      "last_verified": "2026-12-12T19:54:35Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -77,13 +77,13 @@
         {
           "year": 2026,
           "month": 12,
-          "ndvi": 0.285,
-          "ndwi": -0.367,
-          "irrigated_fraction": 0.372,
-          "water_fraction": 0.037
+          "ndvi": 0.29,
+          "ndwi": -0.371,
+          "irrigated_fraction": 0.377,
+          "water_fraction": 0.029
         }
       ],
-      "observed_on": "2026-12-10",
+      "observed_on": "2026-12-12",
       "status": {
         "code": "strained",
         "level": "amber",
@@ -91,10 +91,10 @@
       },
       "metric": {
         "label": "Orchard NDVI",
-        "value": 0.285,
+        "value": 0.29,
         "display": "NDVI 0.29",
         "seasonal_baseline": 0.378,
-        "vs_baseline_pct": -24.6,
+        "vs_baseline_pct": -23.4,
         "threshold": 0.35,
         "strained_below": 0.302,
         "bare_ndvi": 0.15
@@ -143,7 +143,7 @@
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-11T21:08:15Z"
+      "last_verified": "2026-12-12T19:54:35Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-11T21:08:15Z",
+      "last_verified": "2026-12-12T19:54:35Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -213,13 +213,13 @@
         {
           "year": 2026,
           "month": 12,
-          "ndvi": 0.337,
-          "ndwi": -0.381,
-          "irrigated_fraction": 0.509,
-          "water_fraction": 0.005
+          "ndvi": 0.244,
+          "ndwi": -0.34,
+          "irrigated_fraction": 0.317,
+          "water_fraction": 0.013
         }
       ],
-      "observed_on": "2026-11-30",
+      "observed_on": "2026-12-12",
       "status": {
         "code": "normal",
         "level": "green",
@@ -227,13 +227,13 @@
       },
       "metric": {
         "label": "Irrigated farmland",
-        "value": 25.3,
+        "value": 31.7,
         "unit": "%",
-        "display": "25.3% irrigated",
-        "irrigated_pct": 25.3,
+        "display": "31.7% irrigated",
+        "irrigated_pct": 31.7,
         "seasonal_baseline_pct": 33.6,
-        "ndvi": 0.207,
-        "ndwi": -0.301,
+        "ndvi": 0.244,
+        "ndwi": -0.34,
         "water_pct": 1.3,
         "irrigated_ndvi_threshold": 0.3,
         "strained_below_pct": 23.5
