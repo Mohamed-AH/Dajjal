@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-13T19:19:01Z",
+  "generated_at": "2026-12-14T21:18:05Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-13T19:19:01Z",
+      "last_verified": "2026-12-14T21:18:05Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -83,7 +83,7 @@
           "water_fraction": 0.029
         }
       ],
-      "observed_on": "2026-12-12",
+      "observed_on": "2026-11-30",
       "status": {
         "code": "strained",
         "level": "amber",
@@ -91,10 +91,10 @@
       },
       "metric": {
         "label": "Orchard NDVI",
-        "value": 0.29,
-        "display": "NDVI 0.29",
+        "value": 0.239,
+        "display": "NDVI 0.24",
         "seasonal_baseline": 0.378,
-        "vs_baseline_pct": -23.4,
+        "vs_baseline_pct": -36.6,
         "threshold": 0.35,
         "strained_below": 0.302,
         "bare_ndvi": 0.15
@@ -143,7 +143,7 @@
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-13T19:19:01Z"
+      "last_verified": "2026-12-14T21:18:05Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-13T19:19:01Z",
+      "last_verified": "2026-12-14T21:18:05Z",
       "seasonal_comparison": [
         {
           "year": 2021,
