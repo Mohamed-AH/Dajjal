@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-19T10:12:28Z",
+  "generated_at": "2026-12-20T10:16:27Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-19T10:12:28Z",
+      "last_verified": "2026-12-20T10:16:27Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -143,7 +143,7 @@
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-19T10:12:28Z"
+      "last_verified": "2026-12-20T10:16:27Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-19T10:12:28Z",
+      "last_verified": "2026-12-20T10:16:27Z",
       "seasonal_comparison": [
         {
           "year": 2021,
