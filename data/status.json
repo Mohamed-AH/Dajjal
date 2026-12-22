@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-21T12:04:56Z",
+  "generated_at": "2026-12-22T11:51:56Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-21T12:04:56Z",
+      "last_verified": "2026-12-22T11:51:56Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -121,13 +121,13 @@
       },
       "metric": {
         "label": "Water level",
-        "value": -213.65,
+        "value": -213.62,
         "unit": "m",
-        "display": "-213.65 m BSL",
+        "display": "-213.62 m BSL",
         "capacity_pct": 0.0,
         "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
-        "to_lower_red_line_m": -0.65,
-        "to_upper_red_line_m": -4.85
+        "to_lower_red_line_m": -0.62,
+        "to_upper_red_line_m": -4.82
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
@@ -139,11 +139,11 @@
           -207.0
         ]
       },
-      "observed_on": "2026-12-10",
+      "observed_on": "2026-12-21",
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-21T12:04:56Z"
+      "last_verified": "2026-12-22T11:51:56Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-21T12:04:56Z",
+      "last_verified": "2026-12-22T11:51:56Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -1319,9 +1319,9 @@
         },
         {
           "month": "2026-12",
-          "mean_m": -213.688,
+          "mean_m": -213.661,
           "min_m": -213.73,
-          "max_m": -213.65
+          "max_m": -213.615
         }
       ],
       "yearly": [
