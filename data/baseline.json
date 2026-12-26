@@ -1,31 +1,31 @@
 {
   "_note": "Last good reading per site, written by fetcher/fetch_status.py. Used as the cached baseline when a live source fails.",
-  "verified_at": "2026-12-25T11:41:00Z",
+  "verified_at": "2026-12-26T11:08:57Z",
   "tabariyya": {
     "level_m": -213.62,
     "date": "2026-12-24",
     "source": "Water Authority of the Jewish state (data.gov.il)",
-    "verified_at": "2026-12-25T11:41:00Z"
+    "verified_at": "2026-12-26T11:08:57Z"
   },
   "baysan": {
-    "ndvi": 0.332,
-    "ndwi": -0.382,
-    "irrigated_fraction": 0.522,
-    "water_fraction": 0.041,
-    "date": "2026-12-22",
+    "ndvi": 0.351,
+    "ndwi": -0.391,
+    "irrigated_fraction": 0.564,
+    "water_fraction": 0.036,
+    "date": "2026-12-25",
     "source": "Copernicus Sentinel-2 L2A (10–20 m)",
     "source_key": "sentinel2",
-    "verified_at": "2026-12-25T11:41:00Z"
+    "verified_at": "2026-12-26T11:08:57Z"
   },
   "zughar": {
     "ndvi": 0.247,
-    "ndwi": -0.34,
-    "irrigated_fraction": 0.328,
-    "water_fraction": 0.015,
-    "date": "2026-12-22",
+    "ndwi": -0.339,
+    "irrigated_fraction": 0.331,
+    "water_fraction": 0.017,
+    "date": "2026-12-25",
     "source": "Copernicus Sentinel-2 L2A (10–20 m)",
     "source_key": "sentinel2",
-    "verified_at": "2026-12-25T11:41:00Z"
+    "verified_at": "2026-12-26T11:08:57Z"
   },
   "seasonal": {
     "baysan": {
@@ -73,10 +73,10 @@
         "2026-12": {
           "date": "2026-12-01",
           "clear_fraction": 1.0,
-          "ndvi": 0.332,
-          "ndwi": -0.382,
-          "irrigated_fraction": 0.522,
-          "water_fraction": 0.041
+          "ndvi": 0.351,
+          "ndwi": -0.391,
+          "irrigated_fraction": 0.564,
+          "water_fraction": 0.036
         }
       }
     },
@@ -126,9 +126,9 @@
           "date": "2026-12-01",
           "clear_fraction": 1.0,
           "ndvi": 0.247,
-          "ndwi": -0.34,
-          "irrigated_fraction": 0.328,
-          "water_fraction": 0.015
+          "ndwi": -0.339,
+          "irrigated_fraction": 0.331,
+          "water_fraction": 0.017
         }
       }
     }
@@ -155,9 +155,9 @@
         "water_fraction": 0.034
       },
       "2026-12": {
-        "ndvi": 0.332,
-        "irrigated_fraction": 0.522,
-        "water_fraction": 0.041
+        "ndvi": 0.351,
+        "irrigated_fraction": 0.564,
+        "water_fraction": 0.036
       }
     },
     "zughar": {
@@ -168,8 +168,8 @@
       },
       "2026-12": {
         "ndvi": 0.247,
-        "irrigated_fraction": 0.328,
-        "water_fraction": 0.015
+        "irrigated_fraction": 0.331,
+        "water_fraction": 0.017
       }
     }
   }
