@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-27T11:17:52Z",
+  "generated_at": "2026-12-28T13:29:41Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-27T11:17:52Z",
+      "last_verified": "2026-12-28T13:29:41Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -121,13 +121,13 @@
       },
       "metric": {
         "label": "Water level",
-        "value": -213.62,
+        "value": -213.605,
         "unit": "m",
-        "display": "-213.62 m BSL",
+        "display": "-213.60 m BSL",
         "capacity_pct": 0.0,
         "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
-        "to_lower_red_line_m": -0.62,
-        "to_upper_red_line_m": -4.82
+        "to_lower_red_line_m": -0.605,
+        "to_upper_red_line_m": -4.805
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
@@ -139,11 +139,11 @@
           -207.0
         ]
       },
-      "observed_on": "2026-12-24",
+      "observed_on": "2026-12-27",
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-27T11:17:52Z"
+      "last_verified": "2026-12-28T13:29:41Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-27T11:17:52Z",
+      "last_verified": "2026-12-28T13:29:41Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -1319,9 +1319,9 @@
         },
         {
           "month": "2026-12",
-          "mean_m": -213.654,
+          "mean_m": -213.651,
           "min_m": -213.73,
-          "max_m": -213.615
+          "max_m": -213.605
         }
       ],
       "yearly": [
