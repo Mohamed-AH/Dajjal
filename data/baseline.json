@@ -1,11 +1,11 @@
 {
   "_note": "Last good reading per site, written by fetcher/fetch_status.py. Used as the cached baseline when a live source fails.",
-  "verified_at": "2026-12-29T12:52:50Z",
+  "verified_at": "2026-12-30T12:02:55Z",
   "tabariyya": {
-    "level_m": -213.605,
-    "date": "2026-12-28",
+    "level_m": -213.575,
+    "date": "2026-12-29",
     "source": "Water Authority of the Jewish state (data.gov.il)",
-    "verified_at": "2026-12-29T12:52:50Z"
+    "verified_at": "2026-12-30T12:02:55Z"
   },
   "baysan": {
     "ndvi": 0.351,
@@ -15,7 +15,7 @@
     "date": "2026-12-25",
     "source": "Copernicus Sentinel-2 L2A (10–20 m)",
     "source_key": "sentinel2",
-    "verified_at": "2026-12-29T12:52:50Z"
+    "verified_at": "2026-12-30T12:02:55Z"
   },
   "zughar": {
     "ndvi": 0.247,
@@ -25,7 +25,7 @@
     "date": "2026-12-25",
     "source": "Copernicus Sentinel-2 L2A (10–20 m)",
     "source_key": "sentinel2",
-    "verified_at": "2026-12-29T12:52:50Z"
+    "verified_at": "2026-12-30T12:02:55Z"
   },
   "seasonal": {
     "baysan": {

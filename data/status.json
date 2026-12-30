@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-29T12:52:50Z",
+  "generated_at": "2026-12-30T12:02:55Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-29T12:52:50Z",
+      "last_verified": "2026-12-30T12:02:55Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -121,13 +121,13 @@
       },
       "metric": {
         "label": "Water level",
-        "value": -213.605,
+        "value": -213.575,
         "unit": "m",
-        "display": "-213.60 m BSL",
+        "display": "-213.57 m BSL",
         "capacity_pct": 0.0,
         "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
-        "to_lower_red_line_m": -0.605,
-        "to_upper_red_line_m": -4.805
+        "to_lower_red_line_m": -0.575,
+        "to_upper_red_line_m": -4.775
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
@@ -139,11 +139,11 @@
           -207.0
         ]
       },
-      "observed_on": "2026-12-28",
+      "observed_on": "2026-12-29",
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-29T12:52:50Z"
+      "last_verified": "2026-12-30T12:02:55Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-29T12:52:50Z",
+      "last_verified": "2026-12-30T12:02:55Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -1319,9 +1319,9 @@
         },
         {
           "month": "2026-12",
-          "mean_m": -213.649,
+          "mean_m": -213.645,
           "min_m": -213.73,
-          "max_m": -213.605
+          "max_m": -213.575
         }
       ],
       "yearly": [
