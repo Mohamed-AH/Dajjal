@@ -1,21 +1,21 @@
 {
   "_note": "Last good reading per site, written by fetcher/fetch_status.py. Used as the cached baseline when a live source fails.",
-  "verified_at": "2026-12-30T12:02:55Z",
+  "verified_at": "2026-12-31T12:32:37Z",
   "tabariyya": {
-    "level_m": -213.575,
-    "date": "2026-12-29",
+    "level_m": -213.565,
+    "date": "2026-12-30",
     "source": "Water Authority of the Jewish state (data.gov.il)",
-    "verified_at": "2026-12-30T12:02:55Z"
+    "verified_at": "2026-12-31T12:32:37Z"
   },
   "baysan": {
-    "ndvi": 0.351,
-    "ndwi": -0.391,
-    "irrigated_fraction": 0.564,
-    "water_fraction": 0.036,
-    "date": "2026-12-25",
+    "ndvi": 0.413,
+    "ndwi": -0.409,
+    "irrigated_fraction": 0.653,
+    "water_fraction": 0.046,
+    "date": "2026-12-30",
     "source": "Copernicus Sentinel-2 L2A (10–20 m)",
     "source_key": "sentinel2",
-    "verified_at": "2026-12-30T12:02:55Z"
+    "verified_at": "2026-12-31T12:32:37Z"
   },
   "zughar": {
     "ndvi": 0.247,
@@ -25,7 +25,7 @@
     "date": "2026-12-25",
     "source": "Copernicus Sentinel-2 L2A (10–20 m)",
     "source_key": "sentinel2",
-    "verified_at": "2026-12-30T12:02:55Z"
+    "verified_at": "2026-12-31T12:32:37Z"
   },
   "seasonal": {
     "baysan": {
@@ -72,11 +72,11 @@
         },
         "2026-12": {
           "date": "2026-12-01",
-          "clear_fraction": 1.0,
-          "ndvi": 0.351,
-          "ndwi": -0.391,
-          "irrigated_fraction": 0.564,
-          "water_fraction": 0.036
+          "clear_fraction": 0.941,
+          "ndvi": 0.413,
+          "ndwi": -0.409,
+          "irrigated_fraction": 0.653,
+          "water_fraction": 0.046
         }
       }
     },
@@ -155,9 +155,9 @@
         "water_fraction": 0.034
       },
       "2026-12": {
-        "ndvi": 0.351,
-        "irrigated_fraction": 0.564,
-        "water_fraction": 0.036
+        "ndvi": 0.413,
+        "irrigated_fraction": 0.653,
+        "water_fraction": 0.046
       }
     },
     "zughar": {

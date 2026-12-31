@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-30T12:02:55Z",
+  "generated_at": "2026-12-31T12:32:37Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-30T12:02:55Z",
+      "last_verified": "2026-12-31T12:32:37Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -77,13 +77,13 @@
         {
           "year": 2026,
           "month": 12,
-          "ndvi": 0.351,
-          "ndwi": -0.391,
-          "irrigated_fraction": 0.564,
-          "water_fraction": 0.036
+          "ndvi": 0.413,
+          "ndwi": -0.409,
+          "irrigated_fraction": 0.653,
+          "water_fraction": 0.046
         }
       ],
-      "observed_on": "2026-12-25",
+      "observed_on": "2026-12-30",
       "status": {
         "code": "normal",
         "level": "green",
@@ -91,10 +91,10 @@
       },
       "metric": {
         "label": "Orchard NDVI",
-        "value": 0.351,
-        "display": "NDVI 0.35",
+        "value": 0.413,
+        "display": "NDVI 0.41",
         "seasonal_baseline": 0.378,
-        "vs_baseline_pct": -7.2,
+        "vs_baseline_pct": 9.2,
         "threshold": 0.35,
         "strained_below": 0.302,
         "bare_ndvi": 0.15
@@ -121,13 +121,13 @@
       },
       "metric": {
         "label": "Water level",
-        "value": -213.575,
+        "value": -213.565,
         "unit": "m",
-        "display": "-213.57 m BSL",
+        "display": "-213.56 m BSL",
         "capacity_pct": 0.0,
         "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
-        "to_lower_red_line_m": -0.575,
-        "to_upper_red_line_m": -4.775
+        "to_lower_red_line_m": -0.565,
+        "to_upper_red_line_m": -4.765
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
@@ -139,11 +139,11 @@
           -207.0
         ]
       },
-      "observed_on": "2026-12-29",
+      "observed_on": "2026-12-30",
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-30T12:02:55Z"
+      "last_verified": "2026-12-31T12:32:37Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-30T12:02:55Z",
+      "last_verified": "2026-12-31T12:32:37Z",
       "seasonal_comparison": [
         {
           "year": 2021,
@@ -1319,9 +1319,9 @@
         },
         {
           "month": "2026-12",
-          "mean_m": -213.645,
+          "mean_m": -213.641,
           "min_m": -213.73,
-          "max_m": -213.575
+          "max_m": -213.565
         }
       ],
       "yearly": [
