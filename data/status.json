@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2026-12-31T12:32:37Z",
+  "generated_at": "2027-01-01T12:59:44Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,51 +32,51 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-31T12:32:37Z",
+      "last_verified": "2027-01-01T12:59:44Z",
       "seasonal_comparison": [
         {
-          "year": 2021,
-          "month": 12,
-          "ndvi": 0.37,
-          "ndwi": -0.385,
-          "irrigated_fraction": 0.597,
-          "water_fraction": 0.033
-        },
-        {
           "year": 2022,
-          "month": 12,
-          "ndvi": 0.377,
-          "ndwi": -0.413,
-          "irrigated_fraction": 0.583,
-          "water_fraction": 0.031
+          "month": 1,
+          "ndvi": 0.554,
+          "ndwi": -0.526,
+          "irrigated_fraction": 0.724,
+          "water_fraction": 0.043
         },
         {
           "year": 2023,
-          "month": 12,
-          "ndvi": 0.479,
-          "ndwi": -0.474,
-          "irrigated_fraction": 0.66,
-          "water_fraction": 0.031
+          "month": 1,
+          "ndvi": 0.487,
+          "ndwi": -0.494,
+          "irrigated_fraction": 0.81,
+          "water_fraction": 0.003
         },
         {
           "year": 2024,
-          "month": 12,
-          "ndvi": 0.265,
-          "ndwi": -0.349,
-          "irrigated_fraction": 0.305,
-          "water_fraction": 0.02
+          "month": 1,
+          "ndvi": 0.669,
+          "ndwi": -0.563,
+          "irrigated_fraction": 0.875,
+          "water_fraction": 0.003
         },
         {
           "year": 2025,
-          "month": 12,
-          "ndvi": 0.399,
-          "ndwi": -0.386,
-          "irrigated_fraction": 0.652,
-          "water_fraction": 0.033
+          "month": 1,
+          "ndvi": 0.455,
+          "ndwi": -0.459,
+          "irrigated_fraction": 0.678,
+          "water_fraction": 0.043
         },
         {
           "year": 2026,
-          "month": 12,
+          "month": 1,
+          "ndvi": 0.37,
+          "ndwi": -0.303,
+          "irrigated_fraction": 0.685,
+          "water_fraction": 0.005
+        },
+        {
+          "year": 2027,
+          "month": 1,
           "ndvi": 0.413,
           "ndwi": -0.409,
           "irrigated_fraction": 0.653,
@@ -93,10 +93,10 @@
         "label": "Orchard NDVI",
         "value": 0.413,
         "display": "NDVI 0.41",
-        "seasonal_baseline": 0.378,
-        "vs_baseline_pct": 9.2,
+        "seasonal_baseline": 0.507,
+        "vs_baseline_pct": -18.6,
         "threshold": 0.35,
-        "strained_below": 0.302,
+        "strained_below": 0.406,
         "bare_ndvi": 0.15
       }
     },
@@ -121,13 +121,13 @@
       },
       "metric": {
         "label": "Water level",
-        "value": -213.565,
+        "value": -213.555,
         "unit": "m",
         "display": "-213.56 m BSL",
         "capacity_pct": 0.0,
         "capacity_note": "Share of the band between the Lower (-213.0 m) and Upper (-208.8 m) Red Lines",
-        "to_lower_red_line_m": -0.565,
-        "to_upper_red_line_m": -4.765
+        "to_lower_red_line_m": -0.555,
+        "to_upper_red_line_m": -4.755
       },
       "thresholds": {
         "upper_red_line_m": -208.8,
@@ -139,11 +139,11 @@
           -207.0
         ]
       },
-      "observed_on": "2026-12-30",
+      "observed_on": "2026-12-31",
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-31T12:32:37Z"
+      "last_verified": "2027-01-01T12:59:44Z"
     },
     {
       "id": "zughar",
@@ -168,51 +168,43 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2026-12-31T12:32:37Z",
+      "last_verified": "2027-01-01T12:59:44Z",
       "seasonal_comparison": [
         {
-          "year": 2021,
-          "month": 12,
-          "ndvi": 0.222,
-          "ndwi": -0.32,
-          "irrigated_fraction": 0.309,
-          "water_fraction": 0.02
-        },
-        {
           "year": 2022,
-          "month": 12,
-          "ndvi": 0.222,
-          "ndwi": -0.307,
-          "irrigated_fraction": 0.306,
-          "water_fraction": 0.006
+          "month": 1,
+          "ndvi": 0.223,
+          "ndwi": -0.325,
+          "irrigated_fraction": 0.296,
+          "water_fraction": 0.012
         },
         {
           "year": 2023,
-          "month": 12,
-          "ndvi": 0.238,
-          "ndwi": -0.321,
-          "irrigated_fraction": 0.325,
-          "water_fraction": 0.02
+          "month": 1,
+          "ndvi": 0.26,
+          "ndwi": -0.37,
+          "irrigated_fraction": 0.345,
+          "water_fraction": 0.008
         },
         {
           "year": 2024,
-          "month": 12,
-          "ndvi": 0.252,
-          "ndwi": -0.329,
-          "irrigated_fraction": 0.362,
-          "water_fraction": 0.015
+          "month": 1,
+          "ndvi": 0.237,
+          "ndwi": -0.32,
+          "irrigated_fraction": 0.315,
+          "water_fraction": 0.016
         },
         {
           "year": 2025,
-          "month": 12,
-          "ndvi": 0.268,
-          "ndwi": -0.35,
-          "irrigated_fraction": 0.379,
-          "water_fraction": 0.004
+          "month": 1,
+          "ndvi": 0.27,
+          "ndwi": -0.361,
+          "irrigated_fraction": 0.351,
+          "water_fraction": 0.011
         },
         {
-          "year": 2026,
-          "month": 12,
+          "year": 2027,
+          "month": 1,
           "ndvi": 0.247,
           "ndwi": -0.339,
           "irrigated_fraction": 0.331,
@@ -231,12 +223,12 @@
         "unit": "%",
         "display": "33.1% irrigated",
         "irrigated_pct": 33.1,
-        "seasonal_baseline_pct": 33.6,
+        "seasonal_baseline_pct": 32.7,
         "ndvi": 0.247,
         "ndwi": -0.339,
         "water_pct": 1.7,
         "irrigated_ndvi_threshold": 0.3,
-        "strained_below_pct": 23.5
+        "strained_below_pct": 22.9
       }
     }
   ],
@@ -1319,9 +1311,9 @@
         },
         {
           "month": "2026-12",
-          "mean_m": -213.641,
+          "mean_m": -213.637,
           "min_m": -213.73,
-          "max_m": -213.565
+          "max_m": -213.555
         }
       ],
       "yearly": [
