@@ -7,7 +7,7 @@
     "strained": "Under strain",
     "foretold": "As foretold (sustained for a full year)"
   },
-  "generated_at": "2027-01-01T12:59:44Z",
+  "generated_at": "2027-01-02T11:38:31Z",
   "sites": [
     {
       "id": "baysan",
@@ -32,7 +32,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2027-01-01T12:59:44Z",
+      "last_verified": "2027-01-02T11:38:31Z",
       "seasonal_comparison": [
         {
           "year": 2022,
@@ -143,7 +143,7 @@
       "source": "Water Authority of the Jewish state (data.gov.il)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2027-01-01T12:59:44Z"
+      "last_verified": "2027-01-02T11:38:31Z"
     },
     {
       "id": "zughar",
@@ -168,7 +168,7 @@
       "source": "Copernicus Sentinel-2 L2A (10–20 m)",
       "live": true,
       "badge": "Live",
-      "last_verified": "2027-01-01T12:59:44Z",
+      "last_verified": "2027-01-02T11:38:31Z",
       "seasonal_comparison": [
         {
           "year": 2022,
@@ -205,13 +205,13 @@
         {
           "year": 2027,
           "month": 1,
-          "ndvi": 0.247,
-          "ndwi": -0.339,
-          "irrigated_fraction": 0.331,
-          "water_fraction": 0.017
+          "ndvi": 0.251,
+          "ndwi": -0.335,
+          "irrigated_fraction": 0.343,
+          "water_fraction": 0.02
         }
       ],
-      "observed_on": "2026-12-25",
+      "observed_on": "2027-01-01",
       "status": {
         "code": "normal",
         "level": "green",
@@ -219,14 +219,14 @@
       },
       "metric": {
         "label": "Irrigated farmland",
-        "value": 33.1,
+        "value": 34.3,
         "unit": "%",
-        "display": "33.1% irrigated",
-        "irrigated_pct": 33.1,
+        "display": "34.3% irrigated",
+        "irrigated_pct": 34.3,
         "seasonal_baseline_pct": 32.7,
-        "ndvi": 0.247,
-        "ndwi": -0.339,
-        "water_pct": 1.7,
+        "ndvi": 0.251,
+        "ndwi": -0.335,
+        "water_pct": 2.0,
         "irrigated_ndvi_threshold": 0.3,
         "strained_below_pct": 22.9
       }
